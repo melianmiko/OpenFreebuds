@@ -42,6 +42,9 @@ def test_parse_battery_accepts_driver_strings_and_rejects_invalid():
     }
     assert not is_tws_battery({"global": "80"})
     assert is_tws_battery({"left": "87", "right": "86", "case": "73"})
+    # Case-less devices (smart glasses) still report per-side levels
+    assert is_tws_battery({"left": "87", "right": "86"})
+    assert not is_tws_battery({"left": "87"})
 
 
 def test_session_adds_disconnect_triple_zero_and_keeps_real_zero_distinct():
@@ -399,4 +402,21 @@ def test_module_constructs_with_fake_context(qt_app):
     assert module._interval() == 5
     assert module._selected_channels() == set(CHANNELS)
     assert not module.start_button.isEnabled()  # no asynchronous availability refresh yet
+    module.deleteLater()
+
+
+@pytest.mark.asyncio
+async def test_module_records_per_side_without_case(qt_app):
+    """Glasses report left/right only; recording stays available and the case channel is off."""
+    from openfreebuds_qt.app.module.battery_logger.module import OfbQtBatteryLoggerModule
+
+    fake = FakeOfb()
+    fake.battery = {"left": "80", "right": "79"}
+    module = OfbQtBatteryLoggerModule(None, SimpleNamespace(ofb=fake))
+    await module._refresh_availability()
+    module._refresh_ui()
+    assert not module._battery_non_tws
+    assert module.start_button.isEnabled()
+    assert not module.case_check.isEnabled()
+    assert module._selected_channels() == {"left", "right"}
     module.deleteLater()

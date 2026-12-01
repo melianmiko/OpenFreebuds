@@ -1,9 +1,10 @@
 import pytest
 
-from openfreebuds.driver.huawei.constants import CMD_BOX_TONE_INFO
+from openfreebuds.driver.huawei.constants import CMD_BATTERY_READ, CMD_BOX_TONE_INFO
 from openfreebuds.driver.huawei.driver.debug import FbDriverHuaweiGenericFixture
 from openfreebuds.driver.huawei.handler import OfbHuaweiBatteryHandler
 from openfreebuds.driver.huawei.package import HuaweiSppPackage
+from openfreebuds.driver.huawei.utils import crc16_xmodem
 
 GET_BATTERY_RQ = bytes.fromhex("5a0009000108010002000300fbb9")
 GET_BATTERY_RESP_BASE = bytes.fromhex("5a0014000108010140020310203003030001000402140a1461")
@@ -76,3 +77,36 @@ async def test_battery_in_box():
     assert state["left_in_ear"] == "false"
     assert state["right_in_ear"] == "true"
     assert state["in_ear"] == "true"
+
+
+def _resp(cmd: bytes, params: list[tuple[int, bytes]]) -> bytes:
+    data = bytearray(HuaweiSppPackage.change_rq(cmd, params).to_bytes())
+    data[-2:] = crc16_xmodem(data[:-2])
+    return bytes(data)
+
+
+@pytest.mark.asyncio
+async def test_battery_per_side_without_case():
+    """Eyewear 2 reports two temple levels and no case, and has no 0x2B25 page."""
+    resp = _resp(CMD_BATTERY_READ, [
+        (1, b"\x40"),
+        (2, bytes([0x10, 0x20])),
+        (3, bytes([1, 0])),
+    ])
+
+    driver = FbDriverHuaweiGenericFixture(
+        handlers=[OfbHuaweiBatteryHandler(w_tws=True, w_box=False)],
+        package_response_model={GET_BATTERY_RQ: [resp]},
+    )
+    await driver.start()
+    props = await driver.get_property("battery", None)
+
+    assert props["left"] == 0x10
+    assert props["right"] == 0x20
+    assert "case" not in props
+    assert props["left_charging"] == "true"
+    assert props["right_charging"] == "false"
+    assert "case_charging" not in props
+    assert props["is_charging"] == "true"
+    # No in-box query is sent for case-less devices
+    assert all(entry[1][:4] != GET_IN_BOX_RQ[:4] for entry in driver.package_log)

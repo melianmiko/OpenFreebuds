@@ -68,9 +68,10 @@ def test_eyewear2_handler_set():
         assert handler_id not in handler_ids
 
 
-def test_eyewear2_single_battery():
+def test_eyewear2_per_side_battery_without_case():
     battery = _handler(_driver(), "battery")
-    assert battery.w_tws is False
+    assert battery.w_tws is True
+    assert battery.w_box is False
 
 
 def test_eyewear2_has_no_find_earbud():

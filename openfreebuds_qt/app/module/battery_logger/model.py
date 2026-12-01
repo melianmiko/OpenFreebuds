@@ -188,7 +188,10 @@ def parse_battery(battery: dict | None, channels: Iterable[str] = CHANNELS) -> d
 
 
 def is_tws_battery(battery: dict | None) -> bool:
-    return isinstance(battery, dict) and "case" in battery
+    """True when per-side levels exist, with or without a charging case."""
+    if not isinstance(battery, dict):
+        return False
+    return "case" in battery or ("left" in battery and "right" in battery)
 
 
 def format_timestamp(wall_time: float) -> str:

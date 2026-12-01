@@ -21,13 +21,17 @@ class OfbHuaweiBatteryHandler(OfbDriverHandlerHuawei):
     handler_id = "battery"
     commands = [CMD_BATTERY_READ, CMD_BATTERY_NOTIFY, CMD_BOX_TONE_INFO]
 
-    def __init__(self, w_tws: bool = True):
+    def __init__(self, w_tws: bool = True, w_box: bool = True):
         self.w_tws = w_tws
+        # Case-less devices (smart glasses, neckbands) report left/right only and
+        # do not answer the 0x2B25 in-box query, so skip it to keep connects fast.
+        self.w_box = w_box
 
     async def on_init(self):
         resp = await self.driver.send_package(HuaweiSppPackage.read_rq(CMD_BATTERY_READ, [1, 2, 3]))
         await self.on_package(resp)
-        await self._read_in_box()
+        if self.w_box:
+            await self._read_in_box()
 
     async def _read_in_box(self):
         """0x2B25 is optional; older models that do not respond are skipped after a short wait."""
@@ -53,16 +57,19 @@ class OfbHuaweiBatteryHandler(OfbDriverHandlerHuawei):
         out = {}
         if 1 in package.parameters and len(package.parameters[1]) == 1:
             out["global"] = int(package.parameters[1][0])
-        if 2 in package.parameters and len(package.parameters[2]) == 3 and self.w_tws:
+        if 2 in package.parameters and len(package.parameters[2]) >= 2 and self.w_tws:
             level = package.parameters[2]
             out["left"] = int(level[0])
             out["right"] = int(level[1])
-            out["case"] = int(level[2])
+            # Case-less models (e.g. Eyewear 2) send only the two side values
+            if len(level) == 3:
+                out["case"] = int(level[2])
         if 3 in package.parameters and len(package.parameters[3]) > 0:
             charging = package.parameters[3]
-            if len(charging) == 3:
+            if len(charging) >= 2:
                 out["left_charging"] = json.dumps(charging[0] == 1)
                 out["right_charging"] = json.dumps(charging[1] == 1)
+            if len(charging) == 3:
                 out["case_charging"] = json.dumps(charging[2] == 1)
             out["is_charging"] = json.dumps(b"\x01" in charging)
 

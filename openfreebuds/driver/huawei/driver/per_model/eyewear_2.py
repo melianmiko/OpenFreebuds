@@ -9,9 +9,10 @@ class OfbDriverHuaweiEyewear2(OfbDriverHuaweiGeneric):
     Smart glasses without ANC, EQ or charging case. Capability set from the
     official 2.0.7.321 resources:
 
-    - assets/config/config_ZCA1.json: single battery (isSupportBox and
-      isSupportDoubleEar are false), findHeadset 1 (unsupported), big volume,
-      dual-connect menu entry, glasses cleaning card, head-control guidance.
+    - assets/config/config_ZCA1.json: per-side battery without a charging case
+      (isSupportBox is false; the temples still answer the two-value battery
+      page), findHeadset 1 (unsupported), big volume, dual-connect menu entry,
+      glasses cleaning card, head-control guidance.
     - assets/touchsetting/config_zca1.json: double tap (left/right/in-call),
       long press (left/right/in-call), swipe.
     - assets/headcontrol/config_zca1.json: nod/shake answer and reject.
@@ -27,8 +28,8 @@ class OfbDriverHuaweiEyewear2(OfbDriverHuaweiGeneric):
         self.handlers = [
             OfbHuaweiInfoHandler(),
 
-            # Single battery: the temples have no charging case and no per-ear cells
-            OfbHuaweiBatteryHandler(w_tws=False),
+            # Per-temple levels; no charging case in the official config
+            OfbHuaweiBatteryHandler(w_tws=True, w_box=False),
 
             # Gesture handlers, value sets taken from the official touch config:
             #   double tap  0x011F p1/p2: 1 play/pause, 0 assistant, 255 none

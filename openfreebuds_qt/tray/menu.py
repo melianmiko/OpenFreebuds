@@ -199,11 +199,12 @@ class OfbQtTrayMenu(OfbQtTrayMenuCommon):
         self.dual_connect_submenu.clear()
 
     async def _update_battery(self, battery: dict):
-        battery_is_tws = "case" in battery
+        battery_is_tws = "left" in battery and "right" in battery
+        has_case = "case" in battery
         self.battery_actions["left"].setVisible(battery_is_tws)
         self.battery_actions["right"].setVisible(battery_is_tws)
-        self.battery_actions["case"].setVisible(battery_is_tws)
-        self.battery_actions["global"].setVisible(not battery_is_tws)
+        self.battery_actions["case"].setVisible(has_case)
+        self.battery_actions["global"].setVisible(not battery_is_tws and not has_case)
 
         # Update menu items
         levels = battery_levels(battery)

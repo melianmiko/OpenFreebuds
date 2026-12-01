@@ -7,7 +7,7 @@ Protocol: Huawei SPP, port 1
 ## Features
 
 - Fetch device information and battery level: ✅
-  - Single battery value, no case and no per-ear split (official `isSupportBox=false`, `isSupportDoubleEar=false`)
+  - Per-temple levels, no charging case (official `isSupportBox=false`; the firmware still answers the two-value side page)
 - Double-tap gesture: ✅
   - Outside a call: play/pause, wake voice assistant, none
   - In a call: answer/end call, none

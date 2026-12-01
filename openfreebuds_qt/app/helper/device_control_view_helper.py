@@ -108,9 +108,13 @@ class OfbQtDeviceControlViewHelper:
                 self.ui.anc_level.setCurrentText(self.anc_level_option_names.get(level, str(level)))
 
     async def _update_battery(self, battery: dict):
-        is_tws = "case" in battery
+        has_sides = "left" in battery and "right" in battery
+        is_tws = "case" in battery or has_sides
         self.ui.batt_l_root.setVisible(is_tws)
         self.ui.batt_r_root.setVisible(is_tws)
+        # Glasses and other case-less devices report per-side levels only, so the
+        # case slot stays hidden instead of showing a permanent "--".
+        self.ui.batt_c_root.setVisible("case" in battery or "global" in battery)
 
         in_box_text = QApplication.translate("OfbQtDeviceControlViewHelper", "In box")
         charging_text = QApplication.translate("OfbQtDeviceControlViewHelper", "Charging")
@@ -151,7 +155,7 @@ class OfbQtDeviceControlViewHelper:
             else:
                 label.setText(two_line(percent, flags, names))
 
-        case_percent = battery.get("case" if is_tws else "global", "--")
+        case_percent = battery.get("case", battery.get("global", "--"))
         self.ui.batt_c_text.setTextFormat(Qt.TextFormat.RichText)
         # The case uses only its own case_charging (0x0108 p3, third value),
         # do not count earbud charging (left/right_charging) as case charging,

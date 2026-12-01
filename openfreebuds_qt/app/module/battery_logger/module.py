@@ -39,6 +39,7 @@ class OfbQtBatteryLoggerModule(OfbQtCommonModule):
         self._battery_available = False
         self._battery_data_known = False
         self._battery_non_tws = False
+        self._battery_has_case = False
         self._device_tags = ("", "")
         self.recorder = BatteryRecorder(self.ofb, on_update=self._on_recorder_update)
         self._build_ui()
@@ -172,11 +173,13 @@ class OfbQtBatteryLoggerModule(OfbQtCommonModule):
             self._battery_data_known = isinstance(battery, dict)
             self._battery_available = is_tws_battery(battery)
             self._battery_non_tws = self._battery_data_known and not self._battery_available
+            self._battery_has_case = self._battery_data_known and "case" in battery
         except Exception:
             self._available_state = None
             self._battery_available = False
             self._battery_data_known = False
             self._battery_non_tws = False
+            self._battery_has_case = False
             self._device_tags = ("", "")
 
     def _refresh_ui(self):
@@ -190,6 +193,8 @@ class OfbQtBatteryLoggerModule(OfbQtCommonModule):
         self.custom_interval.setEnabled(not running)
         for check in (self.left_check, self.right_check, self.case_check):
             check.setEnabled(not running)
+        # Smart glasses and other case-less devices never report a case channel
+        self.case_check.setEnabled(not running and (not self._battery_data_known or self._battery_has_case))
         self.export_button.setEnabled(bool(samples))
         self.clear_button.setEnabled(bool(samples) and not running)
         self.chart.set_visible_channels(self._selected_channels())
@@ -271,7 +276,7 @@ class OfbQtBatteryLoggerModule(OfbQtCommonModule):
             selected.add("left")
         if self.right_check.isChecked():
             selected.add("right")
-        if self.case_check.isChecked():
+        if self.case_check.isChecked() and (not self._battery_data_known or self._battery_has_case):
             selected.add("case")
         return selected
 
