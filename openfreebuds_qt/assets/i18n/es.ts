@@ -1009,6 +1009,14 @@
             <translation>Siguiente canción</translation>
         </message>
         <message>
+            <source>Next/previous track</source>
+            <translation>Pista siguiente/anterior</translation>
+        </message>
+        <message>
+            <source>Quick play</source>
+            <translation>Reproducción rápida</translation>
+        </message>
+        <message>
             <location filename="../../app/module/gestures.py" line="70" />
             <location filename="../../app/module/gestures.py" line="62" />
             <source>Disabled</source>

@@ -61,10 +61,12 @@ class OfbQtGesturesModule(Ui_OfbQtGesturesModule, OfbQtCommonModule):
             "tap_action_vol_down": self.tr("Decrease volume"),
             "tap_action_assistant": self.tr("Voice assistant"),
             "tap_action_next": self.tr("Next track"),
+            "tap_action_next_prev": self.tr("Next/previous track"),
             "tap_action_noise_control": self.tr("Noise control"),
             "tap_action_off": self.tr("Disabled"),
             "tap_action_pause": self.tr("Play/pause"),
             "tap_action_prev": self.tr("Prev track"),
+            "tap_action_quick_play": self.tr("Quick play"),
             "tap_action_switch_device": self.tr("Switch device"),
             "tap_action_switch_anc": self.tr("Switch noise control mode"),
         }

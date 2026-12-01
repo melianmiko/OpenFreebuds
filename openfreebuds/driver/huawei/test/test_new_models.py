@@ -22,6 +22,7 @@ from openfreebuds.driver.huawei.driver.per_model.buds_pro_4 import OfbDriverHuaw
 from openfreebuds.driver.huawei.driver.per_model.buds_pro_5 import OfbDriverHuaweiPro5
 from openfreebuds.driver.huawei.driver.per_model.buds_se_4 import OfbDriverHuaweiSe4
 from openfreebuds.driver.huawei.driver.per_model.buds_studio import OfbDriverHuaweiStudio
+from openfreebuds.driver.huawei.driver.per_model.eyewear_2 import OfbDriverHuaweiEyewear2
 from openfreebuds.driver.huawei.driver.per_model.free_clip import OfbDriverHuaweiFreeClip
 from openfreebuds.driver.huawei.driver.per_model.free_clip_2 import OfbDriverHuaweiFreeClip2
 from openfreebuds.driver.huawei.driver.per_model.free_clip_2_s import OfbDriverHuaweiFreeClip2S
@@ -284,6 +285,8 @@ def test_freebuds5_has_no_standalone_spatial_audio():
     ("HUAWEI WATCH Buds", OfbDriverHuaweiWBuds),
     ("HUAWEI W Buds 2", OfbDriverHuaweiWBuds),
     ("HUAWEI WATCH Buds 2", OfbDriverHuaweiWBuds),
+    ("HUAWEI Eyewear 2", OfbDriverHuaweiEyewear2),
+    ("Eyewear 2", OfbDriverHuaweiEyewear2),
 ])
 def test_device_map(device_name, driver_cls):
     assert DEVICE_TO_DRIVER_MAP[device_name] is driver_cls
@@ -309,6 +312,7 @@ def test_find_earbud_default_supported(driver_cls, expected):
 @pytest.mark.parametrize("driver_cls", [
     OfbDriverHuaweiPro,
     OfbDriverHuaweiStudio,
+    OfbDriverHuaweiEyewear2,
 ])
 def test_find_earbud_excluded_models(driver_cls):
     d = driver_cls("00:11:22:33:44:55")
@@ -322,9 +326,10 @@ def test_find_earbud_excluded_models(driver_cls):
     key=lambda c: c.__name__,
 ))
 def test_find_earbud_matrix_all_huawei_drivers(driver_cls):
-    """Official capability matrix: only Pro 1st gen and Studio lack find-earbud; W Buds is left off because its protocol is unverified."""
+    """Official capability matrix: only Pro 1st gen, Studio and Eyewear 2 (findHeadset=1) lack find-earbud; W Buds is left off because its protocol is unverified."""
     d = driver_cls("00:11:22:33:44:55")
     d._ensure_find_earbud_handler()
-    expected = driver_cls not in (OfbDriverHuaweiPro, OfbDriverHuaweiStudio, OfbDriverHuaweiWBuds)
+    expected = driver_cls not in (OfbDriverHuaweiPro, OfbDriverHuaweiStudio,
+                                  OfbDriverHuaweiEyewear2, OfbDriverHuaweiWBuds)
     actual = "find_earbud" in [h.handler_id for h in d.handlers]
     assert actual is expected, f"{driver_cls.__name__} find_earbud={actual}, expected={expected}"

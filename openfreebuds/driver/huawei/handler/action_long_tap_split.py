@@ -31,7 +31,8 @@ class OfbHuaweiActionLongTapSplitHandler(OfbDriverHandlerHuawei):
     ]
 
     def __init__(self, w_left=True, w_right=False, w_in_call=False, w_anc=True, w_extra_options=False,
-                 w_agent_modes=False, options_map: dict[int, str] | None = None):
+                 w_agent_modes=False, options_map: dict[int, str] | None = None,
+                 options_call_map: dict[int, str] | None = None):
         self.w_left = w_left
         self.w_right = w_right
         self.w_in_call = w_in_call
@@ -48,7 +49,7 @@ class OfbHuaweiActionLongTapSplitHandler(OfbDriverHandlerHuawei):
             self.w_agent_modes = False
             w_extra_options = False
 
-        self._options_lt_call = {
+        self._options_lt_call = dict(options_call_map) if options_call_map is not None else {
             -1: "tap_action_off",
             0: "tap_action_answer"
         }

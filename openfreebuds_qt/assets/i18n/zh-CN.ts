@@ -426,6 +426,8 @@
     <message><source>Decrease volume</source><translation>音量减小</translation></message>
     <message><source>Voice assistant</source><translation>语音助手</translation></message>
     <message><source>Next track</source><translation>下一曲</translation></message>
+    <message><source>Next/previous track</source><translation>切换下一首/上一首</translation></message>
+    <message><source>Quick play</source><translation>随心听</translation></message>
     <message><source>Disabled</source><translation>已禁用</translation></message>
     <message><source>Play/pause</source><translation>播放/暂停</translation></message>
     <message><source>Prev track</source><translation>上一曲</translation></message>

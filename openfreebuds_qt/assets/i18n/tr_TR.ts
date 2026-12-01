@@ -1009,6 +1009,14 @@
             <translation>Sonraki parça</translation>
         </message>
         <message>
+            <source>Next/previous track</source>
+            <translation>Sonraki/önceki parça</translation>
+        </message>
+        <message>
+            <source>Quick play</source>
+            <translation>Hızlı çalma</translation>
+        </message>
+        <message>
             <location filename="../../app/module/gestures.py" line="70" />
             <location filename="../../app/module/gestures.py" line="62" />
             <source>Disabled</source>

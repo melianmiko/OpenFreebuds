@@ -1,4 +1,8 @@
 # 0.19.0
+- [Device compatibility] Add HUAWEI Eyewear 2 (`00014F` / `ZCA1` / `Lafite`) with the official double-tap, split long-press and swipe gestures, single (non-TWS) battery, dual-connect, big volume, in-ear state and head control; no find-earbud (official `findHeadset=1`), no ANC, EQ, spatial audio or case tone.
+- [Fix] Swipe-gesture writes now use the official dual-TLV packet (`2b 1e 01 01 <left> 02 01 <right>`) when the model requires both temples in one frame; other models keep the single-side write.
+- [Fix] Long-press in-call options are configurable per model, so Eyewear 2 maps value `0` to "Reject call" instead of "Answer".
+- [Fix] Publish the fixed gesture option set when a model never reports the available-options parameter, so the gesture rows stay visible in the GUI.
 - [Device compatibility] Add full HUAWEI FreeBuds 5 support: dual-connect, L2HC, custom EQ, low-latency mode, half-in-ear detection, find-earbud, case battery, two ANC modes and level control. HD spatial audio remains Huawei-phone only.
 - [Device compatibility] Register FreeBuds Lipstick 2 as a FreeBuds 5 alias; the official command pages match and only shell/color assets differ.
 - [Device compatibility] Align gesture registration with the 2.0.7.321 touchsetting config: Pro 2 gains light-hold and custom EQ, Pro 3 gains light-hold and charging-box tone, Pro 4 gains double/triple tap and adaptive volume, FreeBuds 7 gains light-hold and in-call double-tap, and FreeClip 1st gen is limited to its official double/triple set.

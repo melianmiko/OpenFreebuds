@@ -626,6 +626,14 @@
         <translation type="unfinished" />
     </message>
     <message>
+        <source>Next/previous track</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <source>Quick play</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
         <location filename="../../app/module/gestures.py" line="70" />
         <location filename="../../app/module/gestures.py" line="62" />
         <source>Disabled</source>

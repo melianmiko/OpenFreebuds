@@ -8,7 +8,7 @@ from openfreebuds.utils import reverse_dict
 class OfbHuaweiAbstractTapActionHandler(OfbDriverHandlerHuawei):
     def __init__(self, w_in_call=False, options_map: dict[int, str] | None = None,
                  options_call_map: dict[int, str] | None = None, w_read_in_call=False,
-                 w_both_ears=False):
+                 w_both_ears=False, w_publish_options=False):
         self.prop_prefix = ""
         self.cmd_read = b""
         self.cmd_write = b""
@@ -16,6 +16,7 @@ class OfbHuaweiAbstractTapActionHandler(OfbDriverHandlerHuawei):
         self.w_in_call = w_in_call
         self.w_read_in_call = w_read_in_call
         self.w_both_ears = w_both_ears
+        self.w_publish_options = w_publish_options
         self._raw_available_codes: list[int] = []
         self._left_code: int | None = None
         self._right_code: int | None = None
@@ -84,6 +85,11 @@ class OfbHuaweiAbstractTapActionHandler(OfbDriverHandlerHuawei):
                     seen.add(act)
                     out.append(act)
             await self.driver.put_property("action", f"{self.prop_prefix}_options", ",".join(out))
+        elif self.w_publish_options:
+            # Some models (e.g. Eyewear 2) never report p3; publish the fixed set
+            # the model exposes so the UI can still render the row.
+            await self.driver.put_property("action", f"{self.prop_prefix}_options",
+                                           ",".join(self._options.values()))
         if len(in_call) == 1 and self.w_in_call:
             value = int.from_bytes(in_call, byteorder="big", signed=True)
             await self.driver.put_property("action", f"{self.prop_prefix}_in_call",

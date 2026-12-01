@@ -23,3 +23,4 @@ from .honor_earbuds_s2 import OfbDriverHonorEarbudsS2
 from .lace_pro import OfbDriverHuaweiLacePro
 from .lace_pro_2 import OfbDriverHuaweiLacePro2
 from .buds_studio import OfbDriverHuaweiStudio
+from .eyewear_2 import OfbDriverHuaweiEyewear2
