@@ -61,15 +61,16 @@ class OfbHuaweiBatteryHandler(OfbDriverHandlerHuawei):
             level = package.parameters[2]
             out["left"] = int(level[0])
             out["right"] = int(level[1])
-            # Case-less models (e.g. Eyewear 2) send only the two side values
-            if len(level) == 3:
+            # Case-less models either send two values or pad a zero third byte
+            # (Eyewear 2), so the case value is dropped when w_box is off.
+            if len(level) == 3 and self.w_box:
                 out["case"] = int(level[2])
         if 3 in package.parameters and len(package.parameters[3]) > 0:
             charging = package.parameters[3]
             if len(charging) >= 2:
                 out["left_charging"] = json.dumps(charging[0] == 1)
                 out["right_charging"] = json.dumps(charging[1] == 1)
-            if len(charging) == 3:
+            if len(charging) == 3 and self.w_box:
                 out["case_charging"] = json.dumps(charging[2] == 1)
             out["is_charging"] = json.dumps(b"\x01" in charging)
 

@@ -1,6 +1,6 @@
 # 0.19.0
 - [Device compatibility] Add HUAWEI Eyewear 2 (`00014F` / `ZCA1` / `Lafite`) with the official double-tap, split long-press and swipe gestures, per-temple battery levels, dual-connect, big volume, in-ear state and head control; no charging case, find-earbud (official `findHeadset=1`), ANC, EQ, spatial audio or case tone.
-- [Fix] Show per-side battery levels for devices without a charging case (Eyewear 2): the battery handler accepts a two-value side page and the window, tray menu and battery logger no longer require a `case` entry to split left and right.
+- [Fix] Show per-side battery levels for devices without a charging case (Eyewear 2): the battery handler accepts two-value side pages and drops the zero-padded case value, and the window, tray menu and battery logger no longer require a `case` entry to split left and right.
 - [Fix] Swipe-gesture writes now use the official dual-TLV packet (`2b 1e 01 01 <left> 02 01 <right>`) when the model requires both temples in one frame; other models keep the single-side write.
 - [Fix] Long-press in-call options are configurable per model, so Eyewear 2 maps value `0` to "Reject call" instead of "Answer".
 - [Fix] Publish the fixed gesture option set when a model never reports the available-options parameter, so the gesture rows stay visible in the GUI.

@@ -86,12 +86,17 @@ def _resp(cmd: bytes, params: list[tuple[int, bytes]]) -> bytes:
 
 
 @pytest.mark.asyncio
-async def test_battery_per_side_without_case():
-    """Eyewear 2 reports two temple levels and no case, and has no 0x2B25 page."""
+@pytest.mark.parametrize("side_page, charging_page", [
+    (bytes([0x10, 0x20]), bytes([1, 0])),
+    # Eyewear 2 pads the missing case with a zero third byte
+    (bytes([0x10, 0x20, 0x00]), bytes([1, 0, 0])),
+])
+async def test_battery_per_side_without_case(side_page, charging_page):
+    """Eyewear 2 reports two temple levels, no case, and has no 0x2B25 page."""
     resp = _resp(CMD_BATTERY_READ, [
         (1, b"\x40"),
-        (2, bytes([0x10, 0x20])),
-        (3, bytes([1, 0])),
+        (2, side_page),
+        (3, charging_page),
     ])
 
     driver = FbDriverHuaweiGenericFixture(
