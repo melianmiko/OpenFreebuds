@@ -209,6 +209,32 @@
     </widget>
    </item>
    <item>
+    <widget class="QGroupBox" name="smart_call_volume_root">
+     <property name="title">
+      <string>Quiet environment volume</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_smart_call_volume">
+      <item>
+       <widget class="QCheckBox" name="smart_call_volume_toggle">
+        <property name="text">
+         <string>Reduce volume in quiet environments</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="smart_call_volume_hint">
+        <property name="text">
+         <string>Lowers call and media volume automatically in quiet environments, based on the ambient noise level.</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
     <widget class="QGroupBox" name="adaptive_volume_root">
      <property name="title">
       <string>Adaptive volume</string>

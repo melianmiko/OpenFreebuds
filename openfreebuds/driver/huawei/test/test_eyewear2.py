@@ -59,6 +59,7 @@ def test_eyewear2_handler_set():
         "gesture_swipe",
         "dual_connect",
         "config_big_volume",
+        "config_smart_call_volume",
         "config_head_control",
     ):
         assert handler_id in handler_ids, f"missing handler: {handler_id}"

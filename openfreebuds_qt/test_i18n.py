@@ -190,6 +190,56 @@ def test_left_right_auto_strings_are_translated(locale):
 
 
 @pytest.mark.parametrize("locale", SUPPORTED)
+def test_quiet_environment_volume_strings_are_translated(locale):
+    expected = {
+        "de": ("Lautstärke in ruhiger Umgebung",
+               "Lautstärke in ruhiger Umgebung verringern",
+               "Verringert die Anruf- und Medienlautstärke in ruhiger Umgebung automatisch "
+               "anhand des Umgebungsgeräuschs."),
+        "en": ("Quiet environment volume",
+               "Reduce volume in quiet environments",
+               "Lowers call and media volume automatically in quiet environments, "
+               "based on the ambient noise level."),
+        "es": ("Volumen en entornos silenciosos",
+               "Reducir el volumen en entornos silenciosos",
+               "Reduce automáticamente el volumen de llamadas y multimedia en entornos "
+               "silenciosos según el nivel de ruido ambiental."),
+        "pt-BR": ("Volume em ambientes silenciosos",
+                  "Reduzir o volume em ambientes silenciosos",
+                  "Reduz automaticamente o volume de chamadas e mídia em ambientes "
+                  "silenciosos, com base no nível de ruído ambiente."),
+        "ru": ("Громкость в тихой обстановке",
+               "Уменьшать громкость в тихой обстановке",
+               "Автоматически уменьшает громкость вызовов и мультимедиа в тихой обстановке "
+               "с учётом уровня окружающего шума."),
+        "tr_TR": ("Sessiz ortam ses düzeyi",
+                  "Sessiz ortamlarda ses düzeyini azalt",
+                  "Sessiz ortamlarda ortam gürültüsüne göre arama ve medya ses düzeyini "
+                  "otomatik olarak azaltır."),
+        "zh-CN": ("安静环境音量",
+                  "安静环境减小音量",
+                  "在安静环境中通话和播放媒体时，根据环境噪声自动减小音量。"),
+    }
+
+    app = QCoreApplication.instance() or QCoreApplication([])
+    translator = QTranslator()
+    assert translator.load(str(I18N_PATH / f"{locale}.qm"))
+    app.installTranslator(translator)
+    try:
+        assert translator.translate(
+            "OfbQtDeviceOtherSettingsModule", "Quiet environment volume") == expected[locale][0]
+        assert translator.translate(
+            "OfbQtDeviceOtherSettingsModule", "Reduce volume in quiet environments") == expected[locale][1]
+        assert translator.translate(
+            "OfbQtDeviceOtherSettingsModule",
+            "Lowers call and media volume automatically in quiet environments, "
+            "based on the ambient noise level.",
+        ) == expected[locale][2]
+    finally:
+        app.removeTranslator(translator)
+
+
+@pytest.mark.parametrize("locale", SUPPORTED)
 def test_pro_5_gesture_strings_are_translated(locale):
     expected = {
         "de": ("Einmal zusammendrücken", "Zusammengedrückt halten",

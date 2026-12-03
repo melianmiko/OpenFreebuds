@@ -228,6 +228,9 @@
     <message><source>Noisy environment volume</source><translation>嘈杂环境音量</translation></message>
     <message><source>Increase media volume in noisy environments</source><translation>嘈杂环境增大媒体音量</translation></message>
     <message><source>Raises media volume further in noisy environments. May affect sound quality; not recommended for prolonged use.</source><translation>在嘈杂环境中播放媒体时进一步增大音量（可能影响音质），不建议长时间使用。</translation></message>
+    <message><source>Quiet environment volume</source><translation>安静环境音量</translation></message>
+    <message><source>Reduce volume in quiet environments</source><translation>安静环境减小音量</translation></message>
+    <message><source>Lowers call and media volume automatically in quiet environments, based on the ambient noise level.</source><translation>在安静环境中通话和播放媒体时，根据环境噪声自动减小音量。</translation></message>
     <message><source>Answer call</source><translation>接听电话</translation></message>
     <message><source>Answer or reject calls by nodding or shaking your head.</source><translation>通过点头或摇头接听或拒接电话。</translation></message>
     <message><source>Audio files (*.wav *.mp3 *.flac *.ogg *.m4a *.aac);;All files (*)</source><translation>音频文件 (*.wav *.mp3 *.flac *.ogg *.m4a *.aac);;所有文件 (*)</translation></message>

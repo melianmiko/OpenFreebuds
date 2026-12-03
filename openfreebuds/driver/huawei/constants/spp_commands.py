@@ -58,6 +58,13 @@ CMD_BIG_VOLUME_WRITE = b"\x2b\x87"
 CMD_BIG_VOLUME_LEGACY_QUERY = b"\x2b\x80"
 CMD_BIG_VOLUME_LEGACY_WRITE = b"\x2b\x7f"
 
+# Quiet-environment volume reduction ("smart call volume"), from the official
+# SmartCallVolumeApi -> q9/b -> mbb/d chain and config tag smart_call_volume:
+#   state query 2b 23 01 00 -> 2b 23 01 01 <0/1>
+#   state write 2b 22 01 01 <0/1>
+CMD_SMART_CALL_VOLUME_QUERY = b"\x2b\x23"
+CMD_SMART_CALL_VOLUME_WRITE = b"\x2b\x22"
+
 # Find-earbud command (measured 2026-11-14 on FreeClip 2 / COM26):
 #   start/stop 2b 5d 01 02 <side> <state>; query 2b 5e 01 01 <side>
 #   side: 0=left 1=right 2=both; state: 0=ringing 1=idle

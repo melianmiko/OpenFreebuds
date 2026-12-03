@@ -282,6 +282,18 @@
     </message>
 </context><context>
     <name>OfbQtDeviceOtherSettingsModule</name>
+        <message>
+            <source>Quiet environment volume</source>
+            <translation>Quiet environment volume</translation>
+        </message>
+        <message>
+            <source>Reduce volume in quiet environments</source>
+            <translation>Reduce volume in quiet environments</translation>
+        </message>
+        <message>
+            <source>Lowers call and media volume automatically in quiet environments, based on the ambient noise level.</source>
+            <translation>Lowers call and media volume automatically in quiet environments, based on the ambient noise level.</translation>
+        </message>
     <message>
         <location filename="../../designer/device_other.ui" line="0" />
         <source>Interaction</source>

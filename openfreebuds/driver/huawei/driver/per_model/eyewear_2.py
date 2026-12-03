@@ -11,8 +11,8 @@ class OfbDriverHuaweiEyewear2(OfbDriverHuaweiGeneric):
 
     - assets/config/config_ZCA1.json: per-side battery without a charging case
       (isSupportBox is false; the temples still answer the two-value battery
-      page), findHeadset 1 (unsupported), big volume, dual-connect menu entry,
-      glasses cleaning card, head-control guidance.
+      page), findHeadset 1 (unsupported), quiet/noisy environment volume,
+      dual-connect menu entry, glasses cleaning card, head-control guidance.
     - assets/touchsetting/config_zca1.json: double tap (left/right/in-call),
       long press (left/right/in-call), swipe.
     - assets/headcontrol/config_zca1.json: nod/shake answer and reject.
@@ -74,6 +74,8 @@ class OfbDriverHuaweiEyewear2(OfbDriverHuaweiGeneric):
             OfbHuaweiStateInEarHandler(),
             OfbHuaweiDualConnectHandler(),
             OfbHuaweiBigVolumeHandler(),
+            # Official ZCA1 tag smart_call_volume: read 0x2B23, write 0x2B22
+            OfbHuaweiSmartCallVolumeHandler(),
             OfbHuaweiHeadControlHandler(),
 
             # Not supported by Eyewear 2 (absent from the official config):

@@ -1,4 +1,5 @@
 # 0.19.0
+- [Feature] Add the official quiet-environment volume reduction (`smart_call_volume`, read `0x2B23`, write `0x2B22`) for HUAWEI Eyewear 2, next to the noisy-environment boost; the GUI group is response-gated and translated.
 - [Device compatibility] Add HUAWEI Eyewear 2 (`00014F` / `ZCA1` / `Lafite`) with the official double-tap, split long-press and swipe gestures, per-temple battery levels, dual-connect, big volume, in-ear state and head control; no charging case, find-earbud (official `findHeadset=1`), ANC, EQ, spatial audio or case tone.
 - [Fix] Show per-side battery levels for devices without a charging case (Eyewear 2): the battery handler accepts two-value side pages and drops the zero-padded case value, and the window, tray menu and battery logger no longer require a `case` entry to split left and right.
 - [Fix] Swipe-gesture writes now use the official dual-TLV packet (`2b 1e 01 01 <left> 02 01 <right>`) when the model requires both temples in one frame; other models keep the single-side write.
