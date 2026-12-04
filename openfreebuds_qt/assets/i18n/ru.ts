@@ -326,6 +326,26 @@
     <context>
         <name>OfbQtDeviceOtherSettingsModule</name>
         <message>
+            <source>Cervical health (experimental)</source>
+            <translation>Здоровье шеи (экспериментально)</translation>
+        </message>
+        <message>
+            <source>Enable posture monitoring</source>
+            <translation>Включить контроль осанки</translation>
+        </message>
+        <message>
+            <source>Frames received: 0</source>
+            <translation>Получено кадров: 0</translation>
+        </message>
+        <message>
+            <source>Frames received: {}</source>
+            <translation>Получено кадров: {}</translation>
+        </message>
+        <message>
+            <source>Experimental. Probes the glasses' posture commands and records raw frames in the log; decoded angles are not available yet.</source>
+            <translation>Экспериментально. Запрашивает команды осанки очков и записывает необработанные кадры в журнал; углы пока не декодируются.</translation>
+        </message>
+        <message>
             <source>Quiet environment volume</source>
             <translation>Громкость в тихой обстановке</translation>
         </message>

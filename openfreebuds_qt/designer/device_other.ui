@@ -235,6 +235,42 @@
     </widget>
    </item>
    <item>
+    <widget class="QGroupBox" name="cervical_health_root">
+     <property name="title">
+      <string>Cervical health (experimental)</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_cervical_health">
+      <item>
+       <widget class="QCheckBox" name="cervical_health_toggle">
+        <property name="text">
+         <string>Enable posture monitoring</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="cervical_health_status">
+        <property name="text">
+         <string>Frames received: 0</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="cervical_health_hint">
+        <property name="text">
+         <string>Experimental. Probes the glasses' posture commands and records raw frames in the log; decoded angles are not available yet.</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
     <widget class="QGroupBox" name="adaptive_volume_root">
      <property name="title">
       <string>Adaptive volume</string>

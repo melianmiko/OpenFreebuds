@@ -23,6 +23,23 @@ log = create_logger("OfbQtSoundQualityModule")
 
 EQ_FREQUENCIES = ["60", "125", "250", "500", "1k", "2k", "4k", "8k", "12k", "16k"]
 
+# Properties owned by this page. The whole "sound" group can also hold unrelated
+# switches such as big_volume or smart_call_volume, so the page must not be shown
+# just because the group is non-empty.
+SOUND_QUALITY_PROPERTIES = (
+    "quality_preference",
+    "equalizer_preset",
+    "equalizer_preset_options",
+    "equalizer_rows",
+)
+
+
+def has_sound_quality_section(sound: dict | None) -> bool:
+    """Return True when the device exposes at least one setting rendered by this page."""
+    if not sound:
+        return False
+    return any(sound.get(key) is not None for key in SOUND_QUALITY_PROPERTIES)
+
 
 def _format_eq_value(value: int) -> str:
     """
@@ -207,7 +224,7 @@ class OfbQtSoundQualityModule(Ui_OfbQtSoundQualityModule, OfbQtCommonModule):
 
     async def update_ui(self, event: OfbCoreEvent):
         sound = await self.ofb.get_property("sound")
-        self.list_item.setVisible(sound is not None)
+        self.list_item.setVisible(has_sound_quality_section(sound))
         if sound is None:
             return
 

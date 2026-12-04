@@ -325,6 +325,26 @@
     <context>
         <name>OfbQtDeviceOtherSettingsModule</name>
         <message>
+            <source>Cervical health (experimental)</source>
+            <translation>Boyun sağlığı (deneysel)</translation>
+        </message>
+        <message>
+            <source>Enable posture monitoring</source>
+            <translation>Duruş izlemeyi etkinleştir</translation>
+        </message>
+        <message>
+            <source>Frames received: 0</source>
+            <translation>Alınan kare sayısı: 0</translation>
+        </message>
+        <message>
+            <source>Frames received: {}</source>
+            <translation>Alınan kare sayısı: {}</translation>
+        </message>
+        <message>
+            <source>Experimental. Probes the glasses' posture commands and records raw frames in the log; decoded angles are not available yet.</source>
+            <translation>Deneysel. Gözlüğün duruş komutlarını sorgular ve ham kareleri günlüğe kaydeder; açılar henüz çözümlenmiyor.</translation>
+        </message>
+        <message>
             <source>Quiet environment volume</source>
             <translation>Sessiz ortam ses düzeyi</translation>
         </message>

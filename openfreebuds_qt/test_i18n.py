@@ -240,6 +240,71 @@ def test_quiet_environment_volume_strings_are_translated(locale):
 
 
 @pytest.mark.parametrize("locale", SUPPORTED)
+def test_cervical_health_strings_are_translated(locale):
+    expected = {
+        "de": ("Zervikale Gesundheit (experimentell)",
+               "Haltungsüberwachung aktivieren",
+               "Empfangene Datenframes: 0",
+               "Empfangene Datenframes: {}",
+               "Experimentell. Fragt die Haltungskommandos der Brille ab und protokolliert "
+               "Rohdatenframes; Winkelwerte werden noch nicht dekodiert."),
+        "en": ("Cervical health (experimental)",
+               "Enable posture monitoring",
+               "Frames received: 0",
+               "Frames received: {}",
+               "Experimental. Probes the glasses' posture commands and records raw frames "
+               "in the log; decoded angles are not available yet."),
+        "es": ("Salud cervical (experimental)",
+               "Activar el seguimiento de la postura",
+               "Tramas recibidas: 0",
+               "Tramas recibidas: {}",
+               "Experimental. Consulta los comandos de postura de las gafas y registra las "
+               "tramas sin procesar; aún no se decodifican los ángulos."),
+        "pt-BR": ("Saúde cervical (experimental)",
+                  "Ativar monitoramento de postura",
+                  "Quadros recebidos: 0",
+                  "Quadros recebidos: {}",
+                  "Experimental. Consulta os comandos de postura dos óculos e registra quadros "
+                  "brutos; os ângulos ainda não são decodificados."),
+        "ru": ("Здоровье шеи (экспериментально)",
+               "Включить контроль осанки",
+               "Получено кадров: 0",
+               "Получено кадров: {}",
+               "Экспериментально. Запрашивает команды осанки очков и записывает необработанные "
+               "кадры в журнал; углы пока не декодируются."),
+        "tr_TR": ("Boyun sağlığı (deneysel)",
+                  "Duruş izlemeyi etkinleştir",
+                  "Alınan kare sayısı: 0",
+                  "Alınan kare sayısı: {}",
+                  "Deneysel. Gözlüğün duruş komutlarını sorgular ve ham kareleri günlüğe "
+                  "kaydeder; açılar henüz çözümlenmiyor."),
+        "zh-CN": ("颈椎健康（实验性）",
+                  "开启姿态监测",
+                  "已接收数据帧：0",
+                  "已接收数据帧：{}",
+                  "实验性功能。将探测眼镜的姿态指令并把原始数据帧写入日志，暂未解码角度数据。"),
+    }
+
+    app = QCoreApplication.instance() or QCoreApplication([])
+    translator = QTranslator()
+    assert translator.load(str(I18N_PATH / f"{locale}.qm"))
+    app.installTranslator(translator)
+    try:
+        for source, text in zip(
+            ("Cervical health (experimental)",
+             "Enable posture monitoring",
+             "Frames received: 0",
+             "Frames received: {}",
+             "Experimental. Probes the glasses' posture commands and records raw frames "
+             "in the log; decoded angles are not available yet."),
+            expected[locale],
+        ):
+            assert translator.translate("OfbQtDeviceOtherSettingsModule", source) == text
+    finally:
+        app.removeTranslator(translator)
+
+
+@pytest.mark.parametrize("locale", SUPPORTED)
 def test_pro_5_gesture_strings_are_translated(locale):
     expected = {
         "de": ("Einmal zusammendrücken", "Zusammengedrückt halten",

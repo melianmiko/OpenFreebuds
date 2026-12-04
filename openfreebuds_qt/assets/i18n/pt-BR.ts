@@ -326,6 +326,26 @@
     <context>
         <name>OfbQtDeviceOtherSettingsModule</name>
         <message>
+            <source>Cervical health (experimental)</source>
+            <translation>Saúde cervical (experimental)</translation>
+        </message>
+        <message>
+            <source>Enable posture monitoring</source>
+            <translation>Ativar monitoramento de postura</translation>
+        </message>
+        <message>
+            <source>Frames received: 0</source>
+            <translation>Quadros recebidos: 0</translation>
+        </message>
+        <message>
+            <source>Frames received: {}</source>
+            <translation>Quadros recebidos: {}</translation>
+        </message>
+        <message>
+            <source>Experimental. Probes the glasses' posture commands and records raw frames in the log; decoded angles are not available yet.</source>
+            <translation>Experimental. Consulta os comandos de postura dos óculos e registra quadros brutos; os ângulos ainda não são decodificados.</translation>
+        </message>
+        <message>
             <source>Quiet environment volume</source>
             <translation>Volume em ambientes silenciosos</translation>
         </message>

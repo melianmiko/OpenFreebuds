@@ -100,3 +100,31 @@ CMD_LIGHT_HOLD_READ = b"\x2b\x93"
 CMD_UNKNOWN_2B53 = b"\x2b\x53"
 CMD_UNKNOWN_2B20 = b"\x2b\x20"
 CMD_UNKNOWN_2B21 = b"\x2b\x21"
+
+# Cervical health / posture stream, command IDs from the official
+# com.huawei.audiodevicekit.audiobluetooth.constant.Command class:
+#   GLASS_DATA_SWITCH_SET          0x71
+#   GLASS_DATA_HEARTBEAT           0x72
+#   GLASS_DATA_HEAD                0x73
+#   GLASS_HISTORY_DATA_SWITCH_SET  0x74
+#   GLASS_HISTORY_DATA             0x75
+#   GLASS_SWITCH_SETTING           0x76
+#   GLASS_SWITCH_QUERY             0x77
+#   GLASS_SWITCH_DURATION_SETTING  0x79
+#   GLASS_REDUCE                   0x7A
+#   GLASS_HISTORY_DATA_DELETE      0x7B
+#   GLASS_ABILITY                  0x7C
+# The service byte is 0x2B, the same intelligent-service channel used by the
+# other 0x2Bxx commands. Only the switch query/write payloads are mirrored from
+# the regular TLV pattern; the data-frame layout is still unknown.
+CMD_CERVICAL_ABILITY_QUERY = b"\x2b\x7c"
+CMD_CERVICAL_SWITCH_QUERY = b"\x2b\x77"
+CMD_CERVICAL_SWITCH_WRITE = b"\x2b\x76"
+CMD_CERVICAL_DURATION_WRITE = b"\x2b\x79"
+CMD_CERVICAL_DATA_SWITCH = b"\x2b\x71"
+CMD_CERVICAL_DATA_HEARTBEAT = b"\x2b\x72"
+CMD_CERVICAL_DATA_HEAD = b"\x2b\x73"
+CMD_CERVICAL_HISTORY_SWITCH = b"\x2b\x74"
+CMD_CERVICAL_HISTORY_DATA = b"\x2b\x75"
+CMD_CERVICAL_REDUCE = b"\x2b\x7a"
+CMD_CERVICAL_HISTORY_DELETE = b"\x2b\x7b"

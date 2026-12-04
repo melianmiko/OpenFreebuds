@@ -78,6 +78,11 @@ class OfbDriverHuaweiEyewear2(OfbDriverHuaweiGeneric):
             OfbHuaweiSmartCallVolumeHandler(),
             OfbHuaweiHeadControlHandler(),
 
+            # Experimental: posture/cervical-health command set (0x2B71..0x2B7C).
+            # The official assessment UI lives in the phone plugin; here we only
+            # probe the switch and capture raw posture frames for analysis.
+            OfbHuaweiCervicalHealthHandler(),
+
             # Not supported by Eyewear 2 (absent from the official config):
             # ANC, equalizer, spatial audio, box tone, tone upload, auto pause,
             # adaptive volume, smart charge, wear-based left/right auto switch.

@@ -22,6 +22,10 @@ Protocol: Huawei SPP, port 1
 - Media volume boost in noisy environments: ✅
 - Volume reduction in quiet environments: ✅
   - Official tag `smart_call_volume`: query `2b 23 01 00`, write `2b 22 01 01 <0/1>`
+- Cervical health / posture stream: 🧪 experimental
+  - Probes `2b 77 01 00` (switch query) and writes `2b 76 01 01 <0/1>`
+  - Listens to the official glass command set `0x2B71`–`0x2B7C` and records every
+    raw posture frame in the log; angle decoding is not implemented yet
 - Wearing state: ✅
 - Find earbuds: ❌ — official config sets `findHeadset=1`, same class as FreeBuds Pro (1st gen) and FreeBuds Studio
 
@@ -34,10 +38,11 @@ Noise cancellation, equalizer, spatial audio, auto-pause, charging case, case to
 - Volume sync with the phone (`sync_volume`)
 - Temple light effect (`light_setting`)
 - Periodic lens-cleaning reminder — the official app schedules it on the phone every 14 days rather than receiving a device event
-- Cervical-spine health (`healthCervicalType=1`) — the official module collects head-posture frames from the glasses, uploads them through `CervicalHealthyApi` to Huawei cloud and serves a weekly report in the phone plugin; there is no plain MBB setting to toggle
+- Decoded cervical-spine angles and cloud reports — the official assessment UI lives in the phone plugin (`com.huawei.smartaudioplugin`) and uploads through `CervicalHealthyApi`; the desktop app can only toggle the device switch and capture raw frames
 
 ## Notes
 
 - Gesture values come from `assets/touchsetting/config_zca1.json`, head control from `assets/headcontrol/config_zca1.json`, capabilities from `assets/config/config_ZCA1.json` and `assets/feature_config.json` of HUAWEI AI Life 2.0.7.321.
 - Volume switches: noisy boost via `big_volume_new` (`0x2B88`/`0x2B87`, legacy fallback `0x2B80`/`0x2B7F`), quiet reduction via `smart_call_volume` (`0x2B23`/`0x2B22`). Both are response-gated; read-back on hardware is still unverified.
 - The swipe write packet (`2b 1e 01 01 <left> 02 01 <right>`) was reconstructed from `Lcom/huawei/audiodevicekit/audiobluetooth/layer/data/mbb/d;->u4`; it has not been verified on hardware yet.
+- Cervical-health command IDs come from `com.huawei.audiodevicekit.audiobluetooth.constant.Command`: `GLASS_DATA_SWITCH_SET 0x71`, `GLASS_DATA_HEARTBEAT 0x72`, `GLASS_DATA_HEAD 0x73`, `GLASS_HISTORY_DATA_SWITCH_SET 0x74`, `GLASS_HISTORY_DATA 0x75`, `GLASS_SWITCH_SETTING 0x76`, `GLASS_SWITCH_QUERY 0x77`, `GLASS_SWITCH_DURATION_SETTING 0x79`, `GLASS_REDUCE 0x7A`, `GLASS_HISTORY_DATA_DELETE 0x7B`, `GLASS_ABILITY 0x7C`. The `0x2B` service byte is inferred from the shared intelligent-service channel; payload layout for the data frames is unknown, so they are only logged verbatim.

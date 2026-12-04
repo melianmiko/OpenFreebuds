@@ -230,6 +230,11 @@
     <message><source>Raises media volume further in noisy environments. May affect sound quality; not recommended for prolonged use.</source><translation>在嘈杂环境中播放媒体时进一步增大音量（可能影响音质），不建议长时间使用。</translation></message>
     <message><source>Quiet environment volume</source><translation>安静环境音量</translation></message>
     <message><source>Reduce volume in quiet environments</source><translation>安静环境减小音量</translation></message>
+    <message><source>Cervical health (experimental)</source><translation>颈椎健康（实验性）</translation></message>
+    <message><source>Enable posture monitoring</source><translation>开启姿态监测</translation></message>
+    <message><source>Frames received: 0</source><translation>已接收数据帧：0</translation></message>
+    <message><source>Frames received: {}</source><translation>已接收数据帧：{}</translation></message>
+    <message><source>Experimental. Probes the glasses' posture commands and records raw frames in the log; decoded angles are not available yet.</source><translation>实验性功能。将探测眼镜的姿态指令并把原始数据帧写入日志，暂未解码角度数据。</translation></message>
     <message><source>Lowers call and media volume automatically in quiet environments, based on the ambient noise level.</source><translation>在安静环境中通话和播放媒体时，根据环境噪声自动减小音量。</translation></message>
     <message><source>Answer call</source><translation>接听电话</translation></message>
     <message><source>Answer or reject calls by nodding or shaking your head.</source><translation>通过点头或摇头接听或拒接电话。</translation></message>

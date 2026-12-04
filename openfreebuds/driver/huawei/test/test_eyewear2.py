@@ -61,6 +61,7 @@ def test_eyewear2_handler_set():
         "config_big_volume",
         "config_smart_call_volume",
         "config_head_control",
+        "config_cervical_health",
     ):
         assert handler_id in handler_ids, f"missing handler: {handler_id}"
 
