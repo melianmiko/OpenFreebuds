@@ -27,6 +27,10 @@ class OfbQtSoundQualityModule(Ui_OfbQtSoundQualityModule, OfbQtCommonModule):
         super().__init__(*args, **kwargs)
 
         self.eq_preset_option_names = get_eq_preset_names()
+        self.awareness_option_names = {
+            "ambient": self.tr("Ambient mode"),
+            "voice_boost": self.tr("Voice boost"),
+        }
 
         self.menu_actions = [
             (self.tr("New preset…"), self.new_preset),
@@ -56,6 +60,7 @@ class OfbQtSoundQualityModule(Ui_OfbQtSoundQualityModule, OfbQtCommonModule):
 
         self.setupUi(self)
 
+        self.awareness_root.hide()
         self.spatial_audio_toggle.hide()
 
         self.undo_btn.setIcon(
@@ -107,6 +112,15 @@ class OfbQtSoundQualityModule(Ui_OfbQtSoundQualityModule, OfbQtCommonModule):
             with blocked_signals(self.spatial_audio_toggle):
                 self.spatial_audio_toggle.setChecked(spatial == "true")
 
+        if (refresh_controls or event.is_changed("sound", "awareness_mode")
+                or event.is_changed("sound", "awareness_mode_options")):
+            awareness = (sound or {}).get("awareness_mode")
+            options = (sound or {}).get("awareness_mode_options")
+            visible = bool(awareness and options)
+            self.awareness_root.setVisible(visible)
+            fill_combo_box(self.awareness_box, options.split(",") if visible else [],
+                           self.awareness_option_names, awareness)
+
         if sound is None:
             return
 
@@ -150,6 +164,12 @@ class OfbQtSoundQualityModule(Ui_OfbQtSoundQualityModule, OfbQtCommonModule):
         if not self.spatial_audio_toggle.isHidden():
             await self._set_sound_property(self.spatial_audio_toggle, "spatial_audio", json.dumps(enabled),
                                            self.spatial_audio_toggle.text())
+
+    @asyncSlot(int)
+    async def on_awareness_change(self, index: int):
+        value = self.awareness_box.itemData(index)
+        if value is not None and not self.awareness_root.isHidden():
+            await self._set_sound_property(self.awareness_box, "awareness_mode", value, self.awareness_root.title())
 
     async def _set_sound_property(self, control: QWidget, prop: str, value: str, title: str):
         if not control.isEnabled():

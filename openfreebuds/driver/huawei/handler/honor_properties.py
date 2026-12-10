@@ -30,6 +30,7 @@ _LONG_TAP_IN_CALL = {0: "tap_action_reject", 1: "tap_action_off"}
 # The X10 Pro UI profile hides the phone's AI Recording action (triple tap value 4).
 _SETTINGS = {
     ("sound", "equalizer_preset"): (3, 5, _EQ),
+    ("sound", "awareness_mode"): (3, 6, {0: "ambient", 1: "voice_boost"}),
     ("sound", "spatial_audio"): (6, 0, _SWITCH),
     ("config", "auto_pause"): (6, 1, _SWITCH),
     ("action", "double_tap_in_call"): (4, 0, _DOUBLE_TAP_IN_CALL),
@@ -125,7 +126,7 @@ class OfbHonorPropertiesHandler(OfbDriverHandlerHuawei):
     async def _publish(self, group: str, prop: str, raw_value: int):
         options = _SETTINGS[group, prop][2]
         props = {prop: options.get(raw_value, f"unknown_{raw_value}")}
-        if group == "action" or prop == "equalizer_preset":
+        if group == "action" or prop in ("equalizer_preset", "awareness_mode"):
             prefix = prop.removesuffix("_left").removesuffix("_right")
             props[f"{prefix}_options"] = ",".join(options.values())
         await self.driver.put_property(group, None, props, extend_group=True)
