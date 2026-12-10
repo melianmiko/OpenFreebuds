@@ -12,9 +12,10 @@ Tested on Fedora with firmware `V20.0.0.144` and model ID `SCT-T10C`. OpenFreebu
 | ANC strength | The four settings that OpenFreebuds calls Normal, Comfort, Ultra, and Dynamic each changed and read back. Those labels come from the existing Huawei driver. |
 | In-ear status | OpenFreebuds reads the initial status of both earbuds. The firmware reported each bud as out of the ear before wear and each as in the ear during wear. |
 | EQ | **Sound quality** offers Default, Bass-boost, Voices, and Treble-boost. All four values changed and read back on the earbuds. |
-| Wear detection | The **Other settings** switch changed and read back in both states. Automatic pausing during playback was not tested. |
-| Gestures | The earbuds accepted and reported the left and right double-tap, triple-tap, and long-press assignments, including the in-call double tap and long press. Gesture actions during playback and calls were not tested. |
-| Multipoint | The **Dual-connect** panel can change the global switch and read the paired-device list. The playback flag can stay off during direct PipeWire playback. Audio switching between two hosts was not tested. |
+| Wear detection | The **Other settings** switch changed and read back in both states. Pausing and resuming during playback worked on the test setup with the media-control helper. |
+| Gestures | The earbuds accepted and reported the left and right double-tap, triple-tap, and long-press assignments. The in-call assignments were written and read back without testing them during a call. |
+| Long-press ANC cycle | In **Gestures**, use **Preferred modes** to choose which modes the **Switch noise control mode** action cycles through. The choice applies to both earbuds. Changing to cancellation and awareness and restoring all three modes both read back. Whether the gesture skips Off with the two-mode setting was not tested by ear. |
+| Multipoint | The **Dual-connect** panel can change the global switch and read the paired-device list. Two Fedora hosts were connected at the same time. Audio handoff was not tested, and playback status can stay off during direct PipeWire playback. |
 | Spatial audio | **Sound quality** can switch spatial audio on and off. The earbuds returned the expected setting, and the separate spatial-status query confirmed that it turned on. Its audible effect was not tested. |
 | Awareness mode | **Sound quality** can select Ambient mode or Voice boost. Both settings read back; their audible effect was not tested. |
 | Find earbuds | **Other settings** can ring and stop either connected bud. The owner heard the rings, and the earbuds reported the matching start and stop states for each side. Starting requires the selected bud to report that it is out of the ear. |
@@ -23,7 +24,7 @@ The earbuds can reject ANC changes when either bud reports that it is out of the
 
 ## Unmapped settings
 
-OpenFreebuds does not edit the long-press ANC cycle or offer a prompt-language switch for this model. The tested earbuds kept playing Chinese ANC prompts after accepting British English language requests.
+OpenFreebuds does not offer a prompt-language switch for this model. The tested earbuds kept playing Chinese ANC prompts after accepting British English language requests.
 
 The HONOR profile provides four EQ presets and no custom EQ bands.
 
@@ -31,4 +32,4 @@ The HONOR profile provides four EQ presets and no custom EQ bands.
 
 The driver uses Huawei MBB frames over the standard Serial Port service, UUID `00001101-0000-1000-8000-00805f9b34fb`, on RFCOMM channel 1.
 
-The settings use commands `01 3A` (read) and `01 39` (write). Their indices and values come from HONOR's [T19C service map](https://contentplatform-drcn.hihonorcdn.com/HCEPBusiness/T19C/en/service_text.json).
+EQ, wear detection, gesture assignments, spatial audio, and awareness mode use commands `01 3A` (read) and `01 39` (write). Their indices and values come from HONOR's [T19C service map](https://contentplatform-drcn.hihonorcdn.com/HCEPBusiness/T19C/en/service_text.json). The long-press ANC cycle uses `2B 19` to read both earbuds and `2B 18` to write the same choice to both.
