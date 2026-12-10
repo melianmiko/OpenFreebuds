@@ -34,6 +34,7 @@ async def test_honor_multipoint_reads_peers_and_clears_them_when_unavailable(lis
 
     assert await driver.get_property("dual_connect", "enabled") == "true"
     assert await driver.get_property("dual_connect", "manage_devices") == "false"
+    assert await driver.get_property("dual_connect", "disconnect_devices") == "true"
     devices = json.loads(await driver.get_property("dual_connect", "devices"))
     assert [(device["name"], device["connected"]) for device in devices.values()] == [
         ("Laptop", True), ("Phone", False),
@@ -108,3 +109,49 @@ async def test_honor_multipoint_refresh_reads_wire_lengths(second_connected):
 
     devices = json.loads(await driver.get_property("dual_connect", "devices"))
     assert [(device["name"], device["connected"], device["playing"]) for device in devices.values()] == expected
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("disconnect_current", [False, True])
+async def test_honor_multipoint_confirms_disconnect_without_an_ack(disconnect_current, monkeypatch):
+    identifier = b"A" * 44
+    read_switch = HuaweiSppPackage.read_rq(b"\x2b\x2e", [1]).to_bytes()
+    read_devices = HuaweiSppPackage.read_rq(b"\x2b\x33", [1]).to_bytes()
+    read_current = HuaweiSppPackage.read_rq(b"\x2b\x39", [1]).to_bytes()
+    disconnect = HuaweiSppPackage.change_rq_nowait(b"\x2b\x34", [(1, identifier), (2, 0)]).to_bytes()
+
+    def list_reply(connected):
+        record = b"\x03\x06Laptop\x05\x2c" + identifier + b"\x06\x01" + bytes([connected])
+        return [HuaweiSppPackage(b"\x2b\x33", [(1, b"\x02" + bytes([len(record)]) + record)]).to_bytes()]
+
+    responses = {
+        read_switch: [HuaweiSppPackage(b"\x2b\x2e", [(1, 1)]).to_bytes()],
+        read_devices: list_reply(1),
+        read_current: [HuaweiSppPackage(b"\x2b\x39", [(1, identifier if disconnect_current else b"B" * 44)]).to_bytes()],
+    }
+    driver = FbDriverHuaweiGenericFixture([OfbHonorDualConnectHandler()], responses)
+    await driver.start()
+
+    async def is_online():
+        return not disconnect_current
+
+    send_nowait = driver._send_nowait
+
+    async def send(package):
+        await send_nowait(package)
+        if package.to_bytes() == disconnect:
+            responses[read_devices] = [] if disconnect_current else list_reply(0)
+
+    monkeypatch.setattr(driver, "_send_nowait", send)
+    monkeypatch.setattr(driver, "is_device_online", is_online)
+    await driver.set_property("dual_connect", "disconnect", identifier.hex())
+
+    sent = [packet for direction, packet in driver.package_log if direction == "send"]
+    assert sent == [read_devices, read_current, disconnect] + ([] if disconnect_current else [read_devices])
+    if not disconnect_current:
+        await driver.set_property("dual_connect", "disconnect", identifier.hex())
+        with pytest.raises(OfbDriverError, match="no longer list"):
+            await driver.set_property("dual_connect", "disconnect", "unknown")
+        assert driver.package_log.count(("send", disconnect)) == 1
+        devices = json.loads(await driver.get_property("dual_connect", "devices"))
+        assert devices[identifier.hex()]["connected"] is False

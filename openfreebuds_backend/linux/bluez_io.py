@@ -4,7 +4,7 @@ from contextlib import suppress
 from typing import Optional
 
 from dbus_next import BusType
-from dbus_next.errors import DBusError
+from dbus_next.errors import DBusError, InterfaceNotFoundError
 from dbus_next.aio import MessageBus, ProxyObject
 from dbus_next.introspection import Node
 
@@ -28,7 +28,7 @@ class DBusConn:
 
 # noinspection PyUnresolvedReferences
 async def bt_is_connected(address):
-    with suppress(AttributeError):
+    with suppress(AttributeError, DBusError, InterfaceNotFoundError):
         device, device_introspect = await _dbus_find_bt_device(address)
         if device is None:
             return None
@@ -111,19 +111,12 @@ async def _dbus_find_bt_device(address: str) -> tuple[Optional[ProxyObject], Opt
         # noinspection PyUnresolvedReferences
         all_objects = await obj_manager.call_get_managed_objects()
 
-        for path in all_objects:
-            if "org.bluez.Device1" in all_objects[path]:
+        for path, interfaces in all_objects.items():
+            addr = interfaces.get("org.bluez.Device1", {}).get("Address")
+            if addr is not None and addr.value == address:
                 device_introspect = await DBusConn.system.introspect("org.bluez", path)
                 device = DBusConn.system.get_proxy_object("org.bluez", path, device_introspect)
-                properties = device.get_interface("org.freedesktop.DBus.Properties")
-                # noinspection PyUnresolvedReferences
-                addr = await properties.call_get("org.bluez.Device1", "Address")
-
-                try:
-                    if addr.value == address:
-                        return device, device_introspect
-                except AttributeError:
-                    pass
+                return device, device_introspect
 
     return None, None
 
