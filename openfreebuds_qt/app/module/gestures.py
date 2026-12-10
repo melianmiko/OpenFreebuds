@@ -54,6 +54,8 @@ class OfbQtGesturesModule(Ui_OfbQtGesturesModule, OfbQtCommonModule):
 
         self.gesture_names = {
             "tap_action_answer": self.tr("Answer call"),
+            "tap_action_answer_end": self.tr("Answer or end call"),
+            "tap_action_reject": self.tr("Reject call"),
             "tap_action_change_volume": self.tr("Adjust volume"),
             "tap_action_vol_up": self.tr("Increase volume"),
             "tap_action_vol_down": self.tr("Decrease volume"),

@@ -1,8 +1,29 @@
 import pytest
 
 from openfreebuds.driver.huawei.driver.debug import FbDriverHuaweiGenericFixture
+from openfreebuds.driver.huawei.driver.per_model.honor_earbuds_x10_pro import _HonorEarbudsX10ProWearHandler
 from openfreebuds.driver.huawei.handler.state_in_ear import OfbHuaweiStateInEarHandler
 from openfreebuds.driver.huawei.package import HuaweiSppPackage
+from openfreebuds.exceptions import OfbDriverError
+
+
+@pytest.mark.asyncio
+async def test_read_initial_state():
+    request = HuaweiSppPackage.read_rq(b'\x2b\x25', [1, 2])
+    response = HuaweiSppPackage(b'\x2b\x25', [(1, 1), (2, 1)])
+    handler = _HonorEarbudsX10ProWearHandler()
+    responses = {request.to_bytes(): [response.to_bytes()]}
+    driver = FbDriverHuaweiGenericFixture(
+        [handler], responses,
+    )
+    await driver.start()
+
+    assert await driver.get_property("state", "in_ear") == "true"
+
+    responses[request.to_bytes()] = [HuaweiSppPackage(b'\x2b\x25', [(1, 1)]).to_bytes()]
+    with pytest.raises(OfbDriverError, match="both wear states"):
+        await handler.on_init()
+    assert await driver.get_property("state", "in_ear") == "false"
 
 
 @pytest.mark.asyncio

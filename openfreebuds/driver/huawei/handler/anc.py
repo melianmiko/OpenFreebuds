@@ -56,8 +56,10 @@ class OfbHuaweiAncHandler(OfbDriverHandlerHuawei):
             self.cancel_level_options[3] = "dynamic"
 
     async def on_init(self):
-        resp = await self.driver.send_package(HuaweiSppPackage.read_rq(b"\x2b\x2a", [1, 2]))
-        await self.on_package(resp)
+        await self.on_package(await self._read_anc())
+
+    async def _read_anc(self) -> HuaweiSppPackage:
+        return await self.driver.send_package(HuaweiSppPackage.read_rq(b"\x2b\x2a", [1, 2]))
 
     async def on_package(self, pkg: HuaweiSppPackage):
         data = pkg.find_param(1)
@@ -88,21 +90,24 @@ class OfbHuaweiAncHandler(OfbDriverHandlerHuawei):
         else:
             options = self.awareness_level_options
 
-        value_byte = reverse_dict(options)[value]
-        value_byte = int(value_byte).to_bytes(1, byteorder="big")
-
+        code = reverse_dict(options)[value]
         if prop == "mode":
-            # Change mode
-            data = value_byte + (b"\x00" if value_byte == 0 else b"\xff")
+            data = self._mode_change_data(code)
         else:
-            # Just change level
-            active_mode_value = int(self.active_mode).to_bytes(1, byteorder="big")
-            data = active_mode_value + value_byte
+            data = bytes([self.active_mode, code])
+        await self._write_anc(data)
 
+    def _mode_change_data(self, mode: int) -> bytes:
+        return bytes([mode, 0xff])
+
+    async def _write_anc(self, data: bytes):
+        await self._send_anc(data)
+        await self.on_init()
+
+    async def _send_anc(self, data: bytes) -> HuaweiSppPackage:
         pkg = HuaweiSppPackage.change_rq(cmd=b"\x2b\x04",
                                          parameters=[
                                              (1, data)
                                          ])
 
-        await self.driver.send_package(pkg)
-        await self.on_init()
+        return await self.driver.send_package(pkg)
