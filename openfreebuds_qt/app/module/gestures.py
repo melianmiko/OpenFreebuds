@@ -1,14 +1,17 @@
+from contextlib import suppress
 from dataclasses import dataclass
 from typing import Optional
 
-from PyQt6.QtWidgets import QLabel, QComboBox, QGridLayout
+from PyQt6.QtWidgets import QLabel, QComboBox, QGridLayout, QMessageBox
 from qasync import asyncSlot
 
 from openfreebuds import OfbEventKind
+from openfreebuds.exceptions import OfbError
 from openfreebuds.utils.logger import create_logger
+from openfreebuds.utils.stupid_rpc import RemoteError
 from openfreebuds_qt.utils.core_event import OfbCoreEvent
 from openfreebuds_qt.app.module.common import OfbQtCommonModule
-from openfreebuds_qt.utils.qt_utils import fill_combo_box
+from openfreebuds_qt.utils.qt_utils import exec_msg_box_async, fill_combo_box
 from openfreebuds_qt.designer.module_geatures import Ui_OfbQtGesturesModule
 
 log = create_logger("OfbQtGesturesModule")
@@ -131,9 +134,7 @@ class OfbQtGesturesModule(Ui_OfbQtGesturesModule, OfbQtCommonModule):
         if not event.is_changed("action") and not event.kind_match(OfbEventKind.DEVICE_CHANGED):
             return
 
-        actions = await self.ofb.get_property("action")
-        if not actions:
-            return
+        actions = await self.ofb.get_property("action") or {}
 
         for row in self._ui_rows:
             options_id = f"{row.settings_prefix}_options"
@@ -157,8 +158,13 @@ class OfbQtGesturesModule(Ui_OfbQtGesturesModule, OfbQtCommonModule):
         @asyncSlot(int)
         async def _on_change_left(index: int):
             ident = f"{row.settings_prefix}_left" if row.is_separate else row.settings_prefix
-            value = row.options[index]
-            await self.ofb.set_property("action", ident, value)
+            value = row.left_combo.itemData(index)
+            if value is None or row.left_combo.isHidden():
+                return
+            if row.settings_prefix == "noise_control":
+                await self._set_noise_control(row.left_combo, ident, value)
+            else:
+                await self.ofb.set_property("action", ident, value)
 
         @asyncSlot(int)
         async def _on_change_right(index: int):
@@ -171,3 +177,26 @@ class OfbQtGesturesModule(Ui_OfbQtGesturesModule, OfbQtCommonModule):
             row.right_combo.currentIndexChanged[int].connect(_on_change_right)
 
         self._ui_rows.append(row)
+
+    async def _set_noise_control(self, combo: QComboBox, prop: str, value: str):
+        if not combo.isEnabled():
+            return
+        combo.setEnabled(False)
+        try:
+            await self.ofb.set_property("action", prop, value)
+        except (OfbError, OSError, RemoteError) as error:
+            log.warning("Could not change the noise control cycle: %s", error)
+            with suppress(OfbError, OSError, RemoteError):
+                await self.update_ui(OfbCoreEvent(OfbEventKind.PROPERTY_CHANGED, "action", prop))
+            dialog = QMessageBox(
+                QMessageBox.Icon.Warning, self.long_anc_label.text(),
+                self.tr("Could not confirm the noise control cycle on the earbuds."),
+                QMessageBox.StandardButton.Ok, self,
+            )
+            dialog.setModal(True)
+            try:
+                await exec_msg_box_async(dialog)
+            finally:
+                dialog.deleteLater()
+        finally:
+            combo.setEnabled(True)
