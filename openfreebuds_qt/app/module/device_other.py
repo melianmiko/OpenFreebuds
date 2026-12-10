@@ -1,12 +1,19 @@
 import json
+from contextlib import suppress
 
+from PyQt6.QtWidgets import QMessageBox
 from qasync import asyncSlot
 
 from openfreebuds import OfbEventKind
+from openfreebuds.exceptions import OfbError
+from openfreebuds.utils.logger import create_logger
+from openfreebuds.utils.stupid_rpc import RemoteError
 from openfreebuds_qt.utils.core_event import OfbCoreEvent
 from openfreebuds_qt.app.module.common import OfbQtCommonModule
-from openfreebuds_qt.utils.qt_utils import blocked_signals, qt_error_handler
+from openfreebuds_qt.utils.qt_utils import blocked_signals, exec_msg_box_async, qt_error_handler
 from openfreebuds_qt.designer.device_other import Ui_OfbQtDeviceOtherSettingsModule
+
+log = create_logger("OfbQtDeviceOtherSettingsModule")
 
 LANGUAGE_OPTION_MAPPING = {
     "en-GB": "English (British)",
@@ -65,7 +72,23 @@ class OfbQtDeviceOtherSettingsModule(Ui_OfbQtDeviceOtherSettingsModule, OfbQtCom
     @asyncSlot(bool)
     async def on_auto_pause_toggle(self, value: bool):
         async with qt_error_handler("OfbQtDeviceOtherSettingsModule_SetAutoPause", self.ctx):
-            await self.ofb.set_property("config", "auto_pause", json.dumps(value))
+            try:
+                await self.ofb.set_property("config", "auto_pause", json.dumps(value))
+            except (OfbError, OSError, RemoteError) as error:
+                log.warning("Could not change wear detection: %s", error)
+                with suppress(OfbError, OSError, RemoteError):
+                    state = await self.ofb.get_property("config", "auto_pause")
+                    with blocked_signals(self.auto_pause_toggle):
+                        self.auto_pause_toggle.setChecked(state == "true")
+                dialog = QMessageBox(
+                    QMessageBox.Icon.Warning, self.auto_pause_root.title(),
+                    self.tr("Could not confirm the wear detection setting on the earbuds."),
+                    QMessageBox.StandardButton.Ok, self,
+                )
+                try:
+                    await exec_msg_box_async(dialog)
+                finally:
+                    dialog.deleteLater()
 
     @asyncSlot(int)
     async def on_language_select(self, index: int):

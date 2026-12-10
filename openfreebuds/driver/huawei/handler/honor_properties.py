@@ -75,14 +75,18 @@ class OfbHonorPropertiesHandler(OfbDriverHandlerHuawei):
             raise ValueError(f"Invalid value for {prop}: {value}")
 
         async with self._lock:
-            response = await self.driver.send_package(HuaweiSppPackage.change_rq(self._WRITE, [
+            request = HuaweiSppPackage.change_rq(self._WRITE, [
                 (1, service.to_bytes(4, "big")),
                 (2, index.to_bytes(4, "big")),
                 (3, desired.to_bytes(4, "big")),
-            ]))
+            ])
+            try:
+                response = await self.driver.send_package(request)
+            except TimeoutError:
+                response = None
             actual = await self._read(service, index)
             await self._publish(group, prop, actual)
-            if response.find_param(0x7f) != b"\x00\x01\x86\xa0" or actual != desired:
+            if actual != desired or (response is not None and response.find_param(0x7f) != b"\x00\x01\x86\xa0"):
                 raise OfbDriverError(f"The earbuds did not apply the {prop} setting")
 
     async def _read(self, service: int, index: int, timeout: int = 5) -> int:

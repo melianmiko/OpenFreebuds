@@ -28,6 +28,16 @@ async def test_cancellation_mode_reuses_level_reported_while_off():
     assert driver.package_log[0] == ("send", write.to_bytes())
     assert await driver.get_property("anc", "level") == "ultra"
 
+    turn_off = HuaweiSppPackage.change_rq(b"\x2b\x04", [(1, b"\x00\x00")]).to_bytes()
+    responses[turn_off] = [ack.to_bytes()]
+    responses[read.to_bytes()] = [HuaweiSppPackage(b"\x2b\x2a", [(1, b"\x00\x00")]).to_bytes()]
+    await driver.set_property("anc", "mode", "normal")
+
+    responses[read.to_bytes()] = [on.to_bytes()]
+    await driver.set_property("anc", "mode", "cancellation")
+    assert driver.package_log[-4] == ("send", write.to_bytes())
+    assert await driver.get_property("anc", "level") == "ultra"
+
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(("handler", "level"), [(OfbHuaweiAncHandler, 0xff), (_HonorEarbudsX10ProAncHandler, 0)])

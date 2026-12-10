@@ -23,8 +23,8 @@ class _HonorEarbudsX10ProAncHandler(OfbHuaweiAncHandler):
         state = pkg.find_param(1)
         if len(state) == 2:
             level, mode = state
-            # Awareness has its own levels. A valid cancellation level can also be reported in Off.
-            if mode in (0, 1) and level in self.cancel_level_options:
+            # An Off reply can seed the level, but cannot replace a known cancellation level.
+            if level in self.cancel_level_options and (mode == 1 or (mode == 0 and self._cancel_level is None)):
                 self._cancel_level = level
         await super().on_package(pkg)
 
@@ -46,7 +46,7 @@ class _HonorEarbudsX10ProAncHandler(OfbHuaweiAncHandler):
     async def _write_anc(self, data: bytes):
         reply = await self._send_anc(data)
         if reply.find_param(2) != b"\x00":
-            with suppress(TimeoutError, ConnectionError):
+            with suppress(TimeoutError, ConnectionError, OfbDriverError):
                 await self.on_init()
             raise OfbDriverError("The earbuds rejected the noise control setting")
 

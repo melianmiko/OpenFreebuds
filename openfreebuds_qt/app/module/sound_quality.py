@@ -1,20 +1,23 @@
 import asyncio
 import json
+from contextlib import suppress
 
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QIcon
-from PyQt6.QtWidgets import QSlider, QMenu, QInputDialog, QMessageBox, QFileDialog
+from PyQt6.QtWidgets import QSlider, QMenu, QInputDialog, QMessageBox, QFileDialog, QWidget
 from qasync import asyncSlot
 
-from openfreebuds.exceptions import OfbTooManyItemsError
+from openfreebuds import OfbEventKind
+from openfreebuds.exceptions import OfbError, OfbTooManyItemsError
 from openfreebuds.utils.logger import create_logger
+from openfreebuds.utils.stupid_rpc import RemoteError
 from openfreebuds_qt.app.module.common import OfbQtCommonModule
 from openfreebuds_qt.designer.sound_quality import Ui_OfbQtSoundQualityModule
 from openfreebuds_qt.qt_i18n import get_eq_preset_names
 from openfreebuds_qt.utils import get_img_colored
 from openfreebuds_qt.utils.async_dialog import run_dialog_async
 from openfreebuds_qt.utils.core_event import OfbCoreEvent
-from openfreebuds_qt.utils.qt_utils import fill_combo_box, blocked_signals, qt_error_handler
+from openfreebuds_qt.utils.qt_utils import fill_combo_box, blocked_signals, exec_msg_box_async, qt_error_handler
 
 log = create_logger("OfbQtSoundQualityModule")
 
@@ -133,6 +136,32 @@ class OfbQtSoundQualityModule(Ui_OfbQtSoundQualityModule, OfbQtCommonModule):
                         self._eq_rows[i].setValue(value)
                         self._eq_rows[i].setToolTip(str(value))
 
+    async def _set_sound_property(self, control: QWidget, prop: str, value: str, title: str):
+        if not control.isEnabled():
+            return
+        control.setEnabled(False)
+        try:
+            await self.ofb.set_property("sound", prop, value)
+        except (OfbError, OSError, RemoteError) as error:
+            log.warning("Could not change %s: %s", prop, error)
+            with suppress(OfbError, OSError, RemoteError):
+                await self.update_ui(OfbCoreEvent(OfbEventKind.PROPERTY_CHANGED, "sound", prop))
+            if isinstance(error, OfbTooManyItemsError):
+                self.dialog_too_many_presets.show()
+            else:
+                dialog = QMessageBox(
+                    QMessageBox.Icon.Warning, title,
+                    self.tr("Could not confirm the setting on the earbuds."),
+                    QMessageBox.StandardButton.Ok, self,
+                )
+                dialog.setModal(True)
+                try:
+                    await exec_msg_box_async(dialog)
+                finally:
+                    dialog.deleteLater()
+        finally:
+            control.setEnabled(True)
+
     @asyncSlot()
     async def on_custom_save(self):
         async with qt_error_handler("OfbQtSoundQualityModule_EqCustomSave", self.ctx):
@@ -155,16 +184,14 @@ class OfbQtSoundQualityModule(Ui_OfbQtSoundQualityModule, OfbQtCommonModule):
 
     @asyncSlot(int)
     async def on_eq_preset_change(self, index: int):
-        async with qt_error_handler("OfbQtSoundQualityModule_ChangePreset", self.ctx):
-            value = self._eq_last_options[index]
+        if not 0 <= index < len(self._eq_last_options):
+            return
+        value = self._eq_last_options[index]
 
-            if value in self._last_copy_options:
-                self.dialog_preset_copy.show()
+        if value in self._last_copy_options:
+            self.dialog_preset_copy.show()
 
-            try:
-                await self.ofb.set_property("sound", "equalizer_preset", value)
-            except OfbTooManyItemsError:
-                self.dialog_too_many_presets.show()
+        await self._set_sound_property(self.eq_preset_box, "equalizer_preset", value, self.eq_root.title())
 
     @asyncSlot()
     async def new_preset(self):
