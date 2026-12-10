@@ -8,6 +8,7 @@ from openfreebuds.driver.huawei.handler import (
     OfbHuaweiInfoHandler,
     OfbHuaweiStateInEarHandler,
 )
+from openfreebuds.driver.huawei.handler.dual_connect.honor import OfbHonorDualConnectHandler
 from openfreebuds.driver.huawei.handler.honor_properties import OfbHonorPropertiesHandler
 from openfreebuds.driver.huawei.package import HuaweiSppPackage
 from openfreebuds.exceptions import OfbDriverError
@@ -73,6 +74,8 @@ class _HonorEarbudsX10ProWearHandler(OfbHuaweiStateInEarHandler):
 class OfbDriverHonorEarbudsX10Pro(OfbDriverHuaweiGeneric):
     """HONOR Earbuds X10 Pro (SCT-T10C), using standard SPP."""
 
+    variable_tlv_commands = (b"\x2b\x33",)
+
     def __init__(self, address):
         super().__init__(address)
         self._spp_service_port = 1
@@ -81,5 +84,6 @@ class OfbDriverHonorEarbudsX10Pro(OfbDriverHuaweiGeneric):
             OfbHuaweiBatteryHandler(),
             _HonorEarbudsX10ProWearHandler(),
             _HonorEarbudsX10ProAncHandler(),
+            OfbHonorDualConnectHandler(),
             OfbHonorPropertiesHandler(),
         ]

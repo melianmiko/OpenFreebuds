@@ -26,6 +26,8 @@ class OfbHuaweiResponseReceiver(asyncio.Event):
 
 
 class OfbDriverHuaweiGeneric(OfbDriverSppGeneric):
+    variable_tlv_commands: tuple[bytes, ...] = ()
+
     def __init__(self, address):
         super().__init__(address)
         self.__pending_responses: dict[bytes, OfbHuaweiResponseReceiver] = {}
@@ -98,9 +100,11 @@ class OfbDriverHuaweiGeneric(OfbDriverSppGeneric):
 
     async def _handle_raw_pkg(self, pkg):
         try:
-            pkg = HuaweiSppPackage.from_bytes(pkg)
+            pkg = HuaweiSppPackage.from_bytes(
+                pkg, variable_tlv_lengths=pkg[4:6] in self.variable_tlv_commands,
+            )
             log.debug(f"RX {pkg}")
-        except (AssertionError, OfbPackageChecksumError):
+        except (AssertionError, OfbPackageChecksumError, ValueError):
             log.info(f"Got non-parsable package {pkg.hex()}, ignoring")
             return
 
