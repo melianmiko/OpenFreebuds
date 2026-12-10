@@ -4,7 +4,7 @@ from contextlib import suppress
 
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QIcon
-from PyQt6.QtWidgets import QSlider, QMenu, QInputDialog, QMessageBox, QFileDialog, QWidget
+from PyQt6.QtWidgets import QFileDialog, QInputDialog, QMenu, QMessageBox, QSlider, QWidget
 from qasync import asyncSlot
 
 from openfreebuds import OfbEventKind
@@ -56,6 +56,8 @@ class OfbQtSoundQualityModule(Ui_OfbQtSoundQualityModule, OfbQtCommonModule):
 
         self.setupUi(self)
 
+        self.spatial_audio_toggle.hide()
+
         self.undo_btn.setIcon(
             QIcon(get_img_colored("undo", self.palette().text().color().getRgb()))
         )
@@ -98,6 +100,13 @@ class OfbQtSoundQualityModule(Ui_OfbQtSoundQualityModule, OfbQtCommonModule):
     async def update_ui(self, event: OfbCoreEvent):
         sound = await self.ofb.get_property("sound")
         self.list_item.setVisible(sound is not None)
+        refresh_controls = event.kind_match(OfbEventKind.DEVICE_CHANGED) or sound is None
+        if refresh_controls or event.is_changed("sound", "spatial_audio"):
+            spatial = (sound or {}).get("spatial_audio")
+            self.spatial_audio_toggle.setVisible(spatial in ("true", "false"))
+            with blocked_signals(self.spatial_audio_toggle):
+                self.spatial_audio_toggle.setChecked(spatial == "true")
+
         if sound is None:
             return
 
@@ -135,6 +144,12 @@ class OfbQtSoundQualityModule(Ui_OfbQtSoundQualityModule, OfbQtCommonModule):
                     with blocked_signals(self._eq_rows[i]):
                         self._eq_rows[i].setValue(value)
                         self._eq_rows[i].setToolTip(str(value))
+
+    @asyncSlot(bool)
+    async def on_spatial_audio_toggle(self, enabled: bool):
+        if not self.spatial_audio_toggle.isHidden():
+            await self._set_sound_property(self.spatial_audio_toggle, "spatial_audio", json.dumps(enabled),
+                                           self.spatial_audio_toggle.text())
 
     async def _set_sound_property(self, control: QWidget, prop: str, value: str, title: str):
         if not control.isEnabled():

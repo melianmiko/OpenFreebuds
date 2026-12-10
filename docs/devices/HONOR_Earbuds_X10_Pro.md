@@ -14,6 +14,7 @@ Tested on Fedora with firmware `V20.0.0.144` and model ID `SCT-T10C`. OpenFreebu
 | EQ | **Sound quality** offers Default, Bass-boost, Voices, and Treble-boost. All four values changed and read back on the earbuds. |
 | Wear detection | The **Other settings** switch changed and read back in both states. Automatic pausing during playback was not tested. |
 | Gestures | The earbuds accepted and reported the left and right double-tap, triple-tap, and long-press assignments, including the in-call double tap and long press. Gesture actions during playback and calls were not tested. |
+| Spatial audio | **Sound quality** can switch spatial audio on and off. The earbuds returned the expected setting, and the separate spatial-status query confirmed that it turned on. Its audible effect was not tested. |
 
 The earbuds can reject ANC changes when either bud reports that it is out of the ear. The driver checks the reply and reads the mode back after each write. To re-enter cancellation, it sends the last reported cancellation level. If the earbuds haven't reported one, it uses Dynamic.
 

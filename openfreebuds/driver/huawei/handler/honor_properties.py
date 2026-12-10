@@ -30,6 +30,7 @@ _LONG_TAP_IN_CALL = {0: "tap_action_reject", 1: "tap_action_off"}
 # The X10 Pro UI profile hides the phone's AI Recording action (triple tap value 4).
 _SETTINGS = {
     ("sound", "equalizer_preset"): (3, 5, _EQ),
+    ("sound", "spatial_audio"): (6, 0, _SWITCH),
     ("config", "auto_pause"): (6, 1, _SWITCH),
     ("action", "double_tap_in_call"): (4, 0, _DOUBLE_TAP_IN_CALL),
     ("action", "double_tap_left"): (4, 2, _DOUBLE_TAP),
