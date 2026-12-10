@@ -9,6 +9,7 @@ from openfreebuds.driver.huawei.handler import (
     OfbHuaweiStateInEarHandler,
 )
 from openfreebuds.driver.huawei.handler.dual_connect.honor import OfbHonorDualConnectHandler
+from openfreebuds.driver.huawei.handler.find_earbuds import OfbHonorFindEarbudsHandler
 from openfreebuds.driver.huawei.handler.honor_properties import OfbHonorPropertiesHandler
 from openfreebuds.driver.huawei.package import HuaweiSppPackage
 from openfreebuds.exceptions import OfbDriverError
@@ -86,4 +87,5 @@ class OfbDriverHonorEarbudsX10Pro(OfbDriverHuaweiGeneric):
             _HonorEarbudsX10ProAncHandler(),
             OfbHonorDualConnectHandler(),
             OfbHonorPropertiesHandler(),
+            OfbHonorFindEarbudsHandler(),
         ]

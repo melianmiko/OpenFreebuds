@@ -17,6 +17,7 @@ Tested on Fedora with firmware `V20.0.0.144` and model ID `SCT-T10C`. OpenFreebu
 | Multipoint | The **Dual-connect** panel can change the global switch and read the paired-device list. The playback flag can stay off during direct PipeWire playback. Audio switching between two hosts was not tested. |
 | Spatial audio | **Sound quality** can switch spatial audio on and off. The earbuds returned the expected setting, and the separate spatial-status query confirmed that it turned on. Its audible effect was not tested. |
 | Awareness mode | **Sound quality** can select Ambient mode or Voice boost. Both settings read back; their audible effect was not tested. |
+| Find earbuds | **Other settings** can ring and stop either connected bud. The owner heard the rings, and the earbuds reported the matching start and stop states for each side. Starting requires the selected bud to report that it is out of the ear. |
 
 The earbuds can reject ANC changes when either bud reports that it is out of the ear. The driver checks the reply and reads the mode back after each write. To re-enter cancellation, it sends the last reported cancellation level. If the earbuds haven't reported one, it uses Dynamic.
 

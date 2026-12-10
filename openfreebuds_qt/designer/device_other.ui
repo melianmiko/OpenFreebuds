@@ -47,6 +47,36 @@
     </widget>
    </item>
    <item>
+    <widget class="QGroupBox" name="find_root">
+     <property name="title">
+      <string>Find earbuds</string>
+     </property>
+      <layout class="QGridLayout" name="find_layout">
+       <item row="0" column="0">
+       <widget class="QPushButton" name="ring_left_button">
+        <property name="text">
+         <string>Ring left earbud</string>
+        </property>
+       </widget>
+      </item>
+       <item row="0" column="1">
+       <widget class="QPushButton" name="ring_right_button">
+        <property name="text">
+         <string>Ring right earbud</string>
+        </property>
+       </widget>
+       </item>
+       <item row="1" column="0" colspan="2">
+        <widget class="QLabel" name="ring_warning">
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+    </widget>
+   </item>
+   <item>
     <widget class="QGroupBox" name="low_latency_root">
      <property name="title">
       <string>Networking</string>
@@ -166,10 +196,24 @@
     </hint>
    </hints>
   </connection>
+  <connection>
+   <sender>ring_left_button</sender>
+   <signal>clicked()</signal>
+   <receiver>OfbQtDeviceOtherSettingsModule</receiver>
+   <slot>on_ring_left_clicked()</slot>
+  </connection>
+  <connection>
+   <sender>ring_right_button</sender>
+   <signal>clicked()</signal>
+   <receiver>OfbQtDeviceOtherSettingsModule</receiver>
+   <slot>on_ring_right_clicked()</slot>
+  </connection>
  </connections>
  <slots>
   <slot>on_auto_pause_toggle(bool)</slot>
   <slot>on_language_select(int)</slot>
   <slot>on_low_latency_toggle(bool)</slot>
+  <slot>on_ring_left_clicked()</slot>
+  <slot>on_ring_right_clicked()</slot>
  </slots>
 </ui>

@@ -36,7 +36,8 @@ class IOpenFreebuds(Subscription):
     async def get_property(self, group: str = None, prop: str = None, fallback=None):
         raise NotImplementedError("Not implemented")
 
-    async def set_property(self, group: str, prop: str, value: str):
+    async def set_property(self, group: str, prop: str, value: str, *, device_address: str | None = None):
+        """Write a property, optionally requiring the active device to match the address."""
         raise NotImplementedError("Not implemented")
 
     async def run_shortcut(self, *args, no_catch: bool = False):

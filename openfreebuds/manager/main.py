@@ -103,10 +103,13 @@ class OfbManager(IOpenFreebuds):
         return await self._driver.get_property(group, prop, fallback)
 
     @rpc
-    async def set_property(self, group: str, prop: str, value: str):
-        if self._driver is None:
+    async def set_property(self, group: str, prop: str, value: str, *, device_address: str | None = None):
+        driver = self._driver
+        if driver is None:
             raise OfbNoDeviceError("Attempt to write prop without device")
-        await self._driver.set_property(group, prop, value)
+        if device_address is not None and driver.device_address != device_address:
+            raise OfbNoDeviceError("The active device changed before the property could be written")
+        await driver.set_property(group, prop, value)
 
     @rpc
     async def run_shortcut(self, *args, no_catch: bool = False):
