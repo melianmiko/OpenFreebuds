@@ -27,6 +27,7 @@ class OfbQtDualConnectModule(Ui_OfbQtDualConnectModule, OfbQtCommonModule):
         self._can_manage_devices = False
         self._can_disconnect_devices = False
         self._can_unpair_devices = False
+        self._can_unpair_current_host = False
         self._current_host = ""
         self._device_action_in_progress = False
         self._refresh_in_progress = False
@@ -42,11 +43,13 @@ class OfbQtDualConnectModule(Ui_OfbQtDualConnectModule, OfbQtCommonModule):
                 self._can_manage_devices = False
                 self._can_disconnect_devices = False
                 self._can_unpair_devices = False
+                self._can_unpair_current_host = False
                 self._current_host = ""
                 return
             self._can_manage_devices = data.get("manage_devices") != "false"
             self._can_disconnect_devices = data.get("disconnect_devices") == "true"
             self._can_unpair_devices = data.get("unpair_devices") == "true"
+            self._can_unpair_current_host = data.get("unpair_current_host") == "true"
             self._current_host = data.get("current_host", "")
             if self._can_manage_devices and "devices" not in data:
                 return
@@ -72,7 +75,8 @@ class OfbQtDualConnectModule(Ui_OfbQtDualConnectModule, OfbQtCommonModule):
 
             if not event.is_changed("dual_connect", "devices") \
                     and not event.is_changed("dual_connect", "preferred_device"):
-                if event.is_changed("dual_connect", "current_host") or event.is_changed("dual_connect", "unpair_devices"):
+                if any(event.is_changed("dual_connect", prop)
+                       for prop in ("current_host", "unpair_devices", "unpair_current_host")):
                     self._set_current_device(self._current_index)
                 return
 
@@ -149,6 +153,7 @@ class OfbQtDualConnectModule(Ui_OfbQtDualConnectModule, OfbQtCommonModule):
             return
         addr, device = self._all_data[self._current_index]
         current_host = self._current_host
+        unpair_current = unpair and addr == current_host
         self._device_action_in_progress = True
         self._set_current_device(self._current_index)
         try:
@@ -159,6 +164,9 @@ class OfbQtDualConnectModule(Ui_OfbQtDualConnectModule, OfbQtCommonModule):
                 confirmation = self.tr("Unpair %1 from your headphones?")
                 detail = self.tr("You'll need to pair this device again to reconnect it.")
                 failure = self.tr("Could not confirm the device was unpaired.")
+                if unpair_current:
+                    confirmation = self.tr("Unpair this computer (%1)?")
+                    detail = self.tr("Your headphones will disconnect. You'll need to pair them again in Bluetooth settings.")
             else:
                 title = self.tr("Disconnect")
                 confirmation = self.tr("Disconnect %1 from your headphones?")
@@ -180,12 +188,15 @@ class OfbQtDualConnectModule(Ui_OfbQtDualConnectModule, OfbQtCommonModule):
             box.setInformativeText(detail)
             box.setModal(True)
             box.setDefaultButton(QMessageBox.StandardButton.Cancel)
+            if unpair_current:
+                box.button(QMessageBox.StandardButton.Ok).setText(self.tr("Unpair"))
             result = await exec_msg_box_async(box)
             box.deleteLater()
             if result == QMessageBox.StandardButton.Ok:
-                await self._set_honor_property(
-                    action, addr, failure, device_address=device_address,
-                )
+                if unpair_current:
+                    await self._unpair_current_host(addr, device_address)
+                else:
+                    await self._set_honor_property(action, addr, failure, device_address=device_address)
         finally:
             self._device_action_in_progress = False
             self._set_current_device(self._current_index)
@@ -210,7 +221,8 @@ class OfbQtDualConnectModule(Ui_OfbQtDualConnectModule, OfbQtCommonModule):
         )
         self.button_unpair.setEnabled(
             self._can_manage_devices or (
-                self._can_unpair_devices and bool(self._current_host) and addr != self._current_host
+                self._can_unpair_devices and bool(self._current_host)
+                and (addr != self._current_host or self._can_unpair_current_host)
                 and not self._device_action_in_progress
             )
         )
@@ -287,6 +299,26 @@ class OfbQtDualConnectModule(Ui_OfbQtDualConnectModule, OfbQtCommonModule):
                               QMessageBox.StandardButton.Ok, self)
             box.finished.connect(box.deleteLater)
             box.open()
+
+    async def _unpair_current_host(self, addr: str, device_address: str):
+        icon = QMessageBox.Icon.Warning
+        try:
+            result = await self.ofb.set_property("dual_connect", "unpair_current", addr, device_address=device_address)
+        except (OfbError, OSError, RemoteError) as error:
+            log.warning("Could not unpair this computer: %s", error)
+            message = self.tr("Could not unpair this computer. Check Bluetooth settings before trying again.")
+        else:
+            if result["local_pairing_removed"]:
+                message = self.tr("This computer's saved Bluetooth pairing was cleared.")
+                if result["earbuds_confirmed"]:
+                    icon = QMessageBox.Icon.Information
+            else:
+                message = self.tr("Could not clear this computer's saved pairing. Use Forget in Bluetooth settings.")
+            if not result["earbuds_confirmed"]:
+                message += "\n\n" + self.tr("The headphones did not confirm that they removed the pairing.")
+        box = QMessageBox(icon, self.tr("Unpair this computer"), message, QMessageBox.StandardButton.Ok, self.window())
+        box.finished.connect(box.deleteLater)
+        box.open()
 
     @asyncSlot()
     async def on_unpair(self):

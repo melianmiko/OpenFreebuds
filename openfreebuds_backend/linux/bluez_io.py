@@ -71,6 +71,31 @@ async def bt_disconnect(address):
         return False
 
 
+async def bt_unpair(address: str, adapter_address: str) -> bool:
+    address = address.upper()
+    adapter_address = adapter_address.upper()
+    try:
+        await DBusConn.prepare()
+        objects = await DBusConn.bluez.get_interface("org.freedesktop.DBus.ObjectManager").call_get_managed_objects()
+        adapter_path = next((path for path, interfaces in objects.items()
+                             if (adapter := interfaces.get("org.bluez.Adapter1"))
+                             and adapter["Address"].value == adapter_address), None)
+        if adapter_path is None:
+            return False
+
+        for path, interfaces in objects.items():
+            device = interfaces.get("org.bluez.Device1")
+            if device and device["Address"].value == address and device["Adapter"].value == adapter_path:
+                node = await DBusConn.system.introspect("org.bluez", adapter_path)
+                adapter_proxy = DBusConn.system.get_proxy_object("org.bluez", adapter_path, node)
+                await adapter_proxy.get_interface("org.bluez.Adapter1").call_remove_device(path)
+                break
+        return True
+    except (OSError, DBusError, InterfaceNotFoundError):
+        log.exception("Failed to remove the pairing for %s on %s", address, adapter_address)
+        return False
+
+
 async def bt_list_devices():
     scan_results = []
 

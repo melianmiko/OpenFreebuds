@@ -28,8 +28,8 @@ async def test_set_property_binds_a_write_to_the_active_driver():
 @pytest.mark.asyncio
 async def test_rpc_set_property_rejects_a_device_changed_after_confirmation(monkeypatch):
     manager = OfbManager()
-    first = Mock(device_address="first", set_property=AsyncMock())
-    second = Mock(device_address="second", set_property=AsyncMock())
+    first = Mock(device_address="first", set_property=AsyncMock(return_value=None))
+    second = Mock(device_address="second", set_property=AsyncMock(return_value=None))
     manager._driver = first
     manager._device_tags = ("HONOR", "first")
 
@@ -54,3 +54,7 @@ async def test_rpc_set_property_rejects_a_device_changed_after_confirmation(monk
 
         await client.set_property("find_earbuds", "left", "false", device_address="second")
         second.set_property.assert_awaited_once_with("find_earbuds", "left", "false")
+
+        result = {"earbuds_confirmed": False, "local_pairing_removed": True}
+        second.set_property.return_value = result
+        assert await client.set_property("dual_connect", "unpair_current", "host-id", device_address="second") == result

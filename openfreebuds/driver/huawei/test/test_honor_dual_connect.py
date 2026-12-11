@@ -1,7 +1,9 @@
 import json
+from unittest.mock import AsyncMock
 
 import pytest
 
+import openfreebuds_backend
 from openfreebuds.driver.huawei.driver.debug import FbDriverHuaweiGenericFixture
 from openfreebuds.driver.huawei.driver.per_model.honor_earbuds_x10_pro import OfbDriverHonorEarbudsX10Pro
 from openfreebuds.driver.huawei.handler.dual_connect.honor import OfbHonorDualConnectHandler
@@ -189,7 +191,7 @@ async def test_honor_multipoint_unpairs_only_the_selected_peer(peer_connected, m
     driver = FbDriverHuaweiGenericFixture([OfbHonorDualConnectHandler()], responses)
     await driver.start()
 
-    with pytest.raises(OfbDriverError, match="unpair the current host"):
+    with pytest.raises(OfbDriverError, match="now the current host"):
         await driver.set_property("dual_connect", "unpair", laptop.hex())
     responses[read_current] = [HuaweiSppPackage(b"\x2b\x39").to_bytes()]
     with pytest.raises(OfbDriverError, match="did not identify the current host"):
@@ -215,3 +217,49 @@ async def test_honor_multipoint_unpairs_only_the_selected_peer(peer_connected, m
     devices = json.loads(await driver.get_property("dual_connect", "devices"))
     assert list(devices) == [laptop.hex()]
     assert devices[laptop.hex()]["connected"] is True
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("reply_status", "control_online", "remove_ok", "error"), [
+    (b"\x00\x01\x86\xa0", True, True, None),
+    (None, False, True, None),
+    (None, False, False, None),
+    (None, True, True, "did not confirm"),
+    (b"\x00\x01\x86\xa1", False, True, "rejected"),
+])
+async def test_honor_unpairs_the_current_host(reply_status, control_online, remove_ok, error, monkeypatch):
+    current = b"A" * 44
+    read_switch = HuaweiSppPackage.read_rq(b"\x2b\x2e", [1]).to_bytes()
+    read_devices = HuaweiSppPackage.read_rq(b"\x2b\x33", [1]).to_bytes()
+    read_current = HuaweiSppPackage.read_rq(b"\x2b\x39", [1]).to_bytes()
+    unpair = HuaweiSppPackage.change_rq(b"\x2b\x34", [(1, current), (2, 2)]).to_bytes()
+    responses = {
+        read_switch: [HuaweiSppPackage(b"\x2b\x2e", [(1, 1)]).to_bytes()],
+        read_devices: [HuaweiSppPackage(b"\x2b\x33", [(1, _peer(b"Laptop", current, True))]).to_bytes()],
+        read_current: [HuaweiSppPackage(b"\x2b\x39", [(1, current)]).to_bytes()],
+    }
+    if reply_status is not None:
+        responses[unpair] = [HuaweiSppPackage(b"\x2b\x34", [(127, reply_status)]).to_bytes()]
+    remove = AsyncMock(return_value=remove_ok)
+    monkeypatch.setattr(openfreebuds_backend, "bt_unpair", remove, raising=False)
+    driver = FbDriverHuaweiGenericFixture([OfbHonorDualConnectHandler()], responses)
+    driver.device_address = "earbuds"
+    monkeypatch.setattr(driver, "get_local_bluetooth_address", lambda: "local adapter")
+    monkeypatch.setattr(driver, "healthy", lambda: control_online)
+    await driver.start()
+    assert await driver.get_property("dual_connect", "unpair_current_host") == "true"
+
+    with pytest.raises(OfbDriverError, match="selected device as the current host"):
+        await driver.set_property("dual_connect", "unpair_current", (b"B" * 44).hex())
+    remove.assert_not_awaited()
+    assert driver.package_log.count(("send", unpair)) == 0
+
+    if error:
+        with pytest.raises(OfbDriverError, match=error):
+            await driver.set_property("dual_connect", "unpair_current", current.hex())
+        remove.assert_not_awaited()
+    else:
+        result = await driver.set_property("dual_connect", "unpair_current", current.hex())
+        assert result == {"earbuds_confirmed": reply_status is not None, "local_pairing_removed": remove_ok}
+        remove.assert_awaited_once_with("earbuds", "local adapter")
+    assert driver.package_log.count(("send", unpair)) == 1

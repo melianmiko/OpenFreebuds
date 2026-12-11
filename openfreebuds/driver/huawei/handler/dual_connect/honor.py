@@ -2,6 +2,7 @@ import asyncio
 import json
 from contextlib import suppress
 
+import openfreebuds_backend
 from openfreebuds.driver.huawei.driver.generic import OfbDriverHandlerHuawei
 from openfreebuds.driver.huawei.package import HuaweiSppPackage
 from openfreebuds.driver.huawei.utils import read_variable_tlvs
@@ -15,6 +16,7 @@ class OfbHonorDualConnectHandler(OfbDriverHandlerHuawei):
         ("dual_connect", "refresh"),
         ("dual_connect", "disconnect"),
         ("dual_connect", "unpair"),
+        ("dual_connect", "unpair_current"),
     ]
 
     # HONOR reverses the switch read/write IDs used by the Huawei handler.
@@ -48,6 +50,8 @@ class OfbHonorDualConnectHandler(OfbDriverHandlerHuawei):
                     raise OfbDriverError("The earbuds did not apply the multipoint setting")
             elif prop in ("disconnect", "unpair"):
                 await self._change_device(value, unpair=prop == "unpair")
+            elif prop == "unpair_current":
+                return await self._unpair_current_host(value)
             else:
                 await self._refresh(report_device_error=True)
 
@@ -67,7 +71,7 @@ class OfbHonorDualConnectHandler(OfbDriverHandlerHuawei):
         if not current or (unpair and not devices.get(current, {}).get("connected")):
             raise OfbDriverError("The earbuds did not identify the current host")
         if unpair and current == identifier:
-            raise OfbDriverError("Use Bluetooth settings to unpair the current host")
+            raise OfbDriverError("The selected device is now the current host")
 
         # Disconnecting the current host closes the control socket before it can reply.
         action = 2 if unpair else 0
@@ -94,6 +98,34 @@ class OfbHonorDualConnectHandler(OfbDriverHandlerHuawei):
             raise OfbDriverError("The earbuds did not confirm that the device was unpaired")
         raise OfbDriverError("The earbuds did not confirm that the device disconnected")
 
+    async def _unpair_current_host(self, identifier: str) -> dict[str, bool]:
+        unpair = getattr(openfreebuds_backend, "bt_unpair", None)
+        if unpair is None:
+            raise OfbDriverError("This platform does not support removing the local Bluetooth pairing")
+        if not identifier or await self._read_current_host() != identifier:
+            raise OfbDriverError("The earbuds did not identify the selected device as the current host")
+        adapter_address = self.driver.get_local_bluetooth_address()
+        if not adapter_address:
+            raise OfbDriverError("Could not identify this computer's Bluetooth adapter")
+
+        command = HuaweiSppPackage.change_rq(self._CHANGE_DEVICE, [(1, bytes.fromhex(identifier)), (2, 2)])
+        try:
+            reply = await self.driver.send_package(command, timeout=2)
+            status = reply.find_param(127)
+        except TimeoutError:
+            status = b""
+        confirmed = status == b"\x00\x01\x86\xa0"
+        if status and not confirmed:
+            raise OfbDriverError("The earbuds rejected the unpair request")
+        # Self-unpair can close RFCOMM before an acknowledgment arrives.
+        if not confirmed and self.driver.healthy():
+            raise OfbDriverError("The earbuds did not confirm the unpair request")
+
+        return {
+            "earbuds_confirmed": confirmed,
+            "local_pairing_removed": await unpair(self.driver.device_address, adapter_address),
+        }
+
     async def _refresh(self, *, report_device_error: bool = False) -> int:
         reply = await self.driver.send_package(HuaweiSppPackage.read_rq(self._READ_SWITCH, [1]))
         state = reply.find_param(1)
@@ -115,6 +147,7 @@ class OfbHonorDualConnectHandler(OfbDriverHandlerHuawei):
             "manage_devices": "false",
             "disconnect_devices": "true",
             "unpair_devices": "true",
+            "unpair_current_host": json.dumps(hasattr(openfreebuds_backend, "bt_unpair")),
             "current_host": current if current in devices else "",
             "devices": json.dumps(devices),
         }, extend_group=True)
