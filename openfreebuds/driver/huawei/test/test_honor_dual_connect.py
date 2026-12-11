@@ -10,23 +10,26 @@ from openfreebuds.driver.huawei.utils import crc16_xmodem
 from openfreebuds.exceptions import FbMissingHandlerError, OfbDriverError
 
 
+def _peer(name: bytes, identifier: bytes, connected: bool):
+    entry = b"\x03" + bytes([len(name)]) + name
+    entry += b"\x05" + bytes([len(identifier)]) + identifier
+    entry += b"\x06\x01" + bytes([connected])
+    return b"\x02" + bytes([len(entry)]) + entry
+
+
 @pytest.mark.asyncio
 @pytest.mark.parametrize("list_reply_missing", ["tag", "frame"])
 async def test_honor_multipoint_reads_peers_and_clears_them_when_unavailable(list_reply_missing):
-    def peer(name, identifier, connected):
-        entry = b"\x03" + bytes([len(name)]) + name
-        entry += b"\x05" + bytes([len(identifier)]) + identifier
-        entry += b"\x06\x01" + bytes([connected])
-        return b"\x02" + bytes([len(entry)]) + entry
-
     read_switch = HuaweiSppPackage.read_rq(b"\x2b\x2e", [1]).to_bytes()
     read_devices = HuaweiSppPackage.read_rq(b"\x2b\x33", [1]).to_bytes()
+    read_current = HuaweiSppPackage.read_rq(b"\x2b\x39", [1]).to_bytes()
     write_switch = HuaweiSppPackage.change_rq(b"\x2b\x2f", [(1, 0)]).to_bytes()
     responses = {
         read_switch: [HuaweiSppPackage(b"\x2b\x2e", [(1, 1)]).to_bytes()],
         read_devices: [HuaweiSppPackage(b"\x2b\x33", [
-            (1, peer(b"Laptop", b"A" * 44, 1) + peer(b"Phone", b"B" * 44, 0)),
+            (1, _peer(b"Laptop", b"A" * 44, True) + _peer(b"Phone", b"B" * 44, False)),
         ]).to_bytes()],
+        read_current: [HuaweiSppPackage(b"\x2b\x39", [(1, b"A" * 44)]).to_bytes()],
         write_switch: [HuaweiSppPackage(b"\x2b\x2f", [(127, bytes.fromhex("000186a0"))]).to_bytes()],
     }
     driver = FbDriverHuaweiGenericFixture([OfbHonorDualConnectHandler()], responses)
@@ -35,6 +38,8 @@ async def test_honor_multipoint_reads_peers_and_clears_them_when_unavailable(lis
     assert await driver.get_property("dual_connect", "enabled") == "true"
     assert await driver.get_property("dual_connect", "manage_devices") == "false"
     assert await driver.get_property("dual_connect", "disconnect_devices") == "true"
+    assert await driver.get_property("dual_connect", "unpair_devices") == "true"
+    assert await driver.get_property("dual_connect", "current_host") == (b"A" * 44).hex()
     devices = json.loads(await driver.get_property("dual_connect", "devices"))
     assert [(device["name"], device["connected"]) for device in devices.values()] == [
         ("Laptop", True), ("Phone", False),
@@ -51,6 +56,7 @@ async def test_honor_multipoint_reads_peers_and_clears_them_when_unavailable(lis
     await driver.set_property("dual_connect", "enabled", "false")
     assert await driver.get_property("dual_connect", "enabled") == "false"
     assert json.loads(await driver.get_property("dual_connect", "devices")) == {}
+    assert await driver.get_property("dual_connect", "current_host") == ""
 
     if list_reply_missing == "frame":
         with pytest.raises(OfbDriverError, match="did not report their paired devices"):
@@ -97,7 +103,11 @@ async def test_honor_multipoint_refresh_reads_wire_lengths(second_connected):
 
     read_switch = HuaweiSppPackage.read_rq(b"\x2b\x2e", [1]).to_bytes()
     read_devices = HuaweiSppPackage.read_rq(b"\x2b\x33", [1]).to_bytes()
-    responses = {read_switch: [HuaweiSppPackage(b"\x2b\x2e", [(1, 1)]).to_bytes()]}
+    read_current = HuaweiSppPackage.read_rq(b"\x2b\x39", [1]).to_bytes()
+    responses = {
+        read_switch: [HuaweiSppPackage(b"\x2b\x2e", [(1, 1)]).to_bytes()],
+        read_current: [HuaweiSppPackage(b"\x2b\x39", [(1, b"A" * 44)]).to_bytes()],
+    }
     driver = FbDriverHuaweiGenericFixture([OfbHonorDualConnectHandler()], responses)
     driver.variable_tlv_commands = OfbDriverHonorEarbudsX10Pro.variable_tlv_commands
     # Start with no tag 1, then exercise the panel's explicit refresh path.
@@ -109,6 +119,7 @@ async def test_honor_multipoint_refresh_reads_wire_lengths(second_connected):
 
     devices = json.loads(await driver.get_property("dual_connect", "devices"))
     assert [(device["name"], device["connected"], device["playing"]) for device in devices.values()] == expected
+    assert await driver.get_property("dual_connect", "current_host") == (b"A" * 44).hex()
 
 
 @pytest.mark.asyncio
@@ -121,8 +132,7 @@ async def test_honor_multipoint_confirms_disconnect_without_an_ack(disconnect_cu
     disconnect = HuaweiSppPackage.change_rq_nowait(b"\x2b\x34", [(1, identifier), (2, 0)]).to_bytes()
 
     def list_reply(connected):
-        record = b"\x03\x06Laptop\x05\x2c" + identifier + b"\x06\x01" + bytes([connected])
-        return [HuaweiSppPackage(b"\x2b\x33", [(1, b"\x02" + bytes([len(record)]) + record)]).to_bytes()]
+        return [HuaweiSppPackage(b"\x2b\x33", [(1, _peer(b"Laptop", identifier, connected))]).to_bytes()]
 
     responses = {
         read_switch: [HuaweiSppPackage(b"\x2b\x2e", [(1, 1)]).to_bytes()],
@@ -155,3 +165,53 @@ async def test_honor_multipoint_confirms_disconnect_without_an_ack(disconnect_cu
         assert driver.package_log.count(("send", disconnect)) == 1
         devices = json.loads(await driver.get_property("dual_connect", "devices"))
         assert devices[identifier.hex()]["connected"] is False
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("peer_connected", [False, True])
+async def test_honor_multipoint_unpairs_only_the_selected_peer(peer_connected, monkeypatch):
+    laptop = b"A" * 44
+    phone = b"B" * 44
+    read_switch = HuaweiSppPackage.read_rq(b"\x2b\x2e", [1]).to_bytes()
+    read_devices = HuaweiSppPackage.read_rq(b"\x2b\x33", [1]).to_bytes()
+    read_current = HuaweiSppPackage.read_rq(b"\x2b\x39", [1]).to_bytes()
+    unpair = HuaweiSppPackage.change_rq_nowait(b"\x2b\x34", [(1, phone), (2, 2)]).to_bytes()
+
+    def list_reply(*rows):
+        return [HuaweiSppPackage(b"\x2b\x33", [(1, b"".join(rows))]).to_bytes()]
+
+    laptop_row = _peer(b"Laptop", laptop, True)
+    responses = {
+        read_switch: [HuaweiSppPackage(b"\x2b\x2e", [(1, 1)]).to_bytes()],
+        read_devices: list_reply(laptop_row, _peer(b"Phone", phone, peer_connected)),
+        read_current: [HuaweiSppPackage(b"\x2b\x39", [(1, laptop)]).to_bytes()],
+    }
+    driver = FbDriverHuaweiGenericFixture([OfbHonorDualConnectHandler()], responses)
+    await driver.start()
+
+    with pytest.raises(OfbDriverError, match="unpair the current host"):
+        await driver.set_property("dual_connect", "unpair", laptop.hex())
+    responses[read_current] = [HuaweiSppPackage(b"\x2b\x39").to_bytes()]
+    with pytest.raises(OfbDriverError, match="did not identify the current host"):
+        await driver.set_property("dual_connect", "unpair", phone.hex())
+    assert [packet for direction, packet in driver.package_log if direction == "send"] == [read_devices, read_current] * 2
+
+    responses[read_current] = [HuaweiSppPackage(b"\x2b\x39", [(1, laptop)]).to_bytes()]
+    send_nowait = driver._send_nowait
+
+    async def send(package):
+        await send_nowait(package)
+        if package.to_bytes() == unpair:
+            responses[read_devices] = list_reply()
+        elif package.to_bytes() == read_devices and responses[read_devices] == list_reply():
+            responses[read_devices] = list_reply(laptop_row)
+
+    monkeypatch.setattr(driver, "_send_nowait", send)
+    driver.package_log.clear()
+    await driver.set_property("dual_connect", "unpair", phone.hex())
+
+    sent = [packet for direction, packet in driver.package_log if direction == "send"]
+    assert sent == [read_devices, read_current, unpair, read_devices, read_devices]
+    devices = json.loads(await driver.get_property("dual_connect", "devices"))
+    assert list(devices) == [laptop.hex()]
+    assert devices[laptop.hex()]["connected"] is True

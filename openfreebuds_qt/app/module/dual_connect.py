@@ -2,6 +2,7 @@ import json
 from contextlib import suppress
 
 from PIL import ImageQt
+from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import QListWidgetItem, QMessageBox
 from qasync import asyncSlot
@@ -25,7 +26,9 @@ class OfbQtDualConnectModule(Ui_OfbQtDualConnectModule, OfbQtCommonModule):
         self._all_data: list[tuple[str, dict]] = []
         self._can_manage_devices = False
         self._can_disconnect_devices = False
-        self._disconnect_in_progress = False
+        self._can_unpair_devices = False
+        self._current_host = ""
+        self._device_action_in_progress = False
         self._refresh_in_progress = False
 
         self.setupUi(self)
@@ -38,9 +41,13 @@ class OfbQtDualConnectModule(Ui_OfbQtDualConnectModule, OfbQtCommonModule):
             if not data:
                 self._can_manage_devices = False
                 self._can_disconnect_devices = False
+                self._can_unpair_devices = False
+                self._current_host = ""
                 return
             self._can_manage_devices = data.get("manage_devices") != "false"
             self._can_disconnect_devices = data.get("disconnect_devices") == "true"
+            self._can_unpair_devices = data.get("unpair_devices") == "true"
+            self._current_host = data.get("current_host", "")
             if self._can_manage_devices and "devices" not in data:
                 return
 
@@ -51,17 +58,22 @@ class OfbQtDualConnectModule(Ui_OfbQtDualConnectModule, OfbQtCommonModule):
 
             if self._can_manage_devices:
                 self.label_3.setText(self.tr("This page allows you to manage devices that are paired with your headphones."))
+            elif self._can_unpair_devices:
+                self.label_3.setText(self.tr("Disconnect or unpair devices here. Use Bluetooth settings to connect."))
             elif self._can_disconnect_devices:
                 self.label_3.setText(self.tr("Use Bluetooth settings to connect. Select a connected device to disconnect it."))
             else:
                 self.label_3.setText(self.tr("Turn multipoint on or off and view the paired devices."))
             self.button_toggle_connect.setVisible(self._can_manage_devices or self._can_disconnect_devices)
             for widget in (self.label_2, self.current_device_address,
-                           self.current_device_auto_connect, self.current_device_prefered, self.button_unpair):
+                           self.current_device_auto_connect, self.current_device_prefered):
                 widget.setVisible(self._can_manage_devices)
+            self.button_unpair.setVisible(self._can_manage_devices or self._can_unpair_devices)
 
             if not event.is_changed("dual_connect", "devices") \
                     and not event.is_changed("dual_connect", "preferred_device"):
+                if event.is_changed("dual_connect", "current_host") or event.is_changed("dual_connect", "unpair_devices"):
+                    self._set_current_device(self._current_index)
                 return
 
             # Setup devices list
@@ -86,12 +98,12 @@ class OfbQtDualConnectModule(Ui_OfbQtDualConnectModule, OfbQtCommonModule):
     def _set_current_device(self, index: int):
         self._current_index = index
         has_selection = 0 <= index < len(self._all_data)
-        for widget in (self.current_device_prefered, self.button_unpair):
-            widget.setEnabled(self._can_manage_devices and has_selection)
+        self.current_device_prefered.setEnabled(self._can_manage_devices and has_selection)
         if has_selection:
             self._update_current_device_view(*self._all_data[index])
         else:
             self.button_toggle_connect.setEnabled(False)
+            self.button_unpair.setEnabled(False)
             self.current_device_name.clear()
             self.current_device_address.clear()
             self.current_device_auto_connect.setEnabled(False)
@@ -116,7 +128,7 @@ class OfbQtDualConnectModule(Ui_OfbQtDualConnectModule, OfbQtCommonModule):
     async def on_connect_toggle(self):
         async with qt_error_handler("OfbQtDualConnectModule_ToggleConnect", self.ctx):
             if self._can_disconnect_devices and not self._can_manage_devices:
-                await self._disconnect_selected_device()
+                await self._change_selected_honor_device("disconnect")
                 return
             selected = await self._get_managed_device()
             if selected is None:
@@ -130,31 +142,52 @@ class OfbQtDualConnectModule(Ui_OfbQtDualConnectModule, OfbQtCommonModule):
                 json.dumps(not data["connected"])
             )
 
-    async def _disconnect_selected_device(self):
-        if self._disconnect_in_progress or not self.button_toggle_connect.isEnabled():
+    async def _change_selected_honor_device(self, action: str):
+        unpair = action == "unpair"
+        button = self.button_unpair if unpair else self.button_toggle_connect
+        if self._device_action_in_progress or not button.isEnabled():
             return
         addr, device = self._all_data[self._current_index]
-        self._disconnect_in_progress = True
-        self.button_toggle_connect.setEnabled(False)
+        current_host = self._current_host
+        self._device_action_in_progress = True
+        self._set_current_device(self._current_index)
         try:
             _, device_address = await self.ofb.get_device_tags()
+            detail = ""
+            if unpair:
+                title = self.tr("Unpair device")
+                confirmation = self.tr("Unpair %1 from your headphones?")
+                detail = self.tr("You'll need to pair this device again to reconnect it.")
+                failure = self.tr("Could not confirm the device was unpaired.")
+            else:
+                title = self.tr("Disconnect")
+                confirmation = self.tr("Disconnect %1 from your headphones?")
+                failure = self.tr("Could not confirm the device disconnected.")
+                if addr == current_host:
+                    confirmation = self.tr("Disconnect this computer (%1) from your headphones?")
+                    detail = self.tr("Audio from this computer will stop, and OpenFreebuds will lose its connection. "
+                                     "Use Bluetooth settings to reconnect your headphones.")
+                elif not current_host:
+                    detail = self.tr("If this is your computer, use Bluetooth settings to reconnect your headphones.")
             box = QMessageBox(
                 QMessageBox.Icon.Question,
-                self.tr("Disconnect"),
-                self.tr("Disconnect %1 from your headphones?").replace("%1", device["name"]),
+                title,
+                confirmation.replace("%1", device["name"]),
                 QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel,
                 self,
             )
+            box.setTextFormat(Qt.TextFormat.PlainText)
+            box.setInformativeText(detail)
             box.setModal(True)
             box.setDefaultButton(QMessageBox.StandardButton.Cancel)
             result = await exec_msg_box_async(box)
             box.deleteLater()
             if result == QMessageBox.StandardButton.Ok:
                 await self._set_honor_property(
-                    "disconnect", addr, self.tr("Could not confirm the device disconnected."), device_address=device_address,
+                    action, addr, failure, device_address=device_address,
                 )
         finally:
-            self._disconnect_in_progress = False
+            self._device_action_in_progress = False
             self._set_current_device(self._current_index)
 
     def _update_current_device_view(self, addr: str, data: dict):
@@ -172,7 +205,13 @@ class OfbQtDualConnectModule(Ui_OfbQtDualConnectModule, OfbQtCommonModule):
         )
         self.button_toggle_connect.setEnabled(
             self._can_manage_devices or (
-                self._can_disconnect_devices and data["connected"] and not self._disconnect_in_progress
+                self._can_disconnect_devices and data["connected"] and not self._device_action_in_progress
+            )
+        )
+        self.button_unpair.setEnabled(
+            self._can_manage_devices or (
+                self._can_unpair_devices and bool(self._current_host) and addr != self._current_host
+                and not self._device_action_in_progress
             )
         )
 
@@ -252,6 +291,9 @@ class OfbQtDualConnectModule(Ui_OfbQtDualConnectModule, OfbQtCommonModule):
     @asyncSlot()
     async def on_unpair(self):
         async with qt_error_handler("OfbQtDualConnectModule_Unpair", self.ctx):
+            if self._can_unpair_devices and not self._can_manage_devices:
+                await self._change_selected_honor_device("unpair")
+                return
             selected = await self._get_managed_device()
             if selected is None:
                 return
