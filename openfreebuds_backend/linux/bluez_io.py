@@ -4,7 +4,7 @@ from contextlib import suppress
 from typing import Optional
 
 from dbus_next import BusType
-from dbus_next.errors import DBusError
+from dbus_next.errors import DBusError, InterfaceNotFoundError
 from dbus_next.aio import MessageBus, ProxyObject
 from dbus_next.introspection import Node
 
@@ -28,7 +28,7 @@ class DBusConn:
 
 # noinspection PyUnresolvedReferences
 async def bt_is_connected(address):
-    with suppress(AttributeError):
+    with suppress(AttributeError, DBusError, InterfaceNotFoundError):
         device, device_introspect = await _dbus_find_bt_device(address)
         if device is None:
             return None
@@ -68,6 +68,31 @@ async def bt_disconnect(address):
         return True
     except DBusError:
         log.exception(f"Failed to change connection state of {address}")
+        return False
+
+
+async def bt_unpair(address: str, adapter_address: str) -> bool:
+    address = address.upper()
+    adapter_address = adapter_address.upper()
+    try:
+        await DBusConn.prepare()
+        objects = await DBusConn.bluez.get_interface("org.freedesktop.DBus.ObjectManager").call_get_managed_objects()
+        adapter_path = next((path for path, interfaces in objects.items()
+                             if (adapter := interfaces.get("org.bluez.Adapter1"))
+                             and adapter["Address"].value == adapter_address), None)
+        if adapter_path is None:
+            return False
+
+        for path, interfaces in objects.items():
+            device = interfaces.get("org.bluez.Device1")
+            if device and device["Address"].value == address and device["Adapter"].value == adapter_path:
+                node = await DBusConn.system.introspect("org.bluez", adapter_path)
+                adapter_proxy = DBusConn.system.get_proxy_object("org.bluez", adapter_path, node)
+                await adapter_proxy.get_interface("org.bluez.Adapter1").call_remove_device(path)
+                break
+        return True
+    except (OSError, DBusError, InterfaceNotFoundError):
+        log.exception("Failed to remove the pairing for %s on %s", address, adapter_address)
         return False
 
 
@@ -111,19 +136,12 @@ async def _dbus_find_bt_device(address: str) -> tuple[Optional[ProxyObject], Opt
         # noinspection PyUnresolvedReferences
         all_objects = await obj_manager.call_get_managed_objects()
 
-        for path in all_objects:
-            if "org.bluez.Device1" in all_objects[path]:
+        for path, interfaces in all_objects.items():
+            addr = interfaces.get("org.bluez.Device1", {}).get("Address")
+            if addr is not None and addr.value == address:
                 device_introspect = await DBusConn.system.introspect("org.bluez", path)
                 device = DBusConn.system.get_proxy_object("org.bluez", path, device_introspect)
-                properties = device.get_interface("org.freedesktop.DBus.Properties")
-                # noinspection PyUnresolvedReferences
-                addr = await properties.call_get("org.bluez.Device1", "Address")
-
-                try:
-                    if addr.value == address:
-                        return device, device_introspect
-                except AttributeError:
-                    pass
+                return device, device_introspect
 
     return None, None
 

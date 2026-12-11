@@ -4,6 +4,36 @@ def build_table_row(ln, val, description_table=None):
     return str(val).ljust(ln) + " | "
 
 
+def read_variable_tlvs(data: bytes):
+    offset = 0
+    while offset < len(data):
+        if offset + 1 == len(data):
+            raise ValueError("Incomplete Huawei TLV length")
+        tag, length = data[offset:offset + 2]
+        offset += 2
+
+        if length >= 0x80:
+            # The X10 Pro device list uses big-endian groups of seven bits.
+            # The high bit marks a continuation. Three groups cover the 16-bit frame length.
+            length &= 0x7f
+            for _ in range(2):
+                if offset == len(data):
+                    raise ValueError("Incomplete Huawei TLV length")
+                part = data[offset]
+                offset += 1
+                length = (length << 7) | (part & 0x7f)
+                if part < 0x80:
+                    break
+            else:
+                raise ValueError("Huawei TLV length uses more than three bytes")
+
+        end = offset + length
+        if end > len(data):
+            raise ValueError("Incomplete Huawei TLV value")
+        yield tag, data[offset:end]
+        offset = end
+
+
 def crc16_xmodem(data):
     crc16_tab = [0, 4129, 8258, 12387, 16516, 20645, 24774, 28903, -32504, -28375, -24246, -20117, -15988, -11859,
                  -7730,

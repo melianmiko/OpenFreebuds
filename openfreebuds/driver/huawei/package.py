@@ -1,4 +1,4 @@
-from openfreebuds.driver.huawei.utils import crc16_xmodem, build_table_row
+from openfreebuds.driver.huawei.utils import build_table_row, crc16_xmodem, read_variable_tlvs
 from openfreebuds.exceptions import OfbPackageChecksumError
 
 
@@ -99,7 +99,7 @@ class HuaweiSppPackage:
         return HuaweiSppPackage.from_bytes(data, validate_checksum=False).to_bytes()
 
     @staticmethod
-    def from_bytes(data: bytes, validate_checksum=False):
+    def from_bytes(data: bytes, validate_checksum=False, *, variable_tlv_lengths: bool = False):
         """
         Create Package from bytes.
         Used to parse incoming data.
@@ -117,6 +117,10 @@ class HuaweiSppPackage:
 
         command_id = data[4:6]
         package = HuaweiSppPackage(command_id)
+
+        if variable_tlv_lengths:
+            package.parameters.update(read_variable_tlvs(data[6:length + 3]))
+            return package
 
         position = 6
         while position < length + 3:

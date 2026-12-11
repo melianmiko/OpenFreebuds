@@ -60,6 +60,10 @@ class OfbDriverSppGeneric(OfbDriverGeneric):
     def healthy(self):
         return self.started and not self.__task_recv.done()
 
+    def get_local_bluetooth_address(self) -> str | None:
+        endpoint = self._writer.get_extra_info("sockname") if self._writer else None
+        return endpoint[0] if endpoint else None
+
     async def _loop_recv(self, reader):
         log.debug(f"Init recv task with {reader}")
         await asyncio.sleep(60)

@@ -25,6 +25,25 @@
     </widget>
    </item>
    <item>
+    <widget class="QCheckBox" name="spatial_audio_toggle">
+     <property name="text">
+      <string>Spatial audio</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="awareness_root">
+     <property name="title">
+      <string>Awareness mode</string>
+     </property>
+     <layout class="QVBoxLayout" name="awareness_layout">
+      <item>
+       <widget class="QComboBox" name="awareness_box"/>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
     <widget class="QGroupBox" name="sq_root">
      <property name="title">
       <string>Sound quality preference:</string>
@@ -320,6 +339,18 @@
     </hint>
    </hints>
   </connection>
+  <connection>
+   <sender>spatial_audio_toggle</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>OfbQtSoundQualityModule</receiver>
+   <slot>on_spatial_audio_toggle(bool)</slot>
+  </connection>
+  <connection>
+   <sender>awareness_box</sender>
+   <signal>activated(int)</signal>
+   <receiver>OfbQtSoundQualityModule</receiver>
+   <slot>on_awareness_change(int)</slot>
+  </connection>
  </connections>
  <slots>
   <slot>on_eq_preset_change(int)</slot>
@@ -327,5 +358,7 @@
   <slot>on_sq_set_connectivity()</slot>
   <slot>on_custom_save()</slot>
   <slot>on_custom_reset()</slot>
+  <slot>on_spatial_audio_toggle(bool)</slot>
+  <slot>on_awareness_change(int)</slot>
  </slots>
 </ui>
