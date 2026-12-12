@@ -23,12 +23,12 @@
     <message>
         <location filename="../../qt_i18n.py" line="16" />
         <source>Default</source>
-        <translation>默认</translation>
+        <translation>悦彰均衡</translation>
     </message>
     <message>
         <location filename="../../qt_i18n.py" line="17" />
         <source>Bass-boost</source>
-        <translation>重低音</translation>
+        <translation>悦彰低音</translation>
     </message>
     <message>
         <location filename="../../qt_i18n.py" line="18" />
@@ -38,17 +38,37 @@
     <message>
         <location filename="../../qt_i18n.py" line="19" />
         <source>Voices</source>
-        <translation>人声</translation>
+        <translation>悦彰人声</translation>
     </message>
     <message>
         <location filename="../../qt_i18n.py" line="20" />
         <source>Symphony</source>
-        <translation>交响乐</translation>
+        <translation>悦彰古典</translation>
     </message>
     <message>
         <location filename="../../qt_i18n.py" line="21" />
         <source>Hi-Fi Live</source>
         <translation>Hi-Fi 现场</translation>
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="22" />
+        <source>Movie</source>
+        <translation>电影模式</translation>
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="23" />
+        <source>Podcast</source>
+        <translation>播客人声</translation>
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="24" />
+        <source>Game</source>
+        <translation>游戏音效</translation>
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="25" />
+        <source>Sport</source>
+        <translation>运动模式</translation>
     </message>
 </context><context>
     <name>OfbDeviceAncLevelTrayMenu</name>
@@ -486,12 +506,12 @@
     <message>
         <location filename="../../app/module/gestures.py" line="58" />
         <source>Increase volume</source>
-        <translation type="unfinished" />
+        <translation>增大音量</translation>
     </message>
     <message>
         <location filename="../../app/module/gestures.py" line="59" />
         <source>Decrease volume</source>
-        <translation type="unfinished" />
+        <translation>减小音量</translation>
     </message>
     <message>
         <location filename="../../app/module/gestures.py" line="60" />
@@ -738,7 +758,7 @@
     <message>
         <location filename="../../app/main.py" line="86" />
         <source>Tray battery</source>
-        <translation type="unfinished" />
+        <translation>托盘电量</translation>
     </message>
     <message>
         <location filename="../../app/main.py" line="87" />
@@ -981,75 +1001,75 @@
     <message>
         <location filename="../../app/module/tray_battery.py" line="25" />
         <source>Show battery percentages in the system tray</source>
-        <translation type="unfinished" />
+        <translation>在系统托盘中显示电量百分比</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="53" />
         <location filename="../../app/module/tray_battery.py" line="30" />
         <source>Left earbud</source>
-        <translation type="unfinished" />
+        <translation>左耳</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="53" />
         <location filename="../../app/module/tray_battery.py" line="30" />
         <source>Right earbud</source>
-        <translation type="unfinished" />
+        <translation>右耳</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="54" />
         <location filename="../../app/module/tray_battery.py" line="31" />
         <source>Charging case</source>
-        <translation type="unfinished" />
+        <translation>充电盒</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="33" />
         <source>Customize indicator</source>
-        <translation type="unfinished" />
+        <translation>自定义指示器</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="36" />
         <source>Text color</source>
-        <translation type="unfinished" />
+        <translation>文字颜色</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="37" />
         <source>Background color</source>
-        <translation type="unfinished" />
+        <translation>背景颜色</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="42" />
         <source>Text size (100% = largest that fits)</source>
-        <translation type="unfinished" />
+        <translation>文字大小（100% = 最大适配）</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="44" />
         <source>Normal</source>
-        <translation type="unfinished">标准</translation>
+        <translation>标准</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="45" />
         <source>Bold</source>
-        <translation type="unfinished" />
+        <translation>粗体</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="46" />
         <source>Font weight</source>
-        <translation type="unfinished" />
+        <translation>字体粗细</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="48" />
         <source>Transparent background</source>
-        <translation type="unfinished" />
+        <translation>透明背景</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="50" />
         <source>Preview</source>
-        <translation type="unfinished" />
+        <translation>预览</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="65" />
         <source>Changes apply immediately. Icons appear when battery levels are available. On Windows, check the hidden icons (^) menu and drag the icons onto the taskbar.</source>
-        <translation type="unfinished" />
+        <translation>更改立即生效。电量可用时显示图标。在 Windows 上，请检查隐藏图标（^）菜单，将图标拖到任务栏。</translation>
     </message>
 </context><context>
     <name>OfbQtTrayMenu</name>
@@ -1240,17 +1260,17 @@
     <message>
         <location filename="../../tray/main.py" line="133" />
         <source>Left earbud</source>
-        <translation type="unfinished" />
+        <translation>左耳</translation>
     </message>
     <message>
         <location filename="../../tray/main.py" line="134" />
         <source>Right earbud</source>
-        <translation type="unfinished" />
+        <translation>右耳</translation>
     </message>
     <message>
         <location filename="../../tray/main.py" line="135" />
         <source>Charging case</source>
-        <translation type="unfinished" />
+        <translation>充电盒</translation>
     </message>
 </context><context>
     <name>ShortcutName</name>

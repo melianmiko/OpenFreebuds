@@ -19,6 +19,10 @@ def get_eq_preset_names():
         "equalizer_preset_voices": QApplication.translate("EqPresetName", "Voices"),
         "equalizer_preset_symphony": QApplication.translate("EqPresetName", "Symphony"),
         "equalizer_preset_hi_fi_live": QApplication.translate("EqPresetName", "Hi-Fi Live"),
+        "equalizer_preset_movie": QApplication.translate("EqPresetName", "Movie"),
+        "equalizer_preset_podcast": QApplication.translate("EqPresetName", "Podcast"),
+        "equalizer_preset_game": QApplication.translate("EqPresetName", "Game"),
+        "equalizer_preset_sport": QApplication.translate("EqPresetName", "Sport"),
     }
 
 

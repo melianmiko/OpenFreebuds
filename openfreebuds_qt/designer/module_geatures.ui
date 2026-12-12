@@ -79,7 +79,7 @@
      </property>
     </widget>
    </item>
-   <item row="11" column="1">
+   <item row="14" column="1">
     <spacer name="verticalSpacer">
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
@@ -141,6 +141,36 @@
    <item row="10" column="1" colspan="2">
     <widget class="QComboBox" name="swipe_left"/>
    </item>
+   <item row="11" column="0">
+    <widget class="QLabel" name="pinch_play_label">
+     <property name="text">
+      <string>按捏一下</string>
+     </property>
+    </widget>
+   </item>
+   <item row="11" column="1" colspan="2">
+    <widget class="QComboBox" name="pinch_play"/>
+   </item>
+   <item row="12" column="0">
+    <widget class="QLabel" name="pinch_next_label">
+     <property name="text">
+      <string>按捏两下</string>
+     </property>
+    </widget>
+   </item>
+   <item row="12" column="1" colspan="2">
+    <widget class="QComboBox" name="pinch_next"/>
+   </item>
+   <item row="13" column="0">
+    <widget class="QLabel" name="pinch_prev_label">
+     <property name="text">
+      <string>按捏三下</string>
+     </property>
+    </widget>
+   </item>
+   <item row="13" column="1" colspan="2">
+    <widget class="QComboBox" name="pinch_prev"/>
+   </item>
    <item row="5" column="2">
     <widget class="QComboBox" name="long_right"/>
    </item>
@@ -188,6 +218,9 @@
   <tabstop>long_in_call</tabstop>
   <tabstop>power_left</tabstop>
   <tabstop>swipe_left</tabstop>
+  <tabstop>pinch_play</tabstop>
+  <tabstop>pinch_next</tabstop>
+  <tabstop>pinch_prev</tabstop>
  </tabstops>
  <resources/>
  <connections/>

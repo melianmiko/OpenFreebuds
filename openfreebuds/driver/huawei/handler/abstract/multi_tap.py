@@ -6,12 +6,15 @@ from openfreebuds.utils import reverse_dict
 
 
 class OfbHuaweiAbstractTapActionHandler(OfbDriverHandlerHuawei):
-    def __init__(self, w_in_call=False, options_map: dict[int, str] | None = None):
+    def __init__(self, w_in_call=False, options_map: dict[int, str] | None = None, w_known_only=False,
+                 w_linked=False):
         self.prop_prefix = ""
         self.cmd_read = b""
         self.cmd_write = b""
 
         self.w_in_call = w_in_call
+        self.w_known_only = w_known_only
+        self.w_linked = w_linked
         self._raw_available_codes: list[int] = []
         self._left_code: int | None = None
         self._right_code: int | None = None
@@ -53,6 +56,10 @@ class OfbHuaweiAbstractTapActionHandler(OfbDriverHandlerHuawei):
             out = []
             seen = set()
             for v in value:
+                if self.w_known_only and v not in self._options:
+                    # Device reports codes that the official app doesn't expose
+                    # for this model, skip them instead of showing raw numbers.
+                    continue
                 act = self._options.get(v, str(v))
                 if act not in seen:
                     seen.add(act)
@@ -66,6 +73,11 @@ class OfbHuaweiAbstractTapActionHandler(OfbDriverHandlerHuawei):
                                            ",".join(self._options_call.values()))
 
     def _resolve_action_code(self, p_options: dict[int, str], value) -> int:
+        if self.w_known_only:
+            for code, act in p_options.items():
+                if act == value:
+                    return code
+            raise KeyError(f"Unknown action {value}")
         if self._raw_available_codes:
             for code in self._raw_available_codes:
                 if p_options.get(code) == value:
@@ -96,8 +108,17 @@ class OfbHuaweiAbstractTapActionHandler(OfbDriverHandlerHuawei):
         else:
             return
 
-        pkg = HuaweiSppPackage.change_rq(self.cmd_write, [
-            (p_type, code),
-        ])
+        if self.w_linked:
+            # FreeBuds 7 style: one linked setting for both earbuds.
+            params = [(1, code), (2, code)]
+        else:
+            params = [(p_type, code)]
+
+        if self.w_known_only:
+            # Devices like FreeBuds 7 don't always ACK tap-action writes, so
+            # don't block the UI for the full response timeout.
+            pkg = HuaweiSppPackage.change_rq_nowait(self.cmd_write, params)
+        else:
+            pkg = HuaweiSppPackage.change_rq(self.cmd_write, params)
         await self.driver.send_package(pkg)
         await self.driver.put_property(group, prop, value)
