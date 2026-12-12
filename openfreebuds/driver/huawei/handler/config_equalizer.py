@@ -12,10 +12,7 @@ KNOWN_BUILT_IN_PRESETS = {
     3: "equalizer_preset_treble",
     9: "equalizer_preset_voices",
 }
-FAKE_BUILT_IN_PRESETS = [
-    (-56, "equalizer_preset_symphony", "0f0f0afb0f190ffb322d"),
-    (-55, "equalizer_preset_hi_fi_live", "fb141e0a0000e7f60a00"),
-]
+FAKE_BUILT_IN_PRESETS = []
 FAKE_BUILT_IN_PRESETS_COPY_NAME = {
     "equalizer_preset_symphony": "Symphony (copy)",
     "equalizer_preset_hi_fi_live": "Hi-Fi Live (Copy)",
@@ -45,6 +42,10 @@ class OfbHuaweiEqualizerPresetHandler(OfbDriverHandlerHuawei):
             wo_read: bool = False,
             w_custom_rows: int = 10,
             w_custom_max_count: int = 3,
+            w_create_options: Optional[list[str]] = None,
+            w_extra_presets: Optional[list[tuple[int, str, str]]] = None,
+            w_hide_custom_labels: Optional[list[str]] = None,
+            w_raw_packets: Optional[dict[int, bytes]] = None,
     ):
         """
         Equalizer configuration handler
@@ -61,6 +62,9 @@ class OfbHuaweiEqualizerPresetHandler(OfbDriverHandlerHuawei):
         self.w_custom_rows = w_custom_rows
         self.w_custom_max_count = w_custom_max_count
         self.w_fake_built_in = w_fake_built_in
+        self.w_create_options = w_create_options
+        self.w_hide_custom_labels = w_hide_custom_labels or []
+        self.w_raw_packets = w_raw_packets or {}
         self.w_options_predefined: bool = w_presets is not None
 
         self.changes_saved: bool = True
@@ -72,6 +76,13 @@ class OfbHuaweiEqualizerPresetHandler(OfbDriverHandlerHuawei):
         if w_presets is not None:
             for i, name in w_presets.items():
                 self.default_preset_data.append((i, f'equalizer_preset_{name}', None))
+
+        # Built-in modes that carry their own curve data (written as custom payloads)
+        self._extra_preset_ids: set[int] = set()
+        if w_extra_presets:
+            for p_id, name, data in w_extra_presets:
+                self.default_preset_data.append((p_id, f'equalizer_preset_{name}', data))
+                self._extra_preset_ids.add(p_id)
 
         # Load predefined presets
         if w_fake_built_in:
@@ -209,7 +220,11 @@ class OfbHuaweiEqualizerPresetHandler(OfbDriverHandlerHuawei):
             self.preset_data.append((mode_id, mode_str, mode_data))
             log.info(f"Will create new preset id={mode_id}, data={mode_data}")
 
-        if mode_data is not None:
+        if mode_id in self.w_raw_packets:
+            # Preset that requires a full, vendor-captured frame
+            pkg = HuaweiSppPackage.from_bytes(self.w_raw_packets[mode_id])
+            pkg.response_id = b""
+        elif mode_data is not None:
             # Is custom mode, use advanced payload
             pkg = HuaweiSppPackage.change_rq(
                 b"\x2b\x49",
@@ -219,7 +234,7 @@ class OfbHuaweiEqualizerPresetHandler(OfbDriverHandlerHuawei):
             # Is built-in mode
             pkg = HuaweiSppPackage.change_rq(
                 b"\x2b\x49",
-                [(1, mode_id)]
+                [(1, bytes([mode_id & 0xFF]))]
             )
 
         self.changes_saved = True
@@ -254,24 +269,30 @@ class OfbHuaweiEqualizerPresetHandler(OfbDriverHandlerHuawei):
             offset = 0
             while offset < len(custom_modes):
                 mode_id, mode_label, mode_data = _parse_custom_mode(custom_modes[offset:offset + 36])
-                self.preset_data.append((mode_id, mode_label, mode_data))
-                # log.info(f"Read custom mode id={mode_id}, label={mode_label}, data={mode_data}")
+                hidden = any(h.lower() in mode_label.lower() for h in self.w_hide_custom_labels)
+                if not hidden:
+                    self.preset_data.append((mode_id, mode_label, mode_data))
                 offset += 36
 
         log.info(self.preset_data)
 
         new_props["equalizer_preset_options"] = ",".join([l for _, l, _ in self.preset_data])
         if self.w_custom and not self.w_fake_built_in:
-            new_props["equalizer_preset_create_options"] = ",".join(l for _, l, _ in FAKE_BUILT_IN_PRESETS)
+            if self.w_create_options is not None:
+                create_options = self.w_create_options
+            else:
+                create_options = [l for _, l, _ in FAKE_BUILT_IN_PRESETS]
+            new_props["equalizer_preset_create_options"] = ",".join(create_options)
 
         current_mode = package.find_param(2)
         if len(current_mode) == 1:
             current_mode = int.from_bytes(current_mode, byteorder="big", signed=True)
             value = f"unknown_{current_mode}"
             for p_id, label, data in self.preset_data:
-                if p_id == current_mode:
+                if p_id is not None and (p_id & 0xFF) == (current_mode & 0xFF):
                     value = label
-                    if data is not None:
+                    if data is not None and p_id not in self._extra_preset_ids \
+                            and p_id not in self.w_raw_packets:
                         new_props["equalizer_rows"] = json.dumps(_eq_bytes_to_array(data))
                     break
             new_props["equalizer_preset"] = value
@@ -297,7 +318,7 @@ def _build_payload(mode_id: int, mode_str: str, data: bytes | str, action: int):
     if isinstance(data, str):
         data = bytes.fromhex(data)
     return [
-        (1, mode_id),
+        (1, bytes([mode_id & 0xFF])),
         (2, len(data)),
         (3, data),
         (4, mode_str.encode("utf8")),

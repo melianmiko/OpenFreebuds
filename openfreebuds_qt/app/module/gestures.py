@@ -64,6 +64,8 @@ class OfbQtGesturesModule(Ui_OfbQtGesturesModule, OfbQtCommonModule):
             "tap_action_prev": self.tr("Prev track"),
             "tap_action_switch_device": self.tr("Switch device"),
             "tap_action_switch_anc": self.tr("Switch noise control mode"),
+            "pinch_enabled": self.tr("Enabled"),
+            "pinch_disabled": self.tr("Disabled"),
         }
 
         self.anc_pref_names = {
@@ -123,6 +125,24 @@ class OfbQtGesturesModule(Ui_OfbQtGesturesModule, OfbQtCommonModule):
                                      ui_names_map=self.gesture_names,
                                      label=self.swipe_label,
                                      left_combo=self.swipe_left,
+                                     is_separate=False))
+        self.setup_gesture_ui(_UiRow(grid=self.gridLayout,
+                                     settings_prefix="pinch_play_pause",
+                                     ui_names_map=self.gesture_names,
+                                     label=self.pinch_play_label,
+                                     left_combo=self.pinch_play,
+                                     is_separate=False))
+        self.setup_gesture_ui(_UiRow(grid=self.gridLayout,
+                                     settings_prefix="pinch_next",
+                                     ui_names_map=self.gesture_names,
+                                     label=self.pinch_next_label,
+                                     left_combo=self.pinch_next,
+                                     is_separate=False))
+        self.setup_gesture_ui(_UiRow(grid=self.gridLayout,
+                                     settings_prefix="pinch_prev",
+                                     ui_names_map=self.gesture_names,
+                                     label=self.pinch_prev_label,
+                                     left_combo=self.pinch_prev,
                                      is_separate=False))
 
     async def update_ui(self, event: OfbCoreEvent):
