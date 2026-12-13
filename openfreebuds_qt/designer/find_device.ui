@@ -106,6 +106,13 @@
        </widget>
       </item>
       <item>
+       <widget class="QLabel" name="box_mac_label">
+        <property name="text">
+         <string/>
+        </property>
+       </widget>
+      </item>
+      <item>
        <widget class="QWidget" name="box_battery_row" native="true">
         <layout class="QHBoxLayout" name="box_battery_layout">
          <property name="leftMargin">

@@ -2403,5 +2403,6 @@
             <source>The charging case is a separate Bluetooth Low Energy device. Keep it nearby and close any other app connected to it. Its battery level comes from the case broadcast and is coarse.</source>
             <translation>El estuche es un dispositivo Bluetooth de bajo consumo independiente. Mantenlo cerca y cierra cualquier otra aplicación conectada a él. El nivel de batería procede del anuncio del estuche y es aproximado.</translation>
         </message>
-    </context>
+        <message><source>Charging case address</source><translation>Dirección del estuche de carga</translation></message>
+</context>
 </TS>

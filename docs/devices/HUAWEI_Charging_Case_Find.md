@@ -23,6 +23,29 @@ CRC16`, so `HuaweiSppPackage` is reused unchanged.
 
 ## Discovery
 
+### Forward lookup: case MAC from the earbuds
+
+The earbuds know which case they were paired with. Device-info `0x0107`
+parameter **27 (0x1B)** returns the case MAC as six raw bytes:
+
+```
+request  01 07 01 1b 00
+response 01 07 1b 06 82 e6 1b 79 e5 c0
+                    ^^ little-endian, reverse to C0:E5:79:1B:E6:82
+```
+
+The bytes are **least-significant first**; the official helper (`utils/m.h`)
+reverses all six before formatting. Parameter 32 uses the same order for the
+earbud MAC. This is the normal path: the handler reads param 27 during init,
+stores it as `state.box_mac`, and connects to that address directly, so the case
+can be rung even when its broadcast was missed.
+
+Official mapping (APK 2.0.7.390): `mbb/j` (`DeviceInfoBean.boxMac`), filled by
+`mbb/f$h.onParseDeviceInfo` for enum `TYPE1B` (type 27); the response TLV walker
+is `utils/q0.w`.
+
+### Reverse lookup: case broadcast
+
 The `0xFDEE` service data carries a small TLV list:
 
 ```
@@ -87,9 +110,13 @@ changes and the ACK without polling.
 
 ## Runtime behaviour
 
+- Read device-info param 27 once during handler init. If present, use it as the
+  preferred BLE address; if a connection to it fails, scan once and retry the
+  advertised address.
 - Scan for `0xFDEE` every 20 s with a 3 s window while the driver is connected;
-  pause while the case link is open. Three consecutive misses mark the case as
-  not nearby and clear the displayed battery.
+  pause while the case link is open. Scanning now supplies battery/in-case state
+  and acts as a fallback when param 27 is absent. Three consecutive misses mark
+  the case as not nearby and clear the displayed battery.
 - Connect lazily only when the user rings; keep the link while ringing and send a
   stop frame before disconnecting. Auto-stop after 60 s, matching the earbud
   guard.

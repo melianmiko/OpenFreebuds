@@ -76,3 +76,19 @@ def test_case_battery_row_uses_broadcast_level():
     assert module.box_battery_bar.maximum() == 7
     assert "in the case" in module.box_in_box_label.text()
     assert "not in the case" in module.box_in_box_label.text()
+
+
+def test_case_address_from_device_info_is_displayed():
+    _, module = _build({
+        ("config", "find_box_supported"): "true",
+        ("state", "box_mac"): "C0:E5:79:1B:E6:82",
+    })
+    assert not module.box_mac_label.isHidden()
+    assert "C0:E5:79:1B:E6:82" in module.box_mac_label.text()
+
+
+def test_case_address_label_is_hidden_without_device_info_mac():
+    _, module = _build({
+        ("config", "find_box_supported"): "true",
+    })
+    assert module.box_mac_label.isHidden()

@@ -33,6 +33,9 @@ _ADV_TAG_FLAGS = 2
 
 BOX_BATTERY_MAX = 7
 
+INFO_COMMAND = b"\x01\x07"
+INFO_PARAM_BOX_MAC = 27
+
 _AUTH_ITERATIONS = 10
 _AUTH_OUT_LEN = 16
 _AUTH_PARAM_RAND = 6
@@ -116,6 +119,25 @@ def parse_box_state(pkg: HuaweiSppPackage | None) -> int | None:
 
 def normalize_mac(value: str) -> str:
     return value.replace(":", "").replace("-", "").upper()
+
+
+def decode_mac(value: bytes) -> str | None:
+    """Convert a 6-byte little-endian MAC from device info into ``AA:BB:...`` form.
+
+    Measured on FreeClip 2: info param 27 is ``82 e6 1b 79 e5 c0`` for the case
+    ``C0:E5:79:1B:E6:82``; the official helper (``utils/m.h``) reverses the six
+    bytes before formatting. Param 32 (earbud MAC) uses the same order.
+    """
+    if len(value) != 6:
+        return None
+    return ":".join(f"{part:02X}" for part in reversed(value))
+
+
+def parse_box_mac_info(pkg: HuaweiSppPackage | None) -> str | None:
+    """Read the charging-case MAC from a ``0x0107`` device-info response."""
+    if pkg is None or pkg.command_id != INFO_COMMAND:
+        return None
+    return decode_mac(pkg.find_param(INFO_PARAM_BOX_MAC))
 
 
 def parse_box_adv(payload: bytes, address: str = "") -> BoxAdvertisement | None:

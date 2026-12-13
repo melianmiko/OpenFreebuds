@@ -2404,5 +2404,6 @@
             <source>The charging case is a separate Bluetooth Low Energy device. Keep it nearby and close any other app connected to it. Its battery level comes from the case broadcast and is coarse.</source>
             <translation>Чехол — отдельное устройство Bluetooth Low Energy. Держите его рядом и закройте другие приложения, подключённые к нему. Уровень заряда берётся из рекламного пакета чехла и является приблизительным.</translation>
         </message>
-    </context>
+        <message><source>Charging case address</source><translation>Адрес зарядного футляра</translation></message>
+</context>
 </TS>

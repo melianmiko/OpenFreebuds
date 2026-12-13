@@ -792,5 +792,6 @@
     <message><source>Unable to ring the charging case.</source><translation>无法让充电盒响铃。</translation></message>
     <message><source>Ring the charging case</source><translation>让充电盒响铃</translation></message>
     <message><source>The charging case is a separate Bluetooth Low Energy device. Keep it nearby and close any other app connected to it. Its battery level comes from the case broadcast and is coarse.</source><translation>充电盒是独立的低功耗蓝牙设备。请保持它在附近，并关闭其他已连接它的应用。盒电量来自充电盒广播，为粗粒度档位。</translation></message>
+    <message><source>Charging case address</source><translation>充电盒地址</translation></message>
 </context>
 </TS>

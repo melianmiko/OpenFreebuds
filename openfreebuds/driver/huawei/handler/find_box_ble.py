@@ -1,8 +1,7 @@
 """Charging-case find handler: find the case over BLE, authenticate, ring it (0x2B5D side=3).
 
-The case is a separate BLE peripheral. Its 16-byte salt is fetched from the
-earbuds through the existing SPP session, so this handler is only useful while
-the earbuds are connected to OpenFreebuds.
+The case MAC comes from the earbuds' device-info param 27 and its salt from SPP,
+so this handler is only useful while the earbuds are connected to OpenFreebuds.
 """
 import asyncio
 import os
@@ -18,14 +17,18 @@ from openfreebuds.driver.huawei.box_find import (
     BOX_RX_UUID,
     BOX_SERVICE_UUID,
     BOX_TX_UUID,
+    INFO_COMMAND,
+    INFO_PARAM_BOX_MAC,
     BoxAdvertisement,
     auth_succeeded,
     build_auth_rq,
     build_box_ring_rq,
     build_box_state_rq,
     build_salt_rq,
+    decode_mac,
     normalize_mac,
     parse_box_adv,
+    parse_box_mac_info,
     parse_box_state,
 )
 from openfreebuds.driver.huawei.constants import (
@@ -77,8 +80,8 @@ class OfbHuaweiFindBoxHandler(OfbDriverHandlerHuawei):
     """Find the charging case: BLE discovery, 0x2BB4 challenge, 0x2B5D/0x2B5E side=3."""
 
     handler_id = "find_box"
-    commands = [CMD_FIND_AUTH, CMD_FIND_EARBUD_SET, CMD_FIND_EARBUD_STATE]
-    init_timeout = 4
+    commands = [CMD_FIND_AUTH, CMD_FIND_EARBUD_SET, CMD_FIND_EARBUD_STATE, INFO_COMMAND]
+    init_timeout = 7
     init_attempt_max = 1
 
     properties = [
@@ -90,6 +93,7 @@ class OfbHuaweiFindBoxHandler(OfbDriverHandlerHuawei):
         ("state", "box_battery_max"),
         ("state", "box_left_in_box"),
         ("state", "box_right_in_box"),
+        ("state", "box_mac"),
     ]
 
     def __init__(self, transport: OfbBleTransport | None = None):
@@ -98,6 +102,7 @@ class OfbHuaweiFindBoxHandler(OfbDriverHandlerHuawei):
         self._salt: bytes | None = None
         self._supported = False
         self._box_address: str | None = None
+        self._forward_box_mac: str | None = None
         self._box_present = False
         self._box_misses = 0
         self._box_state: int | None = None
@@ -113,10 +118,39 @@ class OfbHuaweiFindBoxHandler(OfbDriverHandlerHuawei):
         await self.driver.put_property("config", "find_box_supported", "false")
         await self.driver.put_property("state", "find_box_ringing", "false")
         await self.driver.put_property("state", "box_present", "false")
+        await self._read_box_mac()
         if await self._ensure_salt():
             self._supported = True
             await self.driver.put_property("config", "find_box_supported", "true")
             self._scan_task = asyncio.create_task(self._scan_loop())
+
+    async def _read_box_mac(self) -> str | None:
+        """Read the paired case MAC from the device-info handler (param 27, bytes reversed)."""
+        mac = None
+        info = await self.driver.get_property("info", None, {}) or {}
+        raw = info.get("field_27", "") if isinstance(info, dict) else ""
+        if raw:
+            try:
+                mac = decode_mac(bytes.fromhex(raw))
+            except ValueError:
+                log.warning(f"Device info field_27 is not a hex MAC: {raw}")
+        if mac is None:
+            # The info handler normally fetches all params; this fallback covers models that skip 27.
+            try:
+                response = await self.driver.send_package(
+                    HuaweiSppPackage.read_rq(INFO_COMMAND, [INFO_PARAM_BOX_MAC]), 2)
+            except Exception:
+                log.exception("Reading charging-case MAC from device info failed")
+                response = None
+            mac = parse_box_mac_info(response)
+        if mac is None:
+            log.info("Device info has no charging-case MAC; falling back to a BLE scan")
+            return None
+        self._forward_box_mac = mac
+        self._box_address = mac
+        await self.driver.put_property("state", "box_mac", mac)
+        log.info(f"Charging case MAC from earbuds: {mac}")
+        return mac
 
     async def _ensure_salt(self) -> bool:
         if self._salt is not None:
@@ -153,10 +187,14 @@ class OfbHuaweiFindBoxHandler(OfbDriverHandlerHuawei):
     async def _apply_advertisement(self, box: BoxAdvertisement):
         if self._box_address != box.address:
             log.info(f"Charging case found: {box.address}")
+        if self._forward_box_mac and normalize_mac(box.address) != normalize_mac(self._forward_box_mac):
+            log.warning(f"Case address {box.address} differs from device info {self._forward_box_mac}")
         self._box_address = box.address
         self._box_present = True
         self._box_misses = 0
         await self.driver.put_property("state", "box_present", "true")
+        if not self._forward_box_mac:
+            await self.driver.put_property("state", "box_mac", box.address)
         await self.driver.put_property("state", "box_battery_level", str(box.battery_level))
         await self.driver.put_property("state", "box_battery_max", str(BOX_BATTERY_MAX))
         await self.driver.put_property("state", "box_left_in_box",
@@ -272,7 +310,7 @@ class OfbHuaweiFindBoxHandler(OfbDriverHandlerHuawei):
             return None
 
         address = self._box_address
-        if address is None or not self._box_present:
+        if address is None:
             box = await self._scan_for_box(CONNECT_SCAN_SECONDS)
             if box is None:
                 log.info("Charging case not found in BLE scan")
@@ -282,18 +320,38 @@ class OfbHuaweiFindBoxHandler(OfbDriverHandlerHuawei):
             address = box.address
             await self._apply_advertisement(box)
 
-        try:
-            connection = await self._transport.open(address, self._on_ble_data)
-        except Exception:
-            log.exception(f"Connecting to charging case {address} failed")
-            return None
+        connection = await self._open_connection(address)
+        if connection is None:
+            # The address from device info may be stale or the case may be advertising under a new one.
+            box = await self._scan_for_box(CONNECT_SCAN_SECONDS)
+            if box is None:
+                log.info("Charging case connect failed and is not advertising")
+                return None
+            if normalize_mac(box.address) != normalize_mac(address):
+                log.info(f"Retrying charging case at advertisement address {box.address}")
+            address = box.address
+            await self._apply_advertisement(box)
+            connection = await self._open_connection(address)
+            if connection is None:
+                return None
 
         session = _BoxSession(connection)
         self._session = session
         if not await self._authenticate(session):
             await self._close_session()
             return None
+
+        if not self._box_present:
+            self._box_present = True
+            await self.driver.put_property("state", "box_present", "true")
         return session
+
+    async def _open_connection(self, address: str) -> OfbBleConnection | None:
+        try:
+            return await self._transport.open(address, self._on_ble_data)
+        except Exception:
+            log.exception(f"Connecting to charging case {address} failed")
+            return None
 
     async def _ring(self) -> bool:
         async with self._ble_lock:

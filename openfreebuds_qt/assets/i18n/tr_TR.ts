@@ -2403,5 +2403,6 @@
             <source>The charging case is a separate Bluetooth Low Energy device. Keep it nearby and close any other app connected to it. Its battery level comes from the case broadcast and is coarse.</source>
             <translation>Şarj kutusu ayrı bir Bluetooth Low Energy cihazıdır. Yakında tutun ve ona bağlı diğer uygulamaları kapatın. Pil seviyesi kutunun yayınından gelir ve kabadır.</translation>
         </message>
-    </context>
+        <message><source>Charging case address</source><translation>Şarj kutusu adresi</translation></message>
+</context>
 </TS>

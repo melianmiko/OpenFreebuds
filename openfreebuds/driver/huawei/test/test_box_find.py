@@ -1,13 +1,17 @@
 from openfreebuds.driver.huawei.box_find import (
     BOX_ADV_SERVICE_UUID,
+    INFO_COMMAND,
+    INFO_PARAM_BOX_MAC,
     auth_succeeded,
     build_auth_rq,
     build_box_ring_rq,
     build_box_state_rq,
     build_salt_rq,
+    decode_mac,
     derive_box_key,
     normalize_mac,
     parse_box_adv,
+    parse_box_mac_info,
     parse_box_state,
 )
 from openfreebuds.driver.huawei.constants import FIND_EARBUD_STATE_RING, FIND_EARBUD_STATE_STOP
@@ -89,3 +93,13 @@ def test_box_advertisement_ignores_other_devices():
     payload = bytes.fromhex("01 02 03 df 0c 01 00 01 67 05 03 8b ab 56 52 f2 98 6e 14")
     assert parse_box_adv(payload) is None
     assert BOX_ADV_SERVICE_UUID.endswith("fdee-0000-1000-8000-00805f9b34fb")
+
+
+def test_box_mac_from_device_info_is_byte_reversed():
+    """Measured FreeClip 2: param 27 = 82 e6 1b 79 e5 c0 for case C0:E5:79:1B:E6:82."""
+    package = HuaweiSppPackage.change_rq(
+        INFO_COMMAND, [(INFO_PARAM_BOX_MAC, bytes.fromhex("82 e6 1b 79 e5 c0"))])
+    assert parse_box_mac_info(package) == "C0:E5:79:1B:E6:82"
+    assert decode_mac(bytes.fromhex("95 6c 45 79 e5 c0")) == "C0:E5:79:45:6C:95"
+    assert decode_mac(b"\x01\x02") is None
+    assert parse_box_mac_info(None) is None

@@ -2404,5 +2404,6 @@
             <source>The charging case is a separate Bluetooth Low Energy device. Keep it nearby and close any other app connected to it. Its battery level comes from the case broadcast and is coarse.</source>
             <translation>O estojo é um dispositivo Bluetooth Low Energy separado. Mantenha-o por perto e feche qualquer outro aplicativo conectado a ele. O nível de bateria vem do anúncio do estojo e é aproximado.</translation>
         </message>
-    </context>
+        <message><source>Charging case address</source><translation>Endereço do estojo de carregamento</translation></message>
+</context>
 </TS>

@@ -60,6 +60,7 @@ class OfbQtFindDeviceModule(Ui_OfbQtFindDeviceModule, OfbQtCommonModule):
 
             if event.kind_match(OfbEventKind.DEVICE_CHANGED) \
                     or event.is_changed("state", "box_present") \
+                    or event.is_changed("state", "box_mac") \
                     or event.is_changed("state", "box_battery_level") \
                     or event.is_changed("state", "box_left_in_box") \
                     or event.is_changed("state", "box_right_in_box"):
@@ -163,10 +164,14 @@ class OfbQtFindDeviceModule(Ui_OfbQtFindDeviceModule, OfbQtCommonModule):
     async def refresh_box_state(self):
         present = await self.ofb.get_property("state", "box_present") == "true"
         level = await self.ofb.get_property("state", "box_battery_level") or ""
+        mac = await self.ofb.get_property("state", "box_mac") or ""
 
         self.box_presence_label.setText(
             self.tr("Charging case is nearby") if present
             else self.tr("Charging case is not nearby"))
+        self.box_mac_label.setText(
+            f'{self.tr("Charging case address")}: {mac}' if mac else "")
+        self.box_mac_label.setVisible(bool(mac))
         self.box_battery_row.setVisible(present and level != "")
         if level != "":
             try:

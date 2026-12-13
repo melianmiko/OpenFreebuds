@@ -2406,5 +2406,6 @@
             <source>The charging case is a separate Bluetooth Low Energy device. Keep it nearby and close any other app connected to it. Its battery level comes from the case broadcast and is coarse.</source>
             <translation>Das Ladecase ist ein eigenständiges Bluetooth-Low-Energy-Gerät. Halte es in der Nähe und schließe andere Apps, die damit verbunden sind. Der Akkustand stammt aus der Ladecase-Rundsendung und ist grob.</translation>
         </message>
-    </context>
+        <message><source>Charging case address</source><translation>Adresse des Ladeetuis</translation></message>
+</context>
 </TS>
