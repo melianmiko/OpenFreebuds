@@ -19,6 +19,7 @@ dependencies = [
     "pyobjc-framework-IOBluetooth>=12.1; sys_platform == 'darwin'",
     "pyobjc-framework-ApplicationServices>=12.2.2; sys_platform == 'darwin'",
     "pyyaml>=6.0.3",
+    "bleak>=0.22",
 ]
 
 [dependency-groups]

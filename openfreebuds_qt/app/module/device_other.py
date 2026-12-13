@@ -191,19 +191,6 @@ class OfbQtDeviceOtherSettingsModule(Ui_OfbQtDeviceOtherSettingsModule, OfbQtCom
         self.box_tone_sync_config.clicked.connect(self.on_tone_sync_config)
         self.box_tone_sync_audio.clicked.connect(self.on_tone_sync_audio)
 
-        # Response-gated: only devices that answer the 0x2B5E state query expose
-        # the find-earbud panel (FreeBuds Pro 1st gen, Studio and Eyewear 2 do not)
-        self.find_earbud_root.setVisible(False)
-        for button in (self.find_earbud_left, self.find_earbud_right, self.find_earbud_both):
-            button.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-            button.setMinimumWidth(120)
-        find_layout = self.find_earbud_buttons.layout()
-        for index in range(find_layout.count()):
-            find_layout.setStretch(index, 1)
-        self.find_earbud_left.clicked.connect(lambda: self.on_find_earbud("left"))
-        self.find_earbud_right.clicked.connect(lambda: self.on_find_earbud("right"))
-        self.find_earbud_both.clicked.connect(lambda: self.on_find_earbud("both"))
-
     async def update_ui(self, event: OfbCoreEvent):
         async with qt_error_handler("OfbQtDeviceOtherSettingsModule_UpdateUi", self.ctx):
             if event.kind_match(OfbEventKind.DEVICE_CHANGED):
@@ -221,8 +208,6 @@ class OfbQtDeviceOtherSettingsModule(Ui_OfbQtDeviceOtherSettingsModule, OfbQtCom
                     "sound", "big_volume_supported") == "true"
                 smart_call_volume_visible = await self.ofb.get_property(
                     "sound", "smart_call_volume_supported") == "true"
-                find_earbud_visible = await self.ofb.get_property(
-                    "config", "find_earbud_supported") == "true"
                 head_control_visible = await self.ofb.get_property(
                     "config", "head_control_supported") == "true"
                 drop_reminder_visible = await self.ofb.get_property(
@@ -246,7 +231,6 @@ class OfbQtDeviceOtherSettingsModule(Ui_OfbQtDeviceOtherSettingsModule, OfbQtCom
                 self.spatial_audio_root.setVisible(spatial_audio_visible)
                 self.big_volume_root.setVisible(big_volume_visible)
                 self.smart_call_volume_root.setVisible(smart_call_volume_visible)
-                self.find_earbud_root.setVisible(find_earbud_visible)
                 self.adaptive_volume_root.setVisible(adaptive_volume_visible)
                 self.head_control_root.setVisible(head_control_visible)
                 self.drop_reminder_root.setVisible(drop_reminder_visible)
@@ -258,7 +242,6 @@ class OfbQtDeviceOtherSettingsModule(Ui_OfbQtDeviceOtherSettingsModule, OfbQtCom
                     or low_latency_visible
                     or spatial_audio_visible or adaptive_volume_visible
                     or big_volume_visible or smart_call_volume_visible
-                    or find_earbud_visible
                     or head_control_visible or drop_reminder_visible
                     or smart_charge_visible or box_tone_visible
                 )
@@ -422,10 +405,6 @@ class OfbQtDeviceOtherSettingsModule(Ui_OfbQtDeviceOtherSettingsModule, OfbQtCom
             if (event.is_changed("config", "box_tone_upload_status")
                     or event.is_changed("config", "box_tone_upload_progress")):
                 await self.refresh_upload_status()
-
-            if (event.kind_match(OfbEventKind.DEVICE_CHANGED)
-                    or event.is_changed("state", "find_earbud_ringing")):
-                await self.refresh_find_state()
 
     @asyncSlot(bool)
     async def on_low_latency_toggle(self, value: bool):
@@ -982,96 +961,6 @@ class OfbQtDeviceOtherSettingsModule(Ui_OfbQtDeviceOtherSettingsModule, OfbQtCom
                              QMessageBox.StandardButton.Ok, self)
         dialog.setWindowModality(Qt.WindowModality.WindowModal)
         dialog.show()
-
-    # ---- Find earbud -------------------------------------------------
-
-    async def refresh_find_state(self):
-        ringing = await self.ofb.get_property("state", "find_earbud_ringing") or ""
-        sides = [part for part in ringing.split(",") if part]
-
-        self.find_earbud_left.setText(
-            self.tr("Stop ringing") if "left" in sides else self.tr("Left earbud ring"))
-        self.find_earbud_right.setText(
-            self.tr("Stop ringing") if "right" in sides else self.tr("Right earbud ring"))
-        self.find_earbud_both.setText(
-            self.tr("Stop ringing") if sides else self.tr("Both earbuds ring"))
-
-        if not sides:
-            self.find_earbud_status.setText(self.tr("Not ringing"))
-        elif "left" in sides and "right" in sides:
-            self.find_earbud_status.setText(self.tr("Both earbuds are ringing"))
-        elif "left" in sides:
-            self.find_earbud_status.setText(self.tr("Left earbud is ringing"))
-        else:
-            self.find_earbud_status.setText(self.tr("Right earbud is ringing"))
-
-    @asyncSlot()
-    async def on_find_earbud(self, side: str):
-        async with qt_error_handler("OfbQtDeviceOtherSettingsModule_FindEarbud", self.ctx):
-            ringing = await self.ofb.get_property("state", "find_earbud_ringing") or ""
-            sides = [part for part in ringing.split(",") if part]
-            active = bool(sides) if side == "both" else side in sides
-
-            if active:
-                # Stop ringing without confirmation
-                await self._send_find_command(f"stop:{side}")
-                return
-
-            # Per-ear check: 0x2B25 p1/p2 already reports left/right, so warn only when the ear that will ring is worn
-            worn = await self._is_worn(side)
-            if worn:
-                if not await self._confirm_worn():
-                    return
-
-            await self._send_find_command(f"ring:{side}")
-
-    async def _is_worn(self, side: str) -> bool:
-        """Whether the ear that will ring is currently worn; fall back to the global in_ear value when per-ear data is missing."""
-        def as_bool(value) -> bool | None:
-            if value == "true":
-                return True
-            if value == "false":
-                return False
-            return None
-
-        left = as_bool(await self.ofb.get_property("battery", "left_in_ear"))
-        right = as_bool(await self.ofb.get_property("battery", "right_in_ear"))
-
-        if side == "left":
-            if left is not None:
-                return left
-            return as_bool(await self.ofb.get_property("state", "in_ear")) is True
-        if side == "right":
-            if right is not None:
-                return right
-            return as_bool(await self.ofb.get_property("state", "in_ear")) is True
-        if left is not None or right is not None:
-            return bool(left) or bool(right)
-        return as_bool(await self.ofb.get_property("state", "in_ear")) is True
-
-    async def _send_find_command(self, command: str):
-        # Do not throw link-down errors into qasync; show a failure message in the status bar
-        try:
-            await self.ofb.set_property("config", "find_earbud", command)
-        except Exception:
-            self.find_earbud_status.setText(self.tr("Failed"))
-            return
-        await self.refresh_find_state()
-
-    async def _confirm_worn(self) -> bool:
-        dialog = QMessageBox(self)
-        dialog.setIcon(QMessageBox.Icon.Warning)
-        dialog.setWindowTitle(self.tr("Earbuds are being worn"))
-        dialog.setText(self.tr("The earbuds you are about to ring are being worn. "
-                               "Loud sound at close range may damage your hearing. Ring anyway?"))
-        ring_button = dialog.addButton(self.tr("Ring anyway"), QMessageBox.ButtonRole.AcceptRole)
-        cancel_button = dialog.addButton(self.tr("Cancel"), QMessageBox.ButtonRole.RejectRole)
-        ring_button.clicked.connect(dialog.accept)
-        cancel_button.clicked.connect(dialog.reject)
-        dialog.setDefaultButton(cancel_button)
-        dialog.setEscapeButton(cancel_button)
-        dialog.setWindowModality(Qt.WindowModality.WindowModal)
-        return await run_dialog_async(dialog)
 
 
 def _ascii_file_name(stem: str) -> str:

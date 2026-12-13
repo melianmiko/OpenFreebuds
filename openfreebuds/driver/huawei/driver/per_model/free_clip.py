@@ -10,6 +10,7 @@ from openfreebuds.driver.huawei.handler import (
     OfbHuaweiDropReminderHandler,
     OfbHuaweiDualConnectHandler,
     OfbHuaweiEqualizerPresetHandler,
+    OfbHuaweiFindBoxHandler,
     OfbHuaweiHeadControlHandler,
     OfbHuaweiInfoHandler,
     OfbHuaweiLeftRightAutoHandler,
@@ -67,6 +68,7 @@ class OfbDriverHuaweiFreeClip(OfbDriverHuaweiGeneric):
             OfbHuaweiLowLatencyPreferenceHandler(),
             OfbHuaweiBigVolumeHandler(),
             OfbHuaweiBoxToneHandler(w_lid_tone=False),
+            OfbHuaweiFindBoxHandler(),
             OfbHuaweiActionDoubleTapHandler(
                 w_in_call=True,
                 w_read_in_call=True,

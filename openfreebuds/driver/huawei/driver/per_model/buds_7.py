@@ -43,6 +43,7 @@ class OfbDriverHuawei7(OfbDriverHuaweiGeneric):
             OfbHuaweiSpatialAudioHandler(),
             OfbHuaweiAdaptiveVolumeHandler(),
             OfbHuaweiBoxToneHandler(),
+            OfbHuaweiFindBoxHandler(),
             OfbHuaweiHeadControlHandler(),
             OfbHuaweiDropReminderHandler(),
             OfbHuaweiPromptEventsHandler(w_cleaning=False),

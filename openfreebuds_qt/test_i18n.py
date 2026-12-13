@@ -350,3 +350,41 @@ def test_device_filter_strings_are_translated():
         ) == "以下列表显示与您的设备配对的兼容华为设备。勾选「显示可能不支持的设备」可列出其他已配对蓝牙设备。"
     finally:
         app.removeTranslator(translator)
+
+
+@pytest.mark.parametrize("locale", SUPPORTED)
+def test_find_device_strings_are_translated(locale):
+    expected = {
+        "de": ("Ladecase-Akku", "Ladecase klingeln lassen", "Linker Ohrhörer: im Ladecase", "Gerät finden"),
+        "en": ("Charging case battery", "Ring the charging case", "Left earbud: in the case", "Find device"),
+        "es": ("Batería del estuche", "Hacer sonar el estuche", "Auricular izquierdo: en el estuche", "Buscar dispositivo"),
+        "pt-BR": ("Bateria do estojo", "Fazer o estojo tocar", "Fone esquerdo: no estojo", "Encontrar dispositivo"),
+        "ru": ("Батарея чехла", "Включить звонок чехла", "Левый наушник: в чехле", "Найти устройство"),
+        "tr_TR": ("Şarj kutusu pili", "Şarj kutusunu çaldır", "Sol kulaklık: kutuda", "Cihazı bul"),
+        "zh-CN": ("充电盒电量", "让充电盒响铃", "左耳在盒内", "查找设备"),
+    }
+
+    app = QCoreApplication.instance() or QCoreApplication([])
+    translator = QTranslator()
+    assert translator.load(str(I18N_PATH / f"{locale}.qm"))
+    app.installTranslator(translator)
+    try:
+        assert translator.translate(
+            "OfbQtFindDeviceModule", "Charging case battery") == expected[locale][0]
+        assert translator.translate(
+            "OfbQtFindDeviceModule", "Ring the charging case") == expected[locale][1]
+        assert translator.translate(
+            "OfbQtFindDeviceModule", "Left earbud: in the case") == expected[locale][2]
+        assert translator.translate(
+            "OfbQtMainWindow", "Find device") == expected[locale][3]
+
+        for source in ("Find my earbuds", "Left earbud ring", "Both earbuds ring",
+                       "Stop ringing", "Not ringing"):
+            translation = translator.translate("OfbQtFindDeviceModule", source)
+            if locale == "en":
+                assert translation == source
+            else:
+                assert translation == translator.translate(
+                    "OfbQtDeviceOtherSettingsModule", source)
+    finally:
+        app.removeTranslator(translator)

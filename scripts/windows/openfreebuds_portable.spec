@@ -1,5 +1,9 @@
 # -*- mode: python ; coding: utf-8 -*-
 
+from PyInstaller.utils.hooks import collect_submodules
+
+hiddenimports = collect_submodules("bleak") + collect_submodules("winrt")
+
 
 a = Analysis(
     ["..\\..\\openfreebuds_qt\\launcher.py"],
@@ -9,7 +13,7 @@ a = Analysis(
         ('..\\..\\openfreebuds\\assets', 'openfreebuds\\assets'),
         ('..\\..\\openfreebuds_qt\\assets', 'openfreebuds_qt\\assets'),
     ],
-    hiddenimports=[],
+    hiddenimports=hiddenimports,
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
@@ -41,3 +45,4 @@ exe = EXE(
     entitlements_file=None,
     icon=['.\\pw.mmk.OpenFreebuds.ico'],
 )
+

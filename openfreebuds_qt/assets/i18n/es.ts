@@ -1386,7 +1386,11 @@
             <source>Exit OpenFreebuds</source>
             <translation>Cerrar OpenFreebuds</translation>
         </message>
-    </context>
+            <message>
+            <source>Find device</source>
+            <translation>Buscar dispositivo</translation>
+        </message>
+</context>
     <context>
         <name>OfbQtManualConnectDialog</name>
         <message>
@@ -2281,4 +2285,123 @@
         <translation>Los contactos de carga de tus {0} pueden estar sucios o un auricular no está bien colocado. Limpia los contactos y alinea los auriculares con las ranuras del estuche de carga.</translation>
     </message>
 </context>
+    <context>
+        <name>OfbQtFindDeviceModule</name>
+        <message>
+            <source>Find my earbuds</source>
+            <translation>Buscar mis auriculares</translation>
+        </message>
+        <message>
+            <source>Make sure the earbuds are not being worn before ringing. Loud sound at close range may damage your hearing.</source>
+            <translation>Comprueba que los auriculares no estén puestos antes de hacerlos sonar. Un sonido fuerte a corta distancia puede dañar tu audición.</translation>
+        </message>
+        <message>
+            <source>Not ringing</source>
+            <translation>No está sonando</translation>
+        </message>
+        <message>
+            <source>Left earbud ring</source>
+            <translation>Sonar auricular izquierdo</translation>
+        </message>
+        <message>
+            <source>Right earbud ring</source>
+            <translation>Sonar auricular derecho</translation>
+        </message>
+        <message>
+            <source>Both earbuds ring</source>
+            <translation>Sonar ambos auriculares</translation>
+        </message>
+        <message>
+            <source>Earbuds will ring at maximum volume. Stop the ring as soon as you find them.</source>
+            <translation>Los auriculares sonarán al volumen máximo. Detén el sonido en cuanto los encuentres.</translation>
+        </message>
+        <message>
+            <source>Stop ringing</source>
+            <translation>Detener sonido</translation>
+        </message>
+        <message>
+            <source>Both earbuds are ringing</source>
+            <translation>Ambos auriculares están sonando</translation>
+        </message>
+        <message>
+            <source>Left earbud is ringing</source>
+            <translation>El auricular izquierdo está sonando</translation>
+        </message>
+        <message>
+            <source>Right earbud is ringing</source>
+            <translation>El auricular derecho está sonando</translation>
+        </message>
+        <message>
+            <source>Failed</source>
+            <translation>Error</translation>
+        </message>
+        <message>
+            <source>Earbuds are being worn</source>
+            <translation>Los auriculares están puestos</translation>
+        </message>
+        <message>
+            <source>The earbuds you are about to ring are being worn. Loud sound at close range may damage your hearing. Ring anyway?</source>
+            <translation>Los auriculares que vas a hacer sonar están puestos. Un sonido fuerte a corta distancia puede dañar tu audición. ¿Hacerlos sonar igualmente?</translation>
+        </message>
+        <message>
+            <source>Ring anyway</source>
+            <translation>Hacerlos sonar igualmente</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancelar</translation>
+        </message>
+        <message>
+            <source>Charging case</source>
+            <translation>Estuche de carga</translation>
+        </message>
+        <message>
+            <source>Charging case battery</source>
+            <translation>Batería del estuche</translation>
+        </message>
+        <message>
+            <source>Charging case is nearby</source>
+            <translation>El estuche está cerca</translation>
+        </message>
+        <message>
+            <source>Charging case is not nearby</source>
+            <translation>El estuche no está cerca</translation>
+        </message>
+        <message>
+            <source>Left earbud: in the case</source>
+            <translation>Auricular izquierdo: en el estuche</translation>
+        </message>
+        <message>
+            <source>Left earbud: not in the case</source>
+            <translation>Auricular izquierdo: fuera del estuche</translation>
+        </message>
+        <message>
+            <source>Right earbud: in the case</source>
+            <translation>Auricular derecho: en el estuche</translation>
+        </message>
+        <message>
+            <source>Right earbud: not in the case</source>
+            <translation>Auricular derecho: fuera del estuche</translation>
+        </message>
+        <message>
+            <source>Charging case is ringing</source>
+            <translation>El estuche está sonando</translation>
+        </message>
+        <message>
+            <source>Connecting to the charging case…</source>
+            <translation>Conectando al estuche…</translation>
+        </message>
+        <message>
+            <source>Unable to ring the charging case.</source>
+            <translation>No se puede hacer sonar el estuche.</translation>
+        </message>
+        <message>
+            <source>Ring the charging case</source>
+            <translation>Hacer sonar el estuche</translation>
+        </message>
+        <message>
+            <source>The charging case is a separate Bluetooth Low Energy device. Keep it nearby and close any other app connected to it. Its battery level comes from the case broadcast and is coarse.</source>
+            <translation>El estuche es un dispositivo Bluetooth de bajo consumo independiente. Mantenlo cerca y cierra cualquier otra aplicación conectada a él. El nivel de batería procede del anuncio del estuche y es aproximado.</translation>
+        </message>
+    </context>
 </TS>

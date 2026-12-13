@@ -1387,7 +1387,11 @@
             <source>Exit OpenFreebuds</source>
             <translation>Закрыть OpenFreebuds</translation>
         </message>
-    </context>
+            <message>
+            <source>Find device</source>
+            <translation>Найти устройство</translation>
+        </message>
+</context>
     <context>
         <name>OfbQtManualConnectDialog</name>
         <message>
@@ -2282,4 +2286,123 @@
         <translation>Контакты зарядки ваших наушников {0} могут быть загрязнены или наушник неправильно лежит в чехле. Очистите контакты и выровняйте наушники по слотам зарядного чехла.</translation>
     </message>
 </context>
+    <context>
+        <name>OfbQtFindDeviceModule</name>
+        <message>
+            <source>Find my earbuds</source>
+            <translation>Поиск наушников</translation>
+        </message>
+        <message>
+            <source>Make sure the earbuds are not being worn before ringing. Loud sound at close range may damage your hearing.</source>
+            <translation>Перед звонком убедитесь, что наушники не на головах. Громкий звук вблизи может повредить слух.</translation>
+        </message>
+        <message>
+            <source>Not ringing</source>
+            <translation>Не звенит</translation>
+        </message>
+        <message>
+            <source>Left earbud ring</source>
+            <translation>Звонок в левом</translation>
+        </message>
+        <message>
+            <source>Right earbud ring</source>
+            <translation>Звонок в правом</translation>
+        </message>
+        <message>
+            <source>Both earbuds ring</source>
+            <translation>Звонок в обоих</translation>
+        </message>
+        <message>
+            <source>Earbuds will ring at maximum volume. Stop the ring as soon as you find them.</source>
+            <translation>Наушники будут звонить на максимальной громкости. Остановите звонок, как только найдёте их.</translation>
+        </message>
+        <message>
+            <source>Stop ringing</source>
+            <translation>Остановить звон</translation>
+        </message>
+        <message>
+            <source>Both earbuds are ringing</source>
+            <translation>Оба наушника звенят</translation>
+        </message>
+        <message>
+            <source>Left earbud is ringing</source>
+            <translation>Левый наушник звенит</translation>
+        </message>
+        <message>
+            <source>Right earbud is ringing</source>
+            <translation>Правый наушник звенит</translation>
+        </message>
+        <message>
+            <source>Failed</source>
+            <translation>Ошибка</translation>
+        </message>
+        <message>
+            <source>Earbuds are being worn</source>
+            <translation>Наушники находятся в ушах</translation>
+        </message>
+        <message>
+            <source>The earbuds you are about to ring are being worn. Loud sound at close range may damage your hearing. Ring anyway?</source>
+            <translation>Наушники, которые вы собираетесь включить, сейчас на головах. Громкий звук вблизи может повредить слух. Всё равно включить?</translation>
+        </message>
+        <message>
+            <source>Ring anyway</source>
+            <translation>Всё равно включить</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отмена</translation>
+        </message>
+        <message>
+            <source>Charging case</source>
+            <translation>Зарядный кейс</translation>
+        </message>
+        <message>
+            <source>Charging case battery</source>
+            <translation>Батарея чехла</translation>
+        </message>
+        <message>
+            <source>Charging case is nearby</source>
+            <translation>Чехол рядом</translation>
+        </message>
+        <message>
+            <source>Charging case is not nearby</source>
+            <translation>Чехол не рядом</translation>
+        </message>
+        <message>
+            <source>Left earbud: in the case</source>
+            <translation>Левый наушник: в чехле</translation>
+        </message>
+        <message>
+            <source>Left earbud: not in the case</source>
+            <translation>Левый наушник: не в чехле</translation>
+        </message>
+        <message>
+            <source>Right earbud: in the case</source>
+            <translation>Правый наушник: в чехле</translation>
+        </message>
+        <message>
+            <source>Right earbud: not in the case</source>
+            <translation>Правый наушник: не в чехле</translation>
+        </message>
+        <message>
+            <source>Charging case is ringing</source>
+            <translation>Чехол звенит</translation>
+        </message>
+        <message>
+            <source>Connecting to the charging case…</source>
+            <translation>Подключение к чехлу…</translation>
+        </message>
+        <message>
+            <source>Unable to ring the charging case.</source>
+            <translation>Не удалось включить звонок чехла.</translation>
+        </message>
+        <message>
+            <source>Ring the charging case</source>
+            <translation>Включить звонок чехла</translation>
+        </message>
+        <message>
+            <source>The charging case is a separate Bluetooth Low Energy device. Keep it nearby and close any other app connected to it. Its battery level comes from the case broadcast and is coarse.</source>
+            <translation>Чехол — отдельное устройство Bluetooth Low Energy. Держите его рядом и закройте другие приложения, подключённые к нему. Уровень заряда берётся из рекламного пакета чехла и является приблизительным.</translation>
+        </message>
+    </context>
 </TS>

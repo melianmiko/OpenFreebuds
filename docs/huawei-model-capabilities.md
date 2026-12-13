@@ -138,6 +138,8 @@ Lipstick Gen 1 registered as an alias. Neither is in `DEVICE_TO_DRIVER_MAP` yet.
 
 `box tone (full)` exposes master, lid-open, volume and tone selection. `box tone (master only)` exposes only the `0x2BB1` master switch; Pro 3/4 and FreeClip 1 have other case tones but no writable lid-open page.
 
+Charging-case find (`OfbHuaweiFindBoxHandler`) is mounted on every model that exposes a charging-case tone: FreeBuds 6, FreeBuds 7, FreeBuds Pro 3 / 4 / 5 and FreeClip 1 / 2 / 2 S. The case is not reached through the earbuds; it is a separate BLE peripheral. The handler matches its `0xFDEE` broadcast against the connected earbud MAC, takes the 16-byte salt from the earbuds over SPP (`0x2BB4` tag 5), answers the HMAC-SHA256 challenge (tag 6) and then sends `0x2B5D` with side `3`. Support is runtime-gated by a successful salt read, and other models remain hidden. The same broadcast supplies the coarse case battery step (tag 2 bits 1-3), the left/right in-case flags and the nearby state shown on the Find page; no percentage is invented because the case reports only an 8-step level. Verified on FreeClip 2 + its case on Windows; other models are code/config-only.
+
 FreeClip 1 uses a standalone driver with an explicit handler list; it does not inherit from Pro 3. The generated catalog stores `00014B`'s `marketing_name` as the internal codename `Dove`; device info overrides the displayed name to `HUAWEI FreeClip`.
 
 Drop reminder is exposed on FreeBuds 7, FreeBuds 6, FreeBuds Neo, FreeClip 2, FreeClip 2 S and FreeClip. FreeBuds Neo declares `drop_detection` but is not in Huawei's supported list; the handler is mounted because the config declares the feature, and runtime support depends on the device response.

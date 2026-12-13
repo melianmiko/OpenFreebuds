@@ -29,3 +29,4 @@ from .state_in_ear import OfbHuaweiStateInEarHandler
 from .low_latency import OfbHuaweiLowLatencyPreferenceHandler
 from .dual_connect import OfbHuaweiDualConnectHandler
 from .find_earbud import OfbHuaweiFindEarbudHandler
+from .find_box_ble import OfbHuaweiFindBoxHandler

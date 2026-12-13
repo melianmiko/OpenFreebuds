@@ -1,4 +1,7 @@
 # 0.19.0
+- [Feature] Ring the charging case from the new "Find device" page. The case is an independent BLE peripheral: OpenFreebuds scans its `0xFDEE` broadcast, fetches the 16-byte salt from the earbuds over SPP (`0x2BB4` tag 5), answers the HMAC-SHA256 challenge (tag 6) and writes `0x2B5D` with side `3`. Mounted for models that expose charging-case tones; capability is decided by a successful salt read.
+- [Feature] Show charging-case information from its own broadcast on the Find page: the coarse battery step (`0xFDEE` tag 2 bits 1-3), left/right earbud in-case flags and nearby/not-nearby state, refreshed by a background BLE scan.
+- [Change] Move "Find my earbuds" out of Other settings into a dedicated "Find device" page that holds both earbud and charging-case ringing.
 - [Fix] Show the "Find my earbuds" panel only when the device answers the `0x2B5E` state query. FreeBuds Pro (1st gen), FreeBuds Studio, W Buds and Eyewear 2 no longer offer a ringing button that does nothing.
 - [Fix] Hide the "Sound quality" page unless the device exposes an actual equalizer or quality preference; Eyewear 2 no longer shows an empty page just because its `sound` group contains volume switches.
 - [Feature] Add the official quiet-environment volume reduction (`smart_call_volume`, read `0x2B23`, write `0x2B22`) for HUAWEI Eyewear 2, next to the noisy-environment boost; the GUI group is response-gated and translated.

@@ -51,6 +51,7 @@ class OfbDriverHuaweiPro5(OfbDriverHuaweiGeneric):
             OfbHuaweiSpatialAudioHandler(),
             OfbHuaweiAdaptiveVolumeHandler(),
             OfbHuaweiBoxToneHandler(),
+            OfbHuaweiFindBoxHandler(),
             OfbHuaweiHeadControlHandler(),
             OfbHuaweiSmartChargeHandler(),
         ]

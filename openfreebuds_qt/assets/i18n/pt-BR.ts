@@ -1387,7 +1387,11 @@
             <source>Exit OpenFreebuds</source>
             <translation>Sair do OpenFreebuds</translation>
         </message>
-    </context>
+            <message>
+            <source>Find device</source>
+            <translation>Encontrar dispositivo</translation>
+        </message>
+</context>
     <context>
         <name>OfbQtManualConnectDialog</name>
         <message>
@@ -2282,4 +2286,123 @@
         <translation>Os contatos de carregamento dos seus {0} podem estar sujos ou um fone não está encaixado corretamente. Limpe os contatos e alinhe os fones com os compartimentos do estojo de carregamento.</translation>
     </message>
 </context>
+    <context>
+        <name>OfbQtFindDeviceModule</name>
+        <message>
+            <source>Find my earbuds</source>
+            <translation>Localizar meus fones</translation>
+        </message>
+        <message>
+            <source>Make sure the earbuds are not being worn before ringing. Loud sound at close range may damage your hearing.</source>
+            <translation>Verifique se os fones não estão sendo usados antes de tocar. Som alto a curta distância pode prejudicar sua audição.</translation>
+        </message>
+        <message>
+            <source>Not ringing</source>
+            <translation>Não está tocando</translation>
+        </message>
+        <message>
+            <source>Left earbud ring</source>
+            <translation>Tocar fone esquerdo</translation>
+        </message>
+        <message>
+            <source>Right earbud ring</source>
+            <translation>Tocar fone direito</translation>
+        </message>
+        <message>
+            <source>Both earbuds ring</source>
+            <translation>Tocar os dois fones</translation>
+        </message>
+        <message>
+            <source>Earbuds will ring at maximum volume. Stop the ring as soon as you find them.</source>
+            <translation>Os fones tocarão no volume máximo. Pare o toque assim que encontrá-los.</translation>
+        </message>
+        <message>
+            <source>Stop ringing</source>
+            <translation>Parar de tocar</translation>
+        </message>
+        <message>
+            <source>Both earbuds are ringing</source>
+            <translation>Os dois fones estão tocando</translation>
+        </message>
+        <message>
+            <source>Left earbud is ringing</source>
+            <translation>O fone esquerdo está tocando</translation>
+        </message>
+        <message>
+            <source>Right earbud is ringing</source>
+            <translation>O fone direito está tocando</translation>
+        </message>
+        <message>
+            <source>Failed</source>
+            <translation>Falhou</translation>
+        </message>
+        <message>
+            <source>Earbuds are being worn</source>
+            <translation>Os fones estão sendo usados</translation>
+        </message>
+        <message>
+            <source>The earbuds you are about to ring are being worn. Loud sound at close range may damage your hearing. Ring anyway?</source>
+            <translation>Os fones que você vai tocar estão sendo usados. Som alto a curta distância pode prejudicar sua audição. Tocar mesmo assim?</translation>
+        </message>
+        <message>
+            <source>Ring anyway</source>
+            <translation>Tocar mesmo assim</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancelar</translation>
+        </message>
+        <message>
+            <source>Charging case</source>
+            <translation>Estojo de carregamento</translation>
+        </message>
+        <message>
+            <source>Charging case battery</source>
+            <translation>Bateria do estojo</translation>
+        </message>
+        <message>
+            <source>Charging case is nearby</source>
+            <translation>O estojo está por perto</translation>
+        </message>
+        <message>
+            <source>Charging case is not nearby</source>
+            <translation>O estojo não está por perto</translation>
+        </message>
+        <message>
+            <source>Left earbud: in the case</source>
+            <translation>Fone esquerdo: no estojo</translation>
+        </message>
+        <message>
+            <source>Left earbud: not in the case</source>
+            <translation>Fone esquerdo: fora do estojo</translation>
+        </message>
+        <message>
+            <source>Right earbud: in the case</source>
+            <translation>Fone direito: no estojo</translation>
+        </message>
+        <message>
+            <source>Right earbud: not in the case</source>
+            <translation>Fone direito: fora do estojo</translation>
+        </message>
+        <message>
+            <source>Charging case is ringing</source>
+            <translation>O estojo está tocando</translation>
+        </message>
+        <message>
+            <source>Connecting to the charging case…</source>
+            <translation>Conectando ao estojo…</translation>
+        </message>
+        <message>
+            <source>Unable to ring the charging case.</source>
+            <translation>Não foi possível fazer o estojo tocar.</translation>
+        </message>
+        <message>
+            <source>Ring the charging case</source>
+            <translation>Fazer o estojo tocar</translation>
+        </message>
+        <message>
+            <source>The charging case is a separate Bluetooth Low Energy device. Keep it nearby and close any other app connected to it. Its battery level comes from the case broadcast and is coarse.</source>
+            <translation>O estojo é um dispositivo Bluetooth Low Energy separado. Mantenha-o por perto e feche qualquer outro aplicativo conectado a ele. O nível de bateria vem do anúncio do estojo e é aproximado.</translation>
+        </message>
+    </context>
 </TS>

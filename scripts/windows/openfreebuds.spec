@@ -1,7 +1,10 @@
 # -*- mode: python ; coding: utf-8 -*-
 
+from PyInstaller.utils.hooks import collect_submodules
 
 block_cipher = None
+
+hiddenimports = collect_submodules("bleak") + collect_submodules("winrt")
 
 
 a = Analysis(
@@ -12,7 +15,7 @@ a = Analysis(
         ('..\\..\\openfreebuds\\assets', 'openfreebuds\\assets'),
         ('..\\..\\openfreebuds_qt\\assets', 'openfreebuds_qt\\assets'),
     ],
-    hiddenimports=[],
+    hiddenimports=hiddenimports,
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],

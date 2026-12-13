@@ -42,6 +42,7 @@ class OfbDriverHuawei6(OfbDriverHuaweiGeneric):
             # Device features
             OfbHuaweiAdaptiveVolumeHandler(),
             OfbHuaweiBoxToneHandler(),
+            OfbHuaweiFindBoxHandler(),
             OfbHuaweiHeadControlHandler(),
             OfbHuaweiDropReminderHandler(),
             OfbHuaweiPromptEventsHandler(w_cleaning=False),

@@ -6,6 +6,7 @@ from .common import OfbQtCommonModule
 from .device_info import OfbQtDeviceInfoModule
 from .device_other import OfbQtDeviceOtherSettingsModule
 from .dual_connect import OfbQtDualConnectModule
+from .find_device import OfbQtFindDeviceModule
 from .gestures import OfbQtGesturesModule
 from .hotkeys_module import OfbQtHotkeysModule
 from .linux_related import OfbQtLinuxExtrasModule

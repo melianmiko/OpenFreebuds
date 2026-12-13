@@ -1386,7 +1386,11 @@
             <source>Exit OpenFreebuds</source>
             <translation>OpenFreebuds'tan çıkış yap</translation>
         </message>
-    </context>
+            <message>
+            <source>Find device</source>
+            <translation>Cihazı bul</translation>
+        </message>
+</context>
     <context>
         <name>OfbQtManualConnectDialog</name>
         <message>
@@ -2281,4 +2285,123 @@
         <translation>{0} kulaklığınızın şarj kontakları kirli olabilir veya bir kulaklık yuvasına düzgün yerleşmemiş olabilir. Kontakları temizleyin ve kulaklıkları şarj kutusu yuvalarına hizalayın.</translation>
     </message>
 </context>
+    <context>
+        <name>OfbQtFindDeviceModule</name>
+        <message>
+            <source>Find my earbuds</source>
+            <translation>Kulaklıklarımı bul</translation>
+        </message>
+        <message>
+            <source>Make sure the earbuds are not being worn before ringing. Loud sound at close range may damage your hearing.</source>
+            <translation>Çalmadan önce kulaklıkların takılı olmadığından emin olun. Yakın mesafedeki yüksek ses işitmenize zarar verebilir.</translation>
+        </message>
+        <message>
+            <source>Not ringing</source>
+            <translation>Çalmıyor</translation>
+        </message>
+        <message>
+            <source>Left earbud ring</source>
+            <translation>Sol kulaklığı çaldır</translation>
+        </message>
+        <message>
+            <source>Right earbud ring</source>
+            <translation>Sağ kulaklığı çaldır</translation>
+        </message>
+        <message>
+            <source>Both earbuds ring</source>
+            <translation>İki kulaklığı çaldır</translation>
+        </message>
+        <message>
+            <source>Earbuds will ring at maximum volume. Stop the ring as soon as you find them.</source>
+            <translation>Kulaklıklar en yüksek sesle çalacak. Bulduğunuzda çalmayı hemen durdurun.</translation>
+        </message>
+        <message>
+            <source>Stop ringing</source>
+            <translation>Çalmayı durdur</translation>
+        </message>
+        <message>
+            <source>Both earbuds are ringing</source>
+            <translation>Her iki kulaklık çalıyor</translation>
+        </message>
+        <message>
+            <source>Left earbud is ringing</source>
+            <translation>Sol kulaklık çalıyor</translation>
+        </message>
+        <message>
+            <source>Right earbud is ringing</source>
+            <translation>Sağ kulaklık çalıyor</translation>
+        </message>
+        <message>
+            <source>Failed</source>
+            <translation>Başarısız</translation>
+        </message>
+        <message>
+            <source>Earbuds are being worn</source>
+            <translation>Kulaklıklar takılı</translation>
+        </message>
+        <message>
+            <source>The earbuds you are about to ring are being worn. Loud sound at close range may damage your hearing. Ring anyway?</source>
+            <translation>Çaldırmak istediğiniz kulaklıklar şu anda takılı. Yakın mesafedeki yüksek ses işitmenize zarar verebilir. Yine de çaldırılsın mı?</translation>
+        </message>
+        <message>
+            <source>Ring anyway</source>
+            <translation>Yine de çal</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>İptal</translation>
+        </message>
+        <message>
+            <source>Charging case</source>
+            <translation>Şarj kutusu</translation>
+        </message>
+        <message>
+            <source>Charging case battery</source>
+            <translation>Şarj kutusu pili</translation>
+        </message>
+        <message>
+            <source>Charging case is nearby</source>
+            <translation>Şarj kutusu yakında</translation>
+        </message>
+        <message>
+            <source>Charging case is not nearby</source>
+            <translation>Şarj kutusu yakında değil</translation>
+        </message>
+        <message>
+            <source>Left earbud: in the case</source>
+            <translation>Sol kulaklık: kutuda</translation>
+        </message>
+        <message>
+            <source>Left earbud: not in the case</source>
+            <translation>Sol kulaklık: kutuda değil</translation>
+        </message>
+        <message>
+            <source>Right earbud: in the case</source>
+            <translation>Sağ kulaklık: kutuda</translation>
+        </message>
+        <message>
+            <source>Right earbud: not in the case</source>
+            <translation>Sağ kulaklık: kutuda değil</translation>
+        </message>
+        <message>
+            <source>Charging case is ringing</source>
+            <translation>Şarj kutusu çalıyor</translation>
+        </message>
+        <message>
+            <source>Connecting to the charging case…</source>
+            <translation>Şarj kutusuna bağlanılıyor…</translation>
+        </message>
+        <message>
+            <source>Unable to ring the charging case.</source>
+            <translation>Şarj kutusu çaldırılamadı.</translation>
+        </message>
+        <message>
+            <source>Ring the charging case</source>
+            <translation>Şarj kutusunu çaldır</translation>
+        </message>
+        <message>
+            <source>The charging case is a separate Bluetooth Low Energy device. Keep it nearby and close any other app connected to it. Its battery level comes from the case broadcast and is coarse.</source>
+            <translation>Şarj kutusu ayrı bir Bluetooth Low Energy cihazıdır. Yakında tutun ve ona bağlı diğer uygulamaları kapatın. Pil seviyesi kutunun yayınından gelir ve kabadır.</translation>
+        </message>
+    </context>
 </TS>

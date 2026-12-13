@@ -18,7 +18,7 @@ from openfreebuds_qt.app.helper.update_widget_helper import OfbQtUpdateWidgetHel
 from openfreebuds_qt.app.module import OfbQtAboutModule, OfbQtSoundQualityModule, OfbQtLinuxExtrasModule, \
     OfbQtHotkeysModule, OfbQtGesturesModule, OfbQtDualConnectModule, OfbQtDeviceOtherSettingsModule, \
     OfbQtDeviceInfoModule, OfbQtCommonModule, OfbQtChooseDeviceModule, OfbQtUiSettingsModule, OfbQtAutomationModule, \
-    OfbQtBatteryLoggerModule
+    OfbQtBatteryLoggerModule, OfbQtFindDeviceModule
 from openfreebuds_qt.config import ConfigLock, OfbQtConfigParser
 from openfreebuds_qt.app.module.tray_battery import OfbQtTrayBatteryModule
 from openfreebuds_qt.constants import ASSETS_PATH, LINK_RPC_HELP, LINK_WEBSITE_HELP, WIN32_BODY_STYLE
@@ -79,6 +79,7 @@ class OfbQtMainWindow(Ui_OfbMainWindowDesign, IOfbMainWindow):
         self._attach_module(self.tr("Gestures"), OfbQtGesturesModule(self.tabs.root, self.ctx))
         self._attach_module(self.tr("Sound quality"), OfbQtSoundQualityModule(self.tabs.root, self.ctx))
         self._attach_module(self.tr("Other settings"), OfbQtDeviceOtherSettingsModule(self.tabs.root, self.ctx))
+        self._attach_module(self.tr("Find device"), OfbQtFindDeviceModule(self.tabs.root, self.ctx))
 
         # App-related modules
         self.tabs.add_section(self.tr("Application"))

@@ -49,6 +49,7 @@ class OfbDriverHuaweiFreeClip2(OfbDriverHuaweiGeneric):
             OfbHuaweiAdaptiveVolumeHandler(),
             OfbHuaweiBigVolumeHandler(),
             OfbHuaweiBoxToneHandler(),
+            OfbHuaweiFindBoxHandler(),
             OfbHuaweiFindEarbudHandler(),
             OfbHuaweiHeadControlHandler(),
             OfbHuaweiDropReminderHandler(),

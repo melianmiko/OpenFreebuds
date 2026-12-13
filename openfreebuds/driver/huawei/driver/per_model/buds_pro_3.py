@@ -31,4 +31,5 @@ class OfbDriverHuaweiPro3(OfbDriverHuaweiGeneric):
             OfbHuaweiActionSwipeGestureHandler(),
             OfbHuaweiLowLatencyPreferenceHandler(),
             OfbHuaweiBoxToneHandler(w_lid_tone=False),
+            OfbHuaweiFindBoxHandler(),
         ]

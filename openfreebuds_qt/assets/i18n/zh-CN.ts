@@ -512,6 +512,7 @@
     <message><source>Temporary replace device</source><translation>临时替换设备</translation></message>
     <message><source>Close this window</source><translation>关闭此窗口</translation></message>
     <message><source>Exit OpenFreebuds</source><translation>退出 OpenFreebuds</translation></message>
+    <message><source>Find device</source><translation>查找设备</translation></message>
 </context>
 <context>
     <name>OfbQtManualConnectDialog</name>
@@ -759,5 +760,37 @@
     <message><source>Right earbud</source><translation>右耳机</translation></message>
     <message><source>Charging case</source><translation>充电盒</translation></message>
     <message><source>No data yet. Start recording to draw a curve.</source><translation>暂无数据。开始记录后将绘制曲线。</translation></message>
+</context>
+<context>
+    <name>OfbQtFindDeviceModule</name>
+    <message><source>Find my earbuds</source><translation>查找耳机</translation></message>
+    <message><source>Make sure the earbuds are not being worn before ringing. Loud sound at close range may damage your hearing.</source><translation>响铃前请确认耳机未被佩戴，近距离响铃可能损伤听力。</translation></message>
+    <message><source>Not ringing</source><translation>未在响铃</translation></message>
+    <message><source>Left earbud ring</source><translation>左耳响铃</translation></message>
+    <message><source>Right earbud ring</source><translation>右耳响铃</translation></message>
+    <message><source>Both earbuds ring</source><translation>双耳响铃</translation></message>
+    <message><source>Earbuds will ring at maximum volume. Stop the ring as soon as you find them.</source><translation>耳机将以最大音量响铃，找到后请立即停止。</translation></message>
+    <message><source>Stop ringing</source><translation>停止响铃</translation></message>
+    <message><source>Both earbuds are ringing</source><translation>双耳响铃中</translation></message>
+    <message><source>Left earbud is ringing</source><translation>左耳响铃中</translation></message>
+    <message><source>Right earbud is ringing</source><translation>右耳响铃中</translation></message>
+    <message><source>Failed</source><translation>操作失败</translation></message>
+    <message><source>Earbuds are being worn</source><translation>耳机正在被佩戴</translation></message>
+    <message><source>The earbuds you are about to ring are being worn. Loud sound at close range may damage your hearing. Ring anyway?</source><translation>检测到耳机正在被佩戴。近距离响铃可能损伤听力，仍要响铃吗？</translation></message>
+    <message><source>Ring anyway</source><translation>仍要响铃</translation></message>
+    <message><source>Cancel</source><translation>取消</translation></message>
+    <message><source>Charging case</source><translation>充电盒</translation></message>
+    <message><source>Charging case battery</source><translation>充电盒电量</translation></message>
+    <message><source>Charging case is nearby</source><translation>充电盒在附近</translation></message>
+    <message><source>Charging case is not nearby</source><translation>未发现充电盒</translation></message>
+    <message><source>Left earbud: in the case</source><translation>左耳在盒内</translation></message>
+    <message><source>Left earbud: not in the case</source><translation>左耳不在盒内</translation></message>
+    <message><source>Right earbud: in the case</source><translation>右耳在盒内</translation></message>
+    <message><source>Right earbud: not in the case</source><translation>右耳不在盒内</translation></message>
+    <message><source>Charging case is ringing</source><translation>充电盒正在响铃</translation></message>
+    <message><source>Connecting to the charging case…</source><translation>正在连接充电盒…</translation></message>
+    <message><source>Unable to ring the charging case.</source><translation>无法让充电盒响铃。</translation></message>
+    <message><source>Ring the charging case</source><translation>让充电盒响铃</translation></message>
+    <message><source>The charging case is a separate Bluetooth Low Energy device. Keep it nearby and close any other app connected to it. Its battery level comes from the case broadcast and is coarse.</source><translation>充电盒是独立的低功耗蓝牙设备。请保持它在附近，并关闭其他已连接它的应用。盒电量来自充电盒广播，为粗粒度档位。</translation></message>
 </context>
 </TS>

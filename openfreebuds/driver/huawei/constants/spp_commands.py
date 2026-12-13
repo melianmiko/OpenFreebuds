@@ -67,14 +67,20 @@ CMD_SMART_CALL_VOLUME_WRITE = b"\x2b\x22"
 
 # Find-earbud command (measured 2026-11-14 on FreeClip 2 / COM26):
 #   start/stop 2b 5d 01 02 <side> <state>; query 2b 5e 01 01 <side>
-#   side: 0=left 1=right 2=both; state: 0=ringing 1=idle
+#   side: 0=left 1=right 2=both 3=charging case; state: 0=ringing 1=idle
 CMD_FIND_EARBUD_SET = b"\x2b\x5d"
 CMD_FIND_EARBUD_STATE = b"\x2b\x5e"
 FIND_EARBUD_SIDE_LEFT = 0
 FIND_EARBUD_SIDE_RIGHT = 1
 FIND_EARBUD_SIDE_BOTH = 2
+FIND_EARBUD_SIDE_BOX = 3
 FIND_EARBUD_STATE_RING = 0
 FIND_EARBUD_STATE_STOP = 1
+
+# 0x2BB4 find-feature auth (measured 2026-12-13 on FreeClip 2 + charging case, BLE GATT):
+#   salt request 2b b4 01 01 31 05 00 -> 2b b4 01 01 31 05 10 <salt16>
+#   challenge    2b b4 01 01 31 06 20 <rand16> <derived16> -> ... 31 07 01 01
+CMD_FIND_AUTH = b"\x2b\xb4"
 
 # 0x2BB4 generic MBB featureId (matches the FeatureMbbState enum)
 MBB_FEATURE_ADAPTIVE_VOLUME = 2

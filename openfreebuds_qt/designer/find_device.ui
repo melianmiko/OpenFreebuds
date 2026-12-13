@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>OfbQtFindDeviceModule</class>
+ <widget class="QWidget" name="OfbQtFindDeviceModule">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>664</width>
+    <height>530</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string notr="true">Find device</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="find_earbud_root">
+     <property name="title">
+      <string>Find my earbuds</string>
+     </property>
+     <layout class="QVBoxLayout" name="earbud_layout">
+      <item>
+       <widget class="QLabel" name="find_earbud_wear_hint">
+        <property name="text">
+         <string>Make sure the earbuds are not being worn before ringing. Loud sound at close range may damage your hearing.</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="find_earbud_status">
+        <property name="text">
+         <string>Not ringing</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QWidget" name="find_earbud_buttons" native="true">
+        <layout class="QHBoxLayout" name="earbud_buttons_layout">
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QPushButton" name="find_earbud_left">
+           <property name="text">
+            <string>Left earbud ring</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="find_earbud_right">
+           <property name="text">
+            <string>Right earbud ring</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="find_earbud_both">
+           <property name="text">
+            <string>Both earbuds ring</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="find_earbud_hint">
+        <property name="text">
+         <string>Earbuds will ring at maximum volume. Stop the ring as soon as you find them.</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="find_earbud_unavailable">
+        <property name="text">
+         <string>This device does not support ringing the earbuds.</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="find_box_root">
+     <property name="title">
+      <string>Charging case</string>
+     </property>
+     <layout class="QVBoxLayout" name="box_layout">
+      <item>
+       <widget class="QLabel" name="box_presence_label">
+        <property name="text">
+         <string>Searching for the charging case…</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QWidget" name="box_battery_row" native="true">
+        <layout class="QHBoxLayout" name="box_battery_layout">
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="box_battery_label">
+           <property name="text">
+            <string>Charging case battery</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QProgressBar" name="box_battery_bar">
+           <property name="maximum">
+            <number>7</number>
+           </property>
+           <property name="value">
+            <number>0</number>
+           </property>
+           <property name="format">
+            <string>%v / %m</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="box_in_box_label">
+        <property name="text">
+         <string/>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="box_ring_status">
+        <property name="text">
+         <string>Not ringing</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="box_ring_button">
+        <property name="text">
+         <string>Ring the charging case</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="box_hint">
+        <property name="text">
+         <string>The charging case is a separate Bluetooth Low Energy device. Keep it nearby and close any other app connected to it. Its battery level comes from the case broadcast and is coarse.</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>40</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
