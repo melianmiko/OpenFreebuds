@@ -86,16 +86,6 @@
         </property>
        </widget>
       </item>
-      <item>
-       <widget class="QLabel" name="find_earbud_unavailable">
-        <property name="text">
-         <string>This device does not support ringing the earbuds.</string>
-        </property>
-        <property name="wordWrap">
-         <bool>true</bool>
-        </property>
-       </widget>
-      </item>
      </layout>
     </widget>
    </item>

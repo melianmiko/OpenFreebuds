@@ -94,7 +94,7 @@ class OfbHuaweiFindBoxHandler(OfbDriverHandlerHuawei):
 
     def __init__(self, transport: OfbBleTransport | None = None):
         self._transport = transport or BleakBleTransport(
-            BOX_SERVICE_UUID, BOX_TX_UUID, BOX_RX_UUID)
+            BOX_SERVICE_UUID, BOX_TX_UUID, BOX_RX_UUID, BOX_ADV_SERVICE_UUID)
         self._salt: bytes | None = None
         self._supported = False
         self._box_address: str | None = None

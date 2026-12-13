@@ -60,8 +60,12 @@ class BleakBleTransport:
 
     CONNECT_TIMEOUT = 20.0
 
-    def __init__(self, service_uuid: str, tx_uuid: str, rx_uuid: str):
+    def __init__(self, service_uuid: str, tx_uuid: str, rx_uuid: str,
+                 advert_service_uuid: str | None = None):
+        # GATT service and advertised service-data UUID are usually different:
+        # HUAWEI cases expose a vendor GATT service but advertise under 0xFDEE.
         self._service_uuid = service_uuid.lower()
+        self._advert_service_uuid = (advert_service_uuid or service_uuid).lower()
         self._tx_uuid = tx_uuid
         self._rx_uuid = rx_uuid
 
@@ -75,7 +79,7 @@ class BleakBleTransport:
                 str(uuid).lower(): bytes(value)
                 for uuid, value in advertisement.service_data.items()
             }
-            if self._service_uuid not in service_data:
+            if self._advert_service_uuid not in service_data:
                 return
             found[device.address.upper()] = OfbBleAdvertisement(
                 address=device.address.upper(),
