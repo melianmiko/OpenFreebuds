@@ -1,8 +1,12 @@
-"""Cervical-health probing tests for Eyewear 2.
+"""Dormant cervical-health probe tests.
 
-Command IDs come from the official Command class (GLASS_ABILITY 0x7C,
-GLASS_SWITCH_QUERY 0x77, GLASS_SWITCH_SETTING 0x76, GLASS_DATA_HEAD 0x73).
-The service byte 0x2B follows the other intelligent-service commands.
+The handler is not mounted on any driver: Eyewear 2 echoes the 0x2B77 switch
+query but never sends posture frames. These tests keep the probe logic correct
+in case the data path is found later.
+
+Command IDs come from the official Command class (GLASS_SWITCH_QUERY 0x77,
+GLASS_SWITCH_SETTING 0x76, GLASS_DATA_HEAD 0x73); the 0x2B service byte follows
+the other intelligent-service commands.
 """
 
 import pytest

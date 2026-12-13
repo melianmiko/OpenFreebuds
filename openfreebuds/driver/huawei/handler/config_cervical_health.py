@@ -46,13 +46,13 @@ def _build_set_rq(enabled: bool):
 
 
 class OfbHuaweiCervicalHealthHandler(OfbDriverHandlerHuawei):
-    """Experimental cervical-health / posture stream support for Eyewear 2.
+    """Dormant cervical-health / posture stream probe for Eyewear 2.
 
-    The official app talks to a separate phone plugin for the actual assessment,
-    but the glasses still expose the posture command set on SPP. This handler
-    probes the ability and switch commands, exposes the switch, and records
-    every posture frame verbatim so the payload layout can be reverse-engineered
-    from a real capture.
+    NOT mounted on any driver. On hardware the glasses echo the 0x2B77 switch
+    query, but no 0x2B71-0x2B7C posture frame ever arrives (0 frames over a full
+    session), so the real data path is not on this SPP channel. The class is
+    kept as a probe: it parses the switch and records raw frames if the device
+    ever starts sending them.
     """
 
     handler_id = "config_cervical_health"

@@ -61,12 +61,13 @@ def test_eyewear2_handler_set():
         "config_big_volume",
         "config_smart_call_volume",
         "config_head_control",
-        "config_cervical_health",
     ):
         assert handler_id in handler_ids, f"missing handler: {handler_id}"
 
-    # No case, no ANC, no EQ on the glasses
-    for handler_id in ("config_eq", "anc_global", "config_box_tone", "tws_auto_pause"):
+    # No case, no ANC, no EQ on the glasses. Cervical-health probing is dormant:
+    # the glasses answer 0x2B77 but never send posture frames.
+    for handler_id in ("config_eq", "anc_global", "config_box_tone", "tws_auto_pause",
+                       "config_cervical_health"):
         assert handler_id not in handler_ids
 
 

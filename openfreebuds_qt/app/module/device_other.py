@@ -123,7 +123,6 @@ class OfbQtDeviceOtherSettingsModule(Ui_OfbQtDeviceOtherSettingsModule, OfbQtCom
         self.spatial_audio_room_box.currentIndexChanged.connect(self.on_spatial_room_select)
         self.big_volume_toggle.toggled.connect(self.on_big_volume_toggle)
         self.smart_call_volume_toggle.toggled.connect(self.on_smart_call_volume_toggle)
-        self.cervical_health_toggle.toggled.connect(self.on_cervical_health_toggle)
         self.adaptive_volume_toggle.toggled.connect(self.on_adaptive_volume_toggle)
         self.adaptive_volume_level_box.currentIndexChanged.connect(self.on_adaptive_volume_level_select)
         self.head_control_toggle.toggled.connect(self.on_head_control_toggle)
@@ -192,6 +191,9 @@ class OfbQtDeviceOtherSettingsModule(Ui_OfbQtDeviceOtherSettingsModule, OfbQtCom
         self.box_tone_sync_config.clicked.connect(self.on_tone_sync_config)
         self.box_tone_sync_audio.clicked.connect(self.on_tone_sync_audio)
 
+        # Response-gated: only devices that answer the 0x2B5E state query expose
+        # the find-earbud panel (FreeBuds Pro 1st gen, Studio and Eyewear 2 do not)
+        self.find_earbud_root.setVisible(False)
         for button in (self.find_earbud_left, self.find_earbud_right, self.find_earbud_both):
             button.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
             button.setMinimumWidth(120)
@@ -219,8 +221,8 @@ class OfbQtDeviceOtherSettingsModule(Ui_OfbQtDeviceOtherSettingsModule, OfbQtCom
                     "sound", "big_volume_supported") == "true"
                 smart_call_volume_visible = await self.ofb.get_property(
                     "sound", "smart_call_volume_supported") == "true"
-                cervical_health_visible = await self.ofb.get_property(
-                    "health", "cervical_supported") == "true"
+                find_earbud_visible = await self.ofb.get_property(
+                    "config", "find_earbud_supported") == "true"
                 head_control_visible = await self.ofb.get_property(
                     "config", "head_control_supported") == "true"
                 drop_reminder_visible = await self.ofb.get_property(
@@ -244,7 +246,7 @@ class OfbQtDeviceOtherSettingsModule(Ui_OfbQtDeviceOtherSettingsModule, OfbQtCom
                 self.spatial_audio_root.setVisible(spatial_audio_visible)
                 self.big_volume_root.setVisible(big_volume_visible)
                 self.smart_call_volume_root.setVisible(smart_call_volume_visible)
-                self.cervical_health_root.setVisible(cervical_health_visible)
+                self.find_earbud_root.setVisible(find_earbud_visible)
                 self.adaptive_volume_root.setVisible(adaptive_volume_visible)
                 self.head_control_root.setVisible(head_control_visible)
                 self.drop_reminder_root.setVisible(drop_reminder_visible)
@@ -256,7 +258,7 @@ class OfbQtDeviceOtherSettingsModule(Ui_OfbQtDeviceOtherSettingsModule, OfbQtCom
                     or low_latency_visible
                     or spatial_audio_visible or adaptive_volume_visible
                     or big_volume_visible or smart_call_volume_visible
-                    or cervical_health_visible
+                    or find_earbud_visible
                     or head_control_visible or drop_reminder_visible
                     or smart_charge_visible or box_tone_visible
                 )
@@ -313,18 +315,6 @@ class OfbQtDeviceOtherSettingsModule(Ui_OfbQtDeviceOtherSettingsModule, OfbQtCom
                     await self.ofb.get_property("sound", "smart_call_volume") == "true"
                 with blocked_signals(self.smart_call_volume_toggle):
                     self.smart_call_volume_toggle.setChecked(smart_call_volume_enabled)
-
-            if (event.kind_match(OfbEventKind.DEVICE_CHANGED)
-                    or event.is_changed("health", "cervical_enabled")
-                    or event.is_changed("health", "cervical_frame_count")):
-                cervical_enabled = \
-                    await self.ofb.get_property("health", "cervical_enabled") == "true"
-                with blocked_signals(self.cervical_health_toggle):
-                    self.cervical_health_toggle.setChecked(cervical_enabled)
-                frame_count = await self.ofb.get_property("health", "cervical_frame_count") or "0"
-                self.cervical_health_status.setText(
-                    self.tr("Frames received: {}").format(frame_count)
-                )
 
             if event.kind_match(OfbEventKind.DEVICE_CHANGED) or event.is_changed("sound", "adaptive_volume"):
                 adaptive_enabled = await self.ofb.get_property("sound", "adaptive_volume") == "true"
@@ -482,11 +472,6 @@ class OfbQtDeviceOtherSettingsModule(Ui_OfbQtDeviceOtherSettingsModule, OfbQtCom
     async def on_smart_call_volume_toggle(self, value: bool):
         async with qt_error_handler("OfbQtDeviceOtherSettingsModule_SetSmartCallVolume", self.ctx):
             await self.ofb.set_property("sound", "smart_call_volume", json.dumps(value))
-
-    @asyncSlot(bool)
-    async def on_cervical_health_toggle(self, value: bool):
-        async with qt_error_handler("OfbQtDeviceOtherSettingsModule_SetCervicalHealth", self.ctx):
-            await self.ofb.set_property("health", "cervical_enabled", json.dumps(value))
 
     @asyncSlot(bool)
     async def on_adaptive_volume_toggle(self, value: bool):
