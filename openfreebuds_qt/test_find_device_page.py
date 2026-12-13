@@ -63,6 +63,19 @@ def test_case_only_page_still_shows_box_section():
     assert not module.find_box_root.isHidden()
 
 
+def test_box_section_shows_when_handler_exists_before_salt():
+    _, module = _build({
+        ("config", "find_earbud_supported"): "false",
+        ("config", "find_box_available"): "true",
+        ("config", "find_box_supported"): "false",
+    })
+    assert module.find_earbud_root.isHidden()
+    assert not module.find_box_root.isHidden()
+    assert not module.list_item.isHidden()
+    assert not module.box_ring_button.isEnabled()
+    assert "Unable" in module.box_ring_status.text()
+
+
 def test_case_battery_row_uses_broadcast_level():
     _, module = _build({
         ("config", "find_box_supported"): "true",

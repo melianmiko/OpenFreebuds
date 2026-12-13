@@ -51,7 +51,8 @@ CONNECT_SCAN_SECONDS = 5.0
 SCAN_WINDOW_SECONDS = 3.0
 SCAN_INTERVAL_SECONDS = 20.0
 STALE_AFTER_MISSES = 3
-SALT_WAIT_SECONDS = 2.0
+SALT_ATTEMPTS = 3
+SALT_WAIT_SECONDS = 1.5
 
 
 class _BoxSession:
@@ -85,6 +86,7 @@ class OfbHuaweiFindBoxHandler(OfbDriverHandlerHuawei):
     init_attempt_max = 1
 
     properties = [
+        ("config", "find_box_available"),
         ("config", "find_box_supported"),
         ("config", "find_box"),
         ("state", "find_box_ringing"),
@@ -115,6 +117,7 @@ class OfbHuaweiFindBoxHandler(OfbDriverHandlerHuawei):
     # ---- lifecycle ---------------------------------------------------
 
     async def on_init(self):
+        await self.driver.put_property("config", "find_box_available", "true")
         await self.driver.put_property("config", "find_box_supported", "false")
         await self.driver.put_property("state", "find_box_ringing", "false")
         await self.driver.put_property("state", "box_present", "false")
@@ -155,19 +158,26 @@ class OfbHuaweiFindBoxHandler(OfbDriverHandlerHuawei):
     async def _ensure_salt(self) -> bool:
         if self._salt is not None:
             return True
-        try:
-            response = await self.driver.send_package(build_salt_rq(), SALT_WAIT_SECONDS)
-        except Exception:
-            log.exception("Fetching charging-case salt failed")
-            return False
-        if response is None:
-            return False
-        salt = response.find_param(5)
-        if len(salt) != 16:
-            log.info(f"Charging-case salt has unexpected length {len(salt)}; find-box disabled")
-            return False
-        self._salt = salt
-        return True
+        for attempt in range(SALT_ATTEMPTS):
+            try:
+                response = await self.driver.send_package(build_salt_rq(), SALT_WAIT_SECONDS)
+            except Exception:
+                log.exception("Fetching charging-case salt failed")
+                continue
+            if response is None:
+                continue
+            if response.find_param(1) != b"1":
+                # 0x2BB4 is shared with box-tone feature queries; a late 0x10 reply can land here.
+                log.info("Ignoring unrelated 0x2BB4 reply while fetching charging-case salt")
+                continue
+            salt = response.find_param(5)
+            if len(salt) == 16:
+                self._salt = salt
+                return True
+            log.info(f"Charging-case salt has unexpected length {len(salt)} "
+                     f"(attempt {attempt + 1}/{SALT_ATTEMPTS})")
+        log.info("Charging-case salt is unavailable; find-box disabled")
+        return False
 
     # ---- BLE discovery -----------------------------------------------
 

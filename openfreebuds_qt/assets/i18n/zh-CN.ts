@@ -210,6 +210,12 @@
     <message><source>Color</source><translation>颜色</translation></message>
     <message><source>Left earbud serial number</source><translation>左耳序列号</translation></message>
     <message><source>Right earbud serial number</source><translation>右耳序列号</translation></message>
+    <message><source>Charging case Bluetooth address</source><translation>充电盒蓝牙地址</translation></message>
+    <message><source>NearLink address 1</source><translation>星闪地址 1</translation></message>
+    <message><source>NearLink address 2</source><translation>星闪地址 2</translation></message>
+    <message><source>Earbud Bluetooth address</source><translation>耳机蓝牙地址</translation></message>
+    <message><source>Unknown flag field</source><translation>未知标志字段</translation></message>
+    <message><source>Peer earbud Bluetooth address</source><translation>对耳蓝牙地址</translation></message>
 </context>
 <context>
     <name>OfbQtDeviceOtherSettingsModule</name>

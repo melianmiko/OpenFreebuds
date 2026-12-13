@@ -40,7 +40,9 @@ class OfbQtFindDeviceModule(Ui_OfbQtFindDeviceModule, OfbQtCommonModule):
             if event.kind_match(OfbEventKind.DEVICE_CHANGED):
                 earbud_visible = await self.ofb.get_property(
                     "config", "find_earbud_supported") == "true"
-                box_visible = await self.ofb.get_property(
+                box_available = await self.ofb.get_property(
+                    "config", "find_box_available") == "true"
+                box_visible = box_available or await self.ofb.get_property(
                     "config", "find_box_supported") == "true"
 
                 self.find_earbud_root.setVisible(earbud_visible)
@@ -155,7 +157,14 @@ class OfbQtFindDeviceModule(Ui_OfbQtFindDeviceModule, OfbQtCommonModule):
     # ---- Charging case -----------------------------------------------
 
     async def refresh_box_ring_state(self):
+        supported = await self.ofb.get_property(
+            "config", "find_box_supported") == "true"
         ringing = await self.ofb.get_property("state", "find_box_ringing") == "true"
+        self.box_ring_button.setEnabled(supported)
+        if not supported:
+            self.box_ring_status.setText(self.tr("Unable to ring the charging case."))
+            self.box_ring_button.setText(self.tr("Ring the charging case"))
+            return
         self.box_ring_status.setText(
             self.tr("Charging case is ringing") if ringing else self.tr("Not ringing"))
         self.box_ring_button.setText(
@@ -196,6 +205,9 @@ class OfbQtFindDeviceModule(Ui_OfbQtFindDeviceModule, OfbQtCommonModule):
     @asyncSlot()
     async def on_box_ring(self):
         async with qt_error_handler("OfbQtFindDeviceModule_BoxRing", self.ctx):
+            if await self.ofb.get_property("config", "find_box_supported") != "true":
+                await self.refresh_box_ring_state()
+                return
             ringing = await self.ofb.get_property("state", "find_box_ringing") == "true"
             self.box_ring_button.setEnabled(False)
             try:
@@ -208,4 +220,3 @@ class OfbQtFindDeviceModule(Ui_OfbQtFindDeviceModule, OfbQtCommonModule):
                         self.box_ring_status.setText(self.tr("Unable to ring the charging case."))
             finally:
                 await self.refresh_box_state()
-                self.box_ring_button.setEnabled(True)

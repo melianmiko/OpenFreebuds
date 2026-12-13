@@ -25,12 +25,14 @@ ADV_PAYLOAD = bytes.fromhex("00 14 00 01 06 c0 e5 79 45 6c 95 02 01 42")
 
 class _FakeDriver:
     def __init__(self, salt: bytes | None = SALT, started: bool = False,
-                 box_mac_raw: bytes | None = BOX_MAC_RAW):
+                 box_mac_raw: bytes | None = BOX_MAC_RAW,
+                 salt_replies: list[HuaweiSppPackage] | None = None):
         self.device_address = EARBUD_MAC
         self.started = started
         self.properties = {}
         self.salt = salt
         self.box_mac_raw = box_mac_raw
+        self.salt_replies = salt_replies or []
 
     async def put_property(self, group, prop, value):
         self.properties[(group, prop)] = value
@@ -50,6 +52,8 @@ class _FakeDriver:
                 INFO_COMMAND, [(INFO_PARAM_BOX_MAC, self.box_mac_raw)])
         if package.command_id != CMD_FIND_AUTH or self.salt is None:
             return None
+        if self.salt_replies:
+            return self.salt_replies.pop(0)
         return HuaweiSppPackage.change_rq(CMD_FIND_AUTH, [(1, b"1"), (5, self.salt)])
 
 
@@ -111,6 +115,20 @@ async def test_init_enables_support_when_salt_is_available():
     assert driver.properties[("state", "box_mac")] == BOX_ADDRESS
     assert handler._box_address == BOX_ADDRESS
     assert handler._salt == SALT
+    assert driver.properties[("config", "find_box_available")] == "true"
+
+
+@pytest.mark.asyncio
+async def test_salt_retries_past_a_late_box_tone_reply():
+    stale = HuaweiSppPackage.change_rq(
+        CMD_FIND_AUTH, [(1, b"\x10"), (2, b"\x01\x01\x03\x02\x00\x00\x00\x00\x00\x00\x64\x01")])
+    driver = _FakeDriver(salt_replies=[stale])
+    handler = OfbHuaweiFindBoxHandler(_FakeTransport())
+    handler.driver = driver
+    await handler.on_init()
+
+    assert handler._salt == SALT
+    assert driver.properties[("config", "find_box_supported")] == "true"
 
 
 @pytest.mark.asyncio

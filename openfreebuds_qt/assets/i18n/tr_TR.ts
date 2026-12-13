@@ -321,6 +321,12 @@
         <message><source>Color</source><translation>Renk</translation></message>
         <message><source>Left earbud serial number</source><translation>Sol kulaklık seri numarası</translation></message>
         <message><source>Right earbud serial number</source><translation>Sağ kulaklık seri numarası</translation></message>
+    <message><source>Charging case Bluetooth address</source><translation>Şarj kutusu Bluetooth adresi</translation></message>
+    <message><source>NearLink address 1</source><translation>NearLink adresi 1</translation></message>
+    <message><source>NearLink address 2</source><translation>NearLink adresi 2</translation></message>
+    <message><source>Earbud Bluetooth address</source><translation>Kulaklık Bluetooth adresi</translation></message>
+    <message><source>Unknown flag field</source><translation>Bilinmeyen bayrak alanı</translation></message>
+    <message><source>Peer earbud Bluetooth address</source><translation>Diğer kulaklığın Bluetooth adresi</translation></message>
 </context>
     <context>
         <name>OfbQtDeviceOtherSettingsModule</name>

@@ -280,6 +280,12 @@
         <source>Battery last charged:</source>
         <translation type="unfinished" />
     </message>
+    <message><source>Charging case Bluetooth address</source><translation>Charging case Bluetooth address</translation></message>
+    <message><source>NearLink address 1</source><translation>NearLink address 1</translation></message>
+    <message><source>NearLink address 2</source><translation>NearLink address 2</translation></message>
+    <message><source>Earbud Bluetooth address</source><translation>Earbud Bluetooth address</translation></message>
+    <message><source>Unknown flag field</source><translation>Unknown flag field</translation></message>
+    <message><source>Peer earbud Bluetooth address</source><translation>Peer earbud Bluetooth address</translation></message>
 </context><context>
     <name>OfbQtDeviceOtherSettingsModule</name>
         <message>

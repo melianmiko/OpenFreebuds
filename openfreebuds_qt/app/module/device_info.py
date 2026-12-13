@@ -26,9 +26,17 @@ FIELD_MEANING = {
     15: "Device model",
     24: "Earbud serial number",
     25: "Color",
+    27: "Charging case Bluetooth address",
+    29: "NearLink address 1",
+    30: "NearLink address 2",
+    32: "Earbud Bluetooth address",
+    33: "Unknown flag field",
+    34: "Peer earbud Bluetooth address",
     "left_serial_number": "Left earbud serial number",
     "right_serial_number": "Right earbud serial number",
 }
+
+MAC_FIELD_NUMBERS = {27, 29, 30, 32, 34}
 
 # Named keys produced by the driver, mapped back to their protocol number so the
 # first column can always show the raw field id.
@@ -56,7 +64,7 @@ class OfbQtDeviceInfoModule(Ui_OfbQtDeviceInfoModule, OfbQtCommonModule):
             self.tr("Value"),
         ])
         self.all_data_table.setColumnWidth(0, 60)
-        self.all_data_table.setColumnWidth(1, 150)
+        self.all_data_table.setColumnWidth(1, 230)
         # Remove the automatic row number on the left; field number is data, not a row index
         self.all_data_table.verticalHeader().setVisible(False)
 
@@ -122,6 +130,10 @@ class OfbQtDeviceInfoModule(Ui_OfbQtDeviceInfoModule, OfbQtCommonModule):
         text = value if isinstance(value, str) else str(value)
         if isinstance(value, (bytes, bytearray)):
             return value.hex(" ")
+        if _field_number(code) in MAC_FIELD_NUMBERS:
+            mac = _format_mac(text)
+            if mac:
+                return mac
         if code == "field_2" or _field_number(code) == 2:
             # Model name: "HUAWEI FreeClip 2 S" -> localized marketing name
             localized = translate_model_name(text)
@@ -168,6 +180,20 @@ def _field_number(code: str) -> int:
         except ValueError:
             return 99
     return 99
+
+
+def _format_mac(value: str) -> str | None:
+    """Format a six-byte little-endian MAC from the device-info response as AA:BB:..."""
+    if ":" in value:
+        parts = value.split(":")
+        if len(parts) == 6 and all(len(part) == 2 for part in parts):
+            return value.upper()
+        return None
+    compact = re.sub(r"[^0-9a-fA-F]", "", value)
+    if len(compact) != 12:
+        return None
+    raw = bytes.fromhex(compact)
+    return ":".join(f"{byte:02X}" for byte in reversed(raw))
 
 
 def _localize_color(value: str) -> str:

@@ -4,6 +4,9 @@
 - [Change] Move "Find my earbuds" out of Other settings into a dedicated "Find device" page that holds both earbud and charging-case ringing.
 - [Fix] Discover the charging case through its `0xFDEE` advertisement UUID instead of the `0xED43` GATT service UUID, which previously dropped every case broadcast and left the page at "case not nearby".
 - [Feature] Read the paired case MAC from the earbuds directly: device-info `0x0107` param 27 is a six-byte little-endian address. The find handler now connects to that MAC first and only falls back to a BLE scan, so ringing works even when the case broadcast was missed. The resolved address is shown on the Find page.
+- [Fix] Keep the charging-case section on the Find page whenever the model mounts the case handler, even if the salt request is still pending or failed; the ring button stays disabled and the status explains that ringing is unavailable.
+- [Fix] Ignore unrelated `0x2BB4` replies (box-tone feature queries use tag `0x10`) while fetching the case salt, and retry up to three times instead of disabling the whole find feature on the first late packet.
+- [Feature] Device info now formats params 27, 29, 30, 32 and 34 as little-endian MAC addresses and labels them as charging-case Bluetooth, two NearLink addresses, earbud Bluetooth and peer-earbud Bluetooth; param 33 remains an unknown flag.
 - [Fix] Remove the leftover "This device does not support ringing the earbuds" label that stayed visible even when the buttons worked.
 - [Fix] Show the "Find my earbuds" panel only when the device answers the `0x2B5E` state query. FreeBuds Pro (1st gen), FreeBuds Studio, W Buds and Eyewear 2 no longer offer a ringing button that does nothing.
 - [Fix] Hide the "Sound quality" page unless the device exposes an actual equalizer or quality preference; Eyewear 2 no longer shows an empty page just because its `sound` group contains volume switches.

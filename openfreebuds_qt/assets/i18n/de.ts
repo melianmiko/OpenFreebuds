@@ -322,6 +322,12 @@
         <message><source>Color</source><translation>Farbe</translation></message>
         <message><source>Left earbud serial number</source><translation>Seriennummer des linken Ohrhörers</translation></message>
         <message><source>Right earbud serial number</source><translation>Seriennummer des rechten Ohrhörers</translation></message>
+    <message><source>Charging case Bluetooth address</source><translation>Bluetooth-Adresse des Ladeetuis</translation></message>
+    <message><source>NearLink address 1</source><translation>NearLink-Adresse 1</translation></message>
+    <message><source>NearLink address 2</source><translation>NearLink-Adresse 2</translation></message>
+    <message><source>Earbud Bluetooth address</source><translation>Bluetooth-Adresse des Ohrhörers</translation></message>
+    <message><source>Unknown flag field</source><translation>Unbekanntes Flag-Feld</translation></message>
+    <message><source>Peer earbud Bluetooth address</source><translation>Bluetooth-Adresse des zweiten Ohrhörers</translation></message>
 </context>
     <context>
         <name>OfbQtDeviceOtherSettingsModule</name>

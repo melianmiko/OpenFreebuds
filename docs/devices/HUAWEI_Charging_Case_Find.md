@@ -44,6 +44,23 @@ Official mapping (APK 2.0.7.390): `mbb/j` (`DeviceInfoBean.boxMac`), filled by
 `mbb/f$h.onParseDeviceInfo` for enum `TYPE1B` (type 27); the response TLV walker
 is `utils/q0.w`.
 
+Other MAC-shaped params in the same response (FreeClip 2, little-endian):
+
+| Param | Meaning | Example raw | Formatted |
+|---|---|---|---|
+| 27 | Charging-case Bluetooth address | `82 e6 1b 79 e5 c0` | `C0:E5:79:1B:E6:82` |
+| 29 | NearLink address 1 (likely left) | `b8 cd 64 34 01 00` | `00:01:34:64:CD:B8` |
+| 30 | NearLink address 2 (likely right) | `4c 18 65 34 01 00` | `00:01:34:65:18:4C` |
+| 32 | Earbud Bluetooth address (the connected one) | `95 6c 45 79 e5 c0` | `C0:E5:79:45:6C:95` |
+| 33 | Unknown one-byte flag (always `01` so far) | `01` | `01` |
+| 34 | Peer earbud Bluetooth address | `e1 91 45 79 e5 c0` | `C0:E5:79:45:91:E1` |
+
+The official app only parses 27 into `DeviceInfoBean.boxMac`; its device-info
+page shows the current Bluetooth address and the case MAC. Params 29/30/32/34
+stay in the raw response and are not exposed by the official UI. The 29/30
+prefix `00:01:34:...` is distinct from the `C0:E5:79:...` Bluetooth addresses,
+which matches NearLink's separate address domain.
+
 ### Reverse lookup: case broadcast
 
 The `0xFDEE` service data carries a small TLV list:
@@ -113,6 +130,11 @@ changes and the ACK without polling.
 - Read device-info param 27 once during handler init. If present, use it as the
   preferred BLE address; if a connection to it fails, scan once and retry the
   advertised address.
+- Fetch the salt with up to three `0x2BB4` attempts. Replies whose tag 1 is not
+  `0x31` belong to a box-tone feature query and are ignored rather than disabling
+  the whole find feature. The Find page shows the case section as soon as the
+  handler is mounted; if the salt never arrives, the ring button stays disabled
+  and the status explains why.
 - Scan for `0xFDEE` every 20 s with a 3 s window while the driver is connected;
   pause while the case link is open. Scanning now supplies battery/in-case state
   and acts as a fallback when param 27 is absent. Three consecutive misses mark
