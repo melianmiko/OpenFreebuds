@@ -272,19 +272,22 @@ class OfbTrayIcon(IOfbTrayIcon):
 
     @staticmethod
     def _get_min_battery_level(battery: dict):
+        if not isinstance(battery, dict):
+            return None
+
+        # Only check earbud levels when present; case/0 often means closed case or disconnected.
+        keys = ("left", "right") if any(k in battery for k in ("left", "right")) else ("global",)
         levels = []
-        for key in ("left", "right", "case", "global"):
+        for key in keys:
             value = battery.get(key)
             if isinstance(value, bool):
                 continue
-            if isinstance(value, int):
+            if isinstance(value, str) and value.isascii() and value.isdigit():
+                value = int(value)
+            if type(value) is int and 1 <= value <= 100:
                 levels.append(value)
-            elif isinstance(value, str) and value.isdigit():
-                levels.append(int(value))
 
-        if not levels:
-            return None
-        return min(levels)
+        return min(levels) if levels else None
 
     async def _update_loop(self):
         """

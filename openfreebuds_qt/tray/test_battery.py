@@ -157,3 +157,18 @@ async def test_color_dialog_accept_and_cancel(monkeypatch, tmp_path):
     ofb.send_message.assert_awaited_once()
     page.deleteLater()
     app.processEvents()
+
+
+@pytest.mark.parametrize("data, expected", [
+    ({"left": 85, "right": 90, "case": 0, "global": 0}, 85),
+    ({"left": 85, "right": 90, "case": 10}, 85),
+    ({"left": 0, "right": 0, "case": 0}, None),
+    ({"left": 0, "right": 80, "case": 0}, 80),
+    ({"left": 18, "right": 80, "case": 90}, 18),
+    ({"left": "10", "right": 20, "case": 0}, 10),
+    ({"global": 15}, 15),
+    ({"global": 0}, None),
+    (None, None),
+])
+def test_min_battery_level_ignores_case_and_zero(data, expected):
+    assert OfbTrayIcon._get_min_battery_level(data) == expected
