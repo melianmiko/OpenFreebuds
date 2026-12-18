@@ -347,6 +347,31 @@
         <source>Due to technical restrictions, current language can't be readden from device and this field will be empty.</source>
         <translation>Teknik kısıtlamalardan dolayı, mevcut değil cihazınızdan okunamadı ve bu alan boş bırakıldı.</translation>
     </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Smart audio</source>
+        <translation>Akıllı ses</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Adaptive volume</source>
+        <translation>Uyarlanabilir ses düzeyi</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Automatically adjusts audio volume based on ambient noise.</source>
+        <translation>Ortam gürültüsüne göre ses düzeyini otomatik olarak ayarlar.</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Conversation awareness</source>
+        <translation>Konuşma algılama</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Lowers media volume and switches to awareness mode when you start speaking.</source>
+        <translation>Konuşmaya başladığınızda medya sesini azaltır ve farkındalık moduna geçer.</translation>
+    </message>
 </context><context>
     <name>OfbQtDeviceSelectModule</name>
     <message>
