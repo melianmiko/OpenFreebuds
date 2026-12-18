@@ -392,6 +392,16 @@
         <source>Lowers media volume and switches to awareness mode when you start speaking.</source>
         <translation>开始说话时自动降低媒体音量并切换至透传模式。</translation>
     </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Noise control with one earbud</source>
+        <translation>单耳降噪</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Allow switching noise control modes when only one earbud is worn.</source>
+        <translation>允许仅佩戴单只耳机时切换降噪模式。</translation>
+    </message>
 </context><context>
     <name>OfbQtDeviceSelectModule</name>
     <message>
