@@ -605,6 +605,21 @@
         <source>Long-tap in call</source>
         <translation>Долгое касание во время звонка</translation>
     </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch once</source>
+        <translation>Однократное сжатие</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch twice</source>
+        <translation>Двукратное сжатие</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch three times</source>
+        <translation>Трёхкратное сжатие</translation>
+    </message>
 </context><context>
     <name>OfbQtHotkeysModule</name>
     <message>
