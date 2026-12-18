@@ -624,6 +624,21 @@
         <source>Long-tap in call</source>
         <translation>通话时长按</translation>
     </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch once</source>
+        <translation>按捏一下</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch twice</source>
+        <translation>按捏两下</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch three times</source>
+        <translation>按捏三下</translation>
+    </message>
 </context><context>
     <name>OfbQtHotkeysModule</name>
     <message>

@@ -144,7 +144,7 @@
    <item row="11" column="0">
     <widget class="QLabel" name="pinch_play_label">
      <property name="text">
-      <string>按捏一下</string>
+      <string>Pinch once</string>
      </property>
     </widget>
    </item>
@@ -154,7 +154,7 @@
    <item row="12" column="0">
     <widget class="QLabel" name="pinch_next_label">
      <property name="text">
-      <string>按捏两下</string>
+      <string>Pinch twice</string>
      </property>
     </widget>
    </item>
@@ -164,7 +164,7 @@
    <item row="13" column="0">
     <widget class="QLabel" name="pinch_prev_label">
      <property name="text">
-      <string>按捏三下</string>
+      <string>Pinch three times</string>
      </property>
     </widget>
    </item>

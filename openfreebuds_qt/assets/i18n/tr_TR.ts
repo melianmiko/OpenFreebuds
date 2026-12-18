@@ -604,6 +604,21 @@
         <source>Long-tap in call</source>
         <translation>Aramada uzun tıklama</translation>
     </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch once</source>
+        <translation>Bir kez sıkıştır</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch twice</source>
+        <translation>İki kez sıkıştır</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch three times</source>
+        <translation>Üç kez sıkıştır</translation>
+    </message>
 </context><context>
     <name>OfbQtHotkeysModule</name>
     <message>

@@ -604,6 +604,21 @@
         <source>Long-tap in call</source>
         <translation type="unfinished" />
     </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch once</source>
+        <translation>Pellizcar una vez</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch twice</source>
+        <translation>Pellizcar dos veces</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch three times</source>
+        <translation>Pellizcar tres veces</translation>
+    </message>
 </context><context>
     <name>OfbQtHotkeysModule</name>
     <message>
