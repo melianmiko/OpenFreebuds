@@ -32,7 +32,8 @@ class OfbHuaweiAncHandler(OfbDriverHandlerHuawei):
     commands = [b"\x2b\x2a"]
     ignore_commands = [b"\x2b\x04"]
 
-    def __init__(self, w_cancel_lvl=False, w_cancel_dynamic=False, w_voice_boost=False):
+    def __init__(self, w_cancel_lvl=False, w_cancel_dynamic=False, w_voice_boost=False,
+                 w_awareness_adaptive=False):
         self.w_cancel_lvl = w_cancel_lvl
         self.w_voice_boost = w_voice_boost
         self.active_mode = 0
@@ -54,6 +55,8 @@ class OfbHuaweiAncHandler(OfbDriverHandlerHuawei):
 
         if w_cancel_dynamic:
             self.cancel_level_options[3] = "dynamic"
+        if w_awareness_adaptive:
+            self.awareness_level_options[4] = "adaptive"
 
     async def on_init(self):
         resp = await self.driver.send_package(HuaweiSppPackage.read_rq(b"\x2b\x2a", [1, 2]))

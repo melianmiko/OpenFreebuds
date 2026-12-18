@@ -82,6 +82,11 @@
         <source>Intensity…</source>
         <translation type="unfinished" />
     </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="11" />
+        <source>Adaptive</source>
+        <translation>Adaptive</translation>
+    </message>
 </context><context>
     <name>OfbDeviceDualConnectTrayMenu</name>
     <message>

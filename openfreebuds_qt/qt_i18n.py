@@ -8,6 +8,7 @@ def get_anc_level_names():
         "ultra": QApplication.translate("OfbDeviceAncLevelTrayMenu", "Ultra"),
         "dynamic": QApplication.translate("OfbDeviceAncLevelTrayMenu", "Dynamic"),
         "voice_boost": QApplication.translate("OfbDeviceAncLevelTrayMenu", "Voice boost"),
+        "adaptive": QApplication.translate("OfbDeviceAncLevelTrayMenu", "Adaptive"),
     }
 
 
