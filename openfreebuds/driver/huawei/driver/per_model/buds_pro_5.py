@@ -16,6 +16,7 @@ class OfbDriverHuaweiPro5(OfbDriverHuaweiGeneric):
             ),
             OfbHuaweiBatteryHandler(),
             OfnHuaweiSoundQualityPreferenceHandler(),
+            OfbHuaweiSpatialAudioHandler(),
             OfbHuaweiEqualizerPresetHandler(w_presets={
                 18: "tchaikovsky_balance",
                 19: "tchaikovsky_concert",

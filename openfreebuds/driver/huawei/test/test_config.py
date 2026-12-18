@@ -1,7 +1,7 @@
 import pytest
 
 from openfreebuds.driver.huawei.driver.debug import FbDriverHuaweiGenericFixture
-from openfreebuds.driver.huawei.handler import OfbHuaweiConfigAutoPauseHandler
+from openfreebuds.driver.huawei.handler import OfbHuaweiConfigAutoPauseHandler, OfbHuaweiSpatialAudioHandler
 from openfreebuds.driver.huawei.package import HuaweiSppPackage
 
 
@@ -31,3 +31,31 @@ async def test_auto_pause():
     # Write
     await driver.set_property("config", "auto_pause", "true")
     assert await driver.get_property("config", "auto_pause") == "true"
+
+
+@pytest.mark.asyncio
+async def test_spatial_audio():
+    read_rq = HuaweiSppPackage(b"\x2b\xb4", [(1, 24), (2, b""), (3, b"")], resp=b"\x2b\xb4").to_bytes()
+    read_resp = HuaweiSppPackage(b"\x2b\xb4", [(1, 24), (2, 2), (3, 1)]).to_bytes()
+    write_mode = HuaweiSppPackage.change_rq(b"\x2b\xb4", [(1, 24), (2, 1)]).to_bytes()
+    write_effect = HuaweiSppPackage.change_rq(b"\x2b\xb4", [(1, 24), (3, 3)]).to_bytes()
+    ack = HuaweiSppPackage(b"\x2b\xb4", [(127, bytes.fromhex("000186a0"))]).to_bytes()
+
+    driver = FbDriverHuaweiGenericFixture(
+        handlers=[OfbHuaweiSpatialAudioHandler()],
+        package_response_model={
+            read_rq: [read_resp],
+            write_mode: [ack],
+            write_effect: [ack],
+        },
+    )
+
+    await driver.start()
+    assert await driver.get_property("sound", "spatial_audio_mode") == "fixed"
+    assert await driver.get_property("sound", "spatial_audio_effect") == "theater"
+
+    await driver.set_property("sound", "spatial_audio_mode", "head_tracking")
+    assert await driver.get_property("sound", "spatial_audio_mode") == "head_tracking"
+
+    await driver.set_property("sound", "spatial_audio_effect", "concert_hall")
+    assert await driver.get_property("sound", "spatial_audio_effect") == "concert_hall"

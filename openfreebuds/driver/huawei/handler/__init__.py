@@ -12,6 +12,7 @@ from .config_equalizer import OfbHuaweiEqualizerPresetHandler
 from .config_pinch import OfbHuaweiPinchGestureHandler
 from .action_pinch_ext import OfbHuaweiActionPinchExtHandler, HuaweiPinchSpec
 from .sound_quality_preference import OfnHuaweiSoundQualityPreferenceHandler
+from .spatial_audio import OfbHuaweiSpatialAudioHandler
 from .info import OfbHuaweiInfoHandler
 from .logs import OfbHuaweiLogsHandler
 from .service_language import OfbHuaweiVoiceLanguageHandler
