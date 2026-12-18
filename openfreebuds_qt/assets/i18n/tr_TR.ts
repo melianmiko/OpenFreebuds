@@ -372,6 +372,16 @@
         <source>Lowers media volume and switches to awareness mode when you start speaking.</source>
         <translation>Konuşmaya başladığınızda medya sesini azaltır ve farkındalık moduna geçer.</translation>
     </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Noise control with one earbud</source>
+        <translation>Tek kulaklıkla gürültü kontrolü</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Allow switching noise control modes when only one earbud is worn.</source>
+        <translation>Yalnızca tek kulaklık takılıyken gürültü kontrol modlarını değiştirmeye izin ver.</translation>
+    </message>
 </context><context>
     <name>OfbQtDeviceSelectModule</name>
     <message>

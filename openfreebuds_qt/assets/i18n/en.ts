@@ -372,6 +372,16 @@
         <source>Lowers media volume and switches to awareness mode when you start speaking.</source>
         <translation>Lowers media volume and switches to awareness mode when you start speaking.</translation>
     </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Noise control with one earbud</source>
+        <translation>Noise control with one earbud</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Allow switching noise control modes when only one earbud is worn.</source>
+        <translation>Allow switching noise control modes when only one earbud is worn.</translation>
+    </message>
 </context><context>
     <name>OfbQtDeviceSelectModule</name>
     <message>
