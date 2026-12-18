@@ -21,9 +21,16 @@ class OfbDriverHuaweiPro5(OfbDriverHuaweiGeneric):
             OfbHuaweiDualConnectHandler(),
             OfbHuaweiStateInEarHandler(),
             OfbHuaweiVoiceLanguageHandler(),
-            OfbHuaweiActionDoubleTapHandler(),
-            OfbHuaweiActionLongTapSplitHandler(w_right=True),
+            OfbHuaweiActionDoubleTapHandler(
+                w_in_call=True,
+                w_known_only=True,
+                w_linked=True,
+                options_map={-1: "tap_action_off", 1: "tap_action_pause"},
+            ),
+            OfbHuaweiActionTripleTapHandler(w_known_only=True),
+            OfbHuaweiActionLongTapSplitHandler(w_right=True, w_assistant=True),
             OfbHuaweiActionSwipeGestureHandler(),
+            OfbHuaweiPinchGestureHandler(),
             OfbHuaweiLowLatencyPreferenceHandler(),
             OfbHuaweiEqualizerPresetHandler(w_custom=True),
         ]
