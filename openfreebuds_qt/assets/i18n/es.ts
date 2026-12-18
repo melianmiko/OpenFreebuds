@@ -43,12 +43,12 @@
     <message>
         <location filename="../../qt_i18n.py" line="20" />
         <source>Symphony</source>
-        <translation type="unfinished" />
+        <translation>Symphony</translation>
     </message>
     <message>
         <location filename="../../qt_i18n.py" line="21" />
         <source>Hi-Fi Live</source>
-        <translation type="unfinished" />
+        <translation>Hi-Fi Live</translation>
     </message>
 </context><context>
     <name>OfbDeviceAncLevelTrayMenu</name>
@@ -101,32 +101,32 @@
     <message>
         <location filename="../../designer/main_window.ui" line="0" />
         <source>Left headphone</source>
-        <translation type="unfinished" />
+        <translation>Auricular izquierdo</translation>
     </message>
     <message>
         <location filename="../../designer/main_window.ui" line="0" />
         <source>Right headphone</source>
-        <translation type="unfinished" />
+        <translation>Auricular derecho</translation>
     </message>
     <message>
         <location filename="../../designer/main_window.ui" line="0" />
         <source>Battery level</source>
-        <translation type="unfinished" />
+        <translation>Nivel de batería</translation>
     </message>
     <message>
         <location filename="../../designer/main_window.ui" line="0" />
         <source>Cancellation</source>
-        <translation type="unfinished" />
+        <translation>Cancelación</translation>
     </message>
     <message>
         <location filename="../../designer/main_window.ui" line="0" />
         <source>Disable noise control</source>
-        <translation type="unfinished">Deshabilitar cancelación de ruido</translation>
+        <translation>Desactivar control de ruido</translation>
     </message>
     <message>
         <location filename="../../designer/main_window.ui" line="0" />
         <source>Awareness</source>
-        <translation type="unfinished">Exterior</translation>
+        <translation>Modo atención</translation>
     </message>
     <message>
         <location filename="../../designer/main_window.ui" line="0" />
@@ -180,17 +180,17 @@
     <message>
         <location filename="../../main.py" line="227" />
         <source>System tray not available, application won't work in background. This will make some features, like global hotkeys, unavailable.</source>
-        <translation type="unfinished" />
+        <translation>La bandeja del sistema no está disponible, la aplicación no funcionará en segundo plano. Algunas funciones, como los atajos globales, no estarán disponibles.</translation>
     </message>
     <message>
         <location filename="../../main.py" line="229" />
         <source>If you're running under GNOME shell, please, check FAQ. This warning will be shown only once.</source>
-        <translation type="unfinished" />
+        <translation>Si usas GNOME Shell, consulta las preguntas frecuentes (FAQ). Este aviso se mostrará solo una vez.</translation>
     </message>
     <message>
         <location filename="../../main.py" line="244" />
         <source>Failed to read configuration file. Default application settings was restored.</source>
-        <translation type="unfinished" />
+        <translation>No se pudo leer el archivo de configuración. Se restauraron los ajustes predeterminados de la aplicación.</translation>
     </message>
     <message>
         <location filename="../../main.py" line="259" />
@@ -207,27 +207,27 @@
     <message>
         <location filename="../../app/module/automation.py" line="39" />
         <source>Disabled</source>
-        <translation type="unfinished">Deshabilitado</translation>
+        <translation>Desactivado</translation>
     </message>
     <message>
         <location filename="../../designer/automation_module.ui" line="0" />
         <source>Automation</source>
-        <translation type="unfinished" />
+        <translation>Automatización</translation>
     </message>
     <message>
         <location filename="../../designer/automation_module.ui" line="0" />
         <source>Automation allows you to perform certain actions when a certain event occurs.</source>
-        <translation type="unfinished" />
+        <translation>La automatización permite realizar ciertas acciones cuando ocurre un evento determinado.</translation>
     </message>
     <message>
         <location filename="../../designer/automation_module.ui" line="0" />
         <source>Experimental feature</source>
-        <translation type="unfinished" />
+        <translation>Función experimental</translation>
     </message>
     <message>
         <location filename="../../designer/automation_module.ui" line="0" />
         <source>On earphones connect:</source>
-        <translation type="unfinished" />
+        <translation>Al conectar los auriculares:</translation>
     </message>
 </context><context>
     <name>OfbQtDependencyMissingDialog</name>
@@ -241,7 +241,7 @@
     <message>
         <location filename="../../app/helper/device_control_view_helper.py" line="78" />
         <source>Connecting…</source>
-        <translation type="unfinished" />
+        <translation>Conectando…</translation>
     </message>
 </context><context>
     <name>OfbQtDeviceInfoModule</name>
@@ -454,7 +454,7 @@
     <message>
         <location filename="../../designer/first_run_dialog.ui" line="0" />
         <source>Mininize to system tray instead of closing</source>
-        <translation type="unfinished" />
+        <translation>Minimizar a la bandeja del sistema en lugar de cerrar</translation>
     </message>
     <message>
         <location filename="../../designer/first_run_dialog.ui" line="0" />
@@ -486,12 +486,12 @@
     <message>
         <location filename="../../app/module/gestures.py" line="58" />
         <source>Increase volume</source>
-        <translation type="unfinished" />
+        <translation>Subir volumen</translation>
     </message>
     <message>
         <location filename="../../app/module/gestures.py" line="59" />
         <source>Decrease volume</source>
-        <translation type="unfinished" />
+        <translation>Bajar volumen</translation>
     </message>
     <message>
         <location filename="../../app/module/gestures.py" line="60" />
@@ -602,7 +602,7 @@
     <message>
         <location filename="../../designer/module_geatures.ui" line="0" />
         <source>Long-tap in call</source>
-        <translation type="unfinished" />
+        <translation>Pulsación larga en llamada</translation>
     </message>
     <message>
         <location filename="../../designer/module_geatures.ui" line="0" />
@@ -753,12 +753,12 @@
     <message>
         <location filename="../../app/main.py" line="86" />
         <source>Tray battery</source>
-        <translation type="unfinished" />
+        <translation>Batería en bandeja</translation>
     </message>
     <message>
         <location filename="../../app/main.py" line="87" />
         <source>Automation</source>
-        <translation type="unfinished" />
+        <translation>Automatización</translation>
     </message>
     <message>
         <location filename="../../app/main.py" line="89" />
@@ -889,12 +889,12 @@
     <message>
         <location filename="../../app/module/sound_quality.py" line="37" />
         <source>Notice</source>
-        <translation type="unfinished" />
+        <translation>Aviso</translation>
     </message>
     <message>
         <location filename="../../app/module/sound_quality.py" line="38" />
         <source>This preset isn't available in your device, it will be created as custom preset.</source>
-        <translation type="unfinished" />
+        <translation>Este preajuste no está disponible en tu dispositivo; se creará como preajuste personalizado.</translation>
     </message>
     <message>
         <location filename="../../app/module/sound_quality.py" line="44" />
@@ -996,75 +996,75 @@
     <message>
         <location filename="../../app/module/tray_battery.py" line="25" />
         <source>Show battery percentages in the system tray</source>
-        <translation type="unfinished" />
+        <translation>Mostrar porcentajes de batería en la bandeja del sistema</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="53" />
         <location filename="../../app/module/tray_battery.py" line="30" />
         <source>Left earbud</source>
-        <translation type="unfinished" />
+        <translation>Auricular izquierdo</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="53" />
         <location filename="../../app/module/tray_battery.py" line="30" />
         <source>Right earbud</source>
-        <translation type="unfinished" />
+        <translation>Auricular derecho</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="54" />
         <location filename="../../app/module/tray_battery.py" line="31" />
         <source>Charging case</source>
-        <translation type="unfinished" />
+        <translation>Estuche de carga</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="33" />
         <source>Customize indicator</source>
-        <translation type="unfinished" />
+        <translation>Personalizar indicador</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="36" />
         <source>Text color</source>
-        <translation type="unfinished" />
+        <translation>Color del texto</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="37" />
         <source>Background color</source>
-        <translation type="unfinished" />
+        <translation>Color de fondo</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="42" />
         <source>Text size (100% = largest that fits)</source>
-        <translation type="unfinished" />
+        <translation>Tamaño del texto (100 % = el más grande que quepa)</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="44" />
         <source>Normal</source>
-        <translation type="unfinished">Normal</translation>
+        <translation>Normal</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="45" />
         <source>Bold</source>
-        <translation type="unfinished" />
+        <translation>Negrita</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="46" />
         <source>Font weight</source>
-        <translation type="unfinished" />
+        <translation>Grosor de fuente</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="48" />
         <source>Transparent background</source>
-        <translation type="unfinished" />
+        <translation>Fondo transparente</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="50" />
         <source>Preview</source>
-        <translation type="unfinished" />
+        <translation>Vista previa</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="65" />
         <source>Changes apply immediately. Icons appear when battery levels are available. On Windows, check the hidden icons (^) menu and drag the icons onto the taskbar.</source>
-        <translation type="unfinished" />
+        <translation>Los cambios se aplican de inmediato. Los iconos aparecen cuando los niveles de batería están disponibles. En Windows, revisa el menú de iconos ocultos (^) y arrastra los iconos a la barra de tareas.</translation>
     </message>
 </context><context>
     <name>OfbQtTrayMenu</name>
@@ -1183,7 +1183,7 @@
     <message>
         <location filename="../../designer/ui_settings.ui" line="0" />
         <source>Mininize to system tray instead of closing</source>
-        <translation type="unfinished" />
+        <translation>Minimizar a la bandeja del sistema en lugar de cerrar</translation>
     </message>
     <message>
         <location filename="../../designer/ui_settings.ui" line="0" />
@@ -1255,24 +1255,24 @@
     <message>
         <location filename="../../tray/main.py" line="133" />
         <source>Left earbud</source>
-        <translation type="unfinished" />
+        <translation>Auricular izquierdo</translation>
     </message>
     <message>
         <location filename="../../tray/main.py" line="134" />
         <source>Right earbud</source>
-        <translation type="unfinished" />
+        <translation>Auricular derecho</translation>
     </message>
     <message>
         <location filename="../../tray/main.py" line="135" />
         <source>Charging case</source>
-        <translation type="unfinished" />
+        <translation>Estuche de carga</translation>
     </message>
 </context><context>
     <name>ShortcutName</name>
     <message>
         <location filename="../../qt_i18n.py" line="27" />
         <source>Show OpenFreebuds window</source>
-        <translation type="unfinished" />
+        <translation>Mostrar ventana de OpenFreebuds</translation>
     </message>
     <message>
         <location filename="../../qt_i18n.py" line="28" />

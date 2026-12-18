@@ -43,12 +43,12 @@
     <message>
         <location filename="../../qt_i18n.py" line="20" />
         <source>Symphony</source>
-        <translation type="unfinished">Symphony</translation>
+        <translation>Symphony</translation>
     </message>
     <message>
         <location filename="../../qt_i18n.py" line="21" />
         <source>Hi-Fi Live</source>
-        <translation type="unfinished">Hi-Fi Live</translation>
+        <translation>Hi-Fi Live</translation>
     </message>
 </context><context>
     <name>OfbDeviceAncLevelTrayMenu</name>
@@ -286,7 +286,7 @@
     <message>
         <location filename="../../designer/device_other.ui" line="0" />
         <source>Interaction</source>
-        <translation type="unfinished" />
+        <translation>Interaktion</translation>
     </message>
     <message>
         <location filename="../../designer/device_other.ui" line="0" />
@@ -487,12 +487,12 @@
     <message>
         <location filename="../../app/module/gestures.py" line="58" />
         <source>Increase volume</source>
-        <translation type="unfinished" />
+        <translation>Lautstärke erhöhen</translation>
     </message>
     <message>
         <location filename="../../app/module/gestures.py" line="59" />
         <source>Decrease volume</source>
-        <translation type="unfinished" />
+        <translation>Lautstärke verringern</translation>
     </message>
     <message>
         <location filename="../../app/module/gestures.py" line="60" />
@@ -754,7 +754,7 @@
     <message>
         <location filename="../../app/main.py" line="86" />
         <source>Tray battery</source>
-        <translation type="unfinished" />
+        <translation>Akku im Infobereich</translation>
     </message>
     <message>
         <location filename="../../app/main.py" line="87" />
@@ -997,75 +997,75 @@
     <message>
         <location filename="../../app/module/tray_battery.py" line="25" />
         <source>Show battery percentages in the system tray</source>
-        <translation type="unfinished" />
+        <translation>Akkustand in Prozent im Infobereich anzeigen</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="53" />
         <location filename="../../app/module/tray_battery.py" line="30" />
         <source>Left earbud</source>
-        <translation type="unfinished" />
+        <translation>Linker Ohrhörer</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="53" />
         <location filename="../../app/module/tray_battery.py" line="30" />
         <source>Right earbud</source>
-        <translation type="unfinished" />
+        <translation>Rechter Ohrhörer</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="54" />
         <location filename="../../app/module/tray_battery.py" line="31" />
         <source>Charging case</source>
-        <translation type="unfinished" />
+        <translation>Ladecase</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="33" />
         <source>Customize indicator</source>
-        <translation type="unfinished" />
+        <translation>Indikator anpassen</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="36" />
         <source>Text color</source>
-        <translation type="unfinished" />
+        <translation>Textfarbe</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="37" />
         <source>Background color</source>
-        <translation type="unfinished" />
+        <translation>Hintergrundfarbe</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="42" />
         <source>Text size (100% = largest that fits)</source>
-        <translation type="unfinished" />
+        <translation>Textgröße (100 % = maximal passend)</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="44" />
         <source>Normal</source>
-        <translation type="unfinished">Normal</translation>
+        <translation>Normal</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="45" />
         <source>Bold</source>
-        <translation type="unfinished" />
+        <translation>Fett</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="46" />
         <source>Font weight</source>
-        <translation type="unfinished" />
+        <translation>Schriftstärke</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="48" />
         <source>Transparent background</source>
-        <translation type="unfinished" />
+        <translation>Transparenter Hintergrund</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="50" />
         <source>Preview</source>
-        <translation type="unfinished" />
+        <translation>Vorschau</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="65" />
         <source>Changes apply immediately. Icons appear when battery levels are available. On Windows, check the hidden icons (^) menu and drag the icons onto the taskbar.</source>
-        <translation type="unfinished" />
+        <translation>Änderungen werden sofort übernommen. Symbole erscheinen, sobald Akkustände verfügbar sind. Prüfen Sie unter Windows das Menü für ausgeblendete Symbole (^) und ziehen Sie die Symbole auf die Taskleiste.</translation>
     </message>
 </context><context>
     <name>OfbQtTrayMenu</name>
@@ -1258,17 +1258,17 @@
     <message>
         <location filename="../../tray/main.py" line="133" />
         <source>Left earbud</source>
-        <translation type="unfinished" />
+        <translation>Linker Ohrhörer</translation>
     </message>
     <message>
         <location filename="../../tray/main.py" line="134" />
         <source>Right earbud</source>
-        <translation type="unfinished" />
+        <translation>Rechter Ohrhörer</translation>
     </message>
     <message>
         <location filename="../../tray/main.py" line="135" />
         <source>Charging case</source>
-        <translation type="unfinished" />
+        <translation>Ladecase</translation>
     </message>
 </context><context>
     <name>ShortcutName</name>

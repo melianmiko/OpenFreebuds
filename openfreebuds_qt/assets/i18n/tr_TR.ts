@@ -285,7 +285,7 @@
     <message>
         <location filename="../../designer/device_other.ui" line="0" />
         <source>Interaction</source>
-        <translation type="unfinished" />
+        <translation>Etkileşim</translation>
     </message>
     <message>
         <location filename="../../designer/device_other.ui" line="0" />
@@ -486,12 +486,12 @@
     <message>
         <location filename="../../app/module/gestures.py" line="58" />
         <source>Increase volume</source>
-        <translation type="unfinished" />
+        <translation>Sesi artır</translation>
     </message>
     <message>
         <location filename="../../app/module/gestures.py" line="59" />
         <source>Decrease volume</source>
-        <translation type="unfinished" />
+        <translation>Sesi azalt</translation>
     </message>
     <message>
         <location filename="../../app/module/gestures.py" line="60" />
