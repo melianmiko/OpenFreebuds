@@ -46,7 +46,7 @@ class OfbHuaweiAbstractTapActionHandler(OfbDriverHandlerHuawei):
             self._left_code = int.from_bytes(left, byteorder="big", signed=True)
             await self.driver.put_property("action", f"{self.prop_prefix}_left",
                                            self._options.get(self._left_code, self._left_code))
-        if len(right) == 1:
+        if len(right) == 1 and not self.w_linked:
             self._right_code = int.from_bytes(right, byteorder="big", signed=True)
             await self.driver.put_property("action", f"{self.prop_prefix}_right",
                                            self._options.get(self._right_code, self._right_code))
@@ -108,7 +108,7 @@ class OfbHuaweiAbstractTapActionHandler(OfbDriverHandlerHuawei):
         else:
             return
 
-        if self.w_linked:
+        if self.w_linked and prop != f"{self.prop_prefix}_in_call":
             # FreeBuds 7 style: one linked setting for both earbuds.
             params = [(1, code), (2, code)]
         else:

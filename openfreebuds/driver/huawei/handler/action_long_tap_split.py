@@ -30,7 +30,8 @@ class OfbHuaweiActionLongTapSplitHandler(OfbDriverHandlerHuawei):
         ("action", "noise_control_right"),
     ]
 
-    def __init__(self, w_left=True, w_right=False, w_in_call=False, w_anc=True, w_extra_options=False):
+    def __init__(self, w_left=True, w_right=False, w_in_call=False, w_anc=True,
+                 w_extra_options=False, w_assistant=False):
         self.w_left = w_left
         self.w_right = w_right
         self.w_in_call = w_in_call
@@ -51,8 +52,9 @@ class OfbHuaweiActionLongTapSplitHandler(OfbDriverHandlerHuawei):
             4: "noise_control_off_aw"
         }
 
-        if w_extra_options:
+        if w_assistant or w_extra_options:
             self._options_lt[0] = "tap_action_assistant"
+        if w_extra_options:
             self._options_lt[18] = "tap_action_vol_up"
             self._options_lt[19] = "tap_action_vol_down"
 
