@@ -50,6 +50,21 @@
         <source>Hi-Fi Live</source>
         <translation type="unfinished" />
     </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="27" />
+        <source>Adaptive EQ</source>
+        <translation>Adaptive EQ</translation>
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="27" />
+        <source>Tchaikovsky: Balanced</source>
+        <translation>Tchaikovsky: Balanced</translation>
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="27" />
+        <source>Tchaikovsky: Concert</source>
+        <translation>Tchaikovsky: Concert</translation>
+    </message>
 </context><context>
     <name>OfbDeviceAncLevelTrayMenu</name>
     <message>

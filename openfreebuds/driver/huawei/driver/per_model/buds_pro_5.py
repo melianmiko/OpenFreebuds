@@ -12,10 +12,21 @@ class OfbDriverHuaweiPro5(OfbDriverHuaweiGeneric):
             OfbHuaweiBatteryHandler(),
             OfnHuaweiSoundQualityPreferenceHandler(),
             OfbHuaweiEqualizerPresetHandler(w_presets={
+                18: "tchaikovsky_balance",
+                19: "tchaikovsky_concert",
                 5: "default",
-                1: "hardbass",
-                2: "treble",
-                9: "voice",
+                9: "voices",
+                2: "hardbass",
+                0xC9: "symphony",
+                13: "movie",
+                15: "podcast",
+                14: "game",
+                16: "sport",
+                17: "adaptive_eq",
+            }, w_custom=True, w_hide_custom_labels=["Symphony"], w_raw_packets={
+                0xC9: bytes.fromhex(
+                    "5A001D002B490101C902010A050101030AFB141E0A0000E7F60A000403323031C367"
+                ),
             }),
             OfbHuaweiConfigAutoPauseHandler(),
             OfbHuaweiDualConnectHandler(),
@@ -32,5 +43,4 @@ class OfbDriverHuaweiPro5(OfbDriverHuaweiGeneric):
             OfbHuaweiActionSwipeGestureHandler(),
             OfbHuaweiPinchGestureHandler(),
             OfbHuaweiLowLatencyPreferenceHandler(),
-            OfbHuaweiEqualizerPresetHandler(w_custom=True),
         ]
