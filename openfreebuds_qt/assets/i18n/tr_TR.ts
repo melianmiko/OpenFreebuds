@@ -97,6 +97,11 @@
         <source>Intensity…</source>
         <translation>Yoğunluk…</translation>
     </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="11" />
+        <source>Adaptive</source>
+        <translation>Uyarlanabilir</translation>
+    </message>
 </context><context>
     <name>OfbDeviceDualConnectTrayMenu</name>
     <message>

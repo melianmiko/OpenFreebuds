@@ -8,7 +8,12 @@ class OfbDriverHuaweiPro5(OfbDriverHuaweiGeneric):
         self._spp_service_port = 1
         self.handlers = [
             OfbHuaweiInfoHandler(),
-            OfbHuaweiAncHandler(w_cancel_lvl=True, w_cancel_dynamic=True, w_voice_boost=True),
+            OfbHuaweiAncHandler(
+                w_cancel_lvl=True,
+                w_cancel_dynamic=True,
+                w_voice_boost=True,
+                w_awareness_adaptive=True,
+            ),
             OfbHuaweiBatteryHandler(),
             OfnHuaweiSoundQualityPreferenceHandler(),
             OfbHuaweiEqualizerPresetHandler(w_presets={
