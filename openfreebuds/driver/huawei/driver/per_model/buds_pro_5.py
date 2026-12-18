@@ -47,5 +47,20 @@ class OfbDriverHuaweiPro5(OfbDriverHuaweiGeneric):
             OfbHuaweiActionLongTapSplitHandler(w_right=True, w_assistant=True),
             OfbHuaweiActionSwipeGestureHandler(),
             OfbHuaweiPinchGestureHandler(),
+            OfbHuaweiActionPinchExtHandler([
+                HuaweiPinchSpec("pinch_call_once", 0, 1, {
+                    -1: "tap_action_off",
+                    0: "tap_action_answer",
+                }, shared=True),
+                HuaweiPinchSpec("pinch_call_twice", 1, 1, {
+                    -1: "tap_action_off",
+                    1: "tap_action_reject",
+                }, shared=True),
+                HuaweiPinchSpec("pinch_hold", 3, 0, {
+                    -1: "tap_action_off",
+                    5: "tap_action_assistant",
+                    6: "tap_action_switch_anc",
+                }, w_right=True),
+            ]),
             OfbHuaweiLowLatencyPreferenceHandler(),
         ]

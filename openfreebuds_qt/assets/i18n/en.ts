@@ -638,6 +638,23 @@
         <location filename="../../designer/module_geatures.ui" line="0" />
         <source>Pinch three times</source>
         <translation>Pinch three times</translation>
+        <source>Pinch once (in call)</source>
+        <translation>Pinch once (in call)</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch twice (in call)</source>
+        <translation>Pinch twice (in call)</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch and hold</source>
+        <translation>Pinch and hold</translation>
+    </message>
+    <message>
+        <location filename="../../app/module/gestures.py" line="0" />
+        <source>Reject call</source>
+        <translation>Reject call</translation>
     </message>
 </context><context>
     <name>OfbQtHotkeysModule</name>

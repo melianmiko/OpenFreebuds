@@ -54,6 +54,7 @@ class OfbQtGesturesModule(Ui_OfbQtGesturesModule, OfbQtCommonModule):
 
         self.gesture_names = {
             "tap_action_answer": self.tr("Answer call"),
+            "tap_action_reject": self.tr("Reject call"),
             "tap_action_change_volume": self.tr("Adjust volume"),
             "tap_action_vol_up": self.tr("Increase volume"),
             "tap_action_vol_down": self.tr("Decrease volume"),
@@ -144,6 +145,24 @@ class OfbQtGesturesModule(Ui_OfbQtGesturesModule, OfbQtCommonModule):
                                      label=self.pinch_prev_label,
                                      left_combo=self.pinch_prev,
                                      is_separate=False))
+        self.setup_gesture_ui(_UiRow(grid=self.gridLayout,
+                                     settings_prefix="pinch_call_once",
+                                     ui_names_map=self.gesture_names,
+                                     label=self.pinch_call_once_label,
+                                     left_combo=self.pinch_call_once,
+                                     is_separate=False))
+        self.setup_gesture_ui(_UiRow(grid=self.gridLayout,
+                                     settings_prefix="pinch_call_twice",
+                                     ui_names_map=self.gesture_names,
+                                     label=self.pinch_call_twice_label,
+                                     left_combo=self.pinch_call_twice,
+                                     is_separate=False))
+        self.setup_gesture_ui(_UiRow(grid=self.gridLayout,
+                                     settings_prefix="pinch_hold",
+                                     ui_names_map=self.gesture_names,
+                                     label=self.pinch_hold_label,
+                                     left_combo=self.pinch_hold_left,
+                                     right_combo=self.pinch_hold_right))
 
     async def update_ui(self, event: OfbCoreEvent):
         if not event.is_changed("action") and not event.kind_match(OfbEventKind.DEVICE_CHANGED):
