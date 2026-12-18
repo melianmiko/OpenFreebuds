@@ -347,6 +347,31 @@
         <source>Due to technical restrictions, current language can't be readden from device and this field will be empty.</source>
         <translation type="unfinished" />
     </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Smart audio</source>
+        <translation>Smart audio</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Adaptive volume</source>
+        <translation>Adaptive volume</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Automatically adjusts audio volume based on ambient noise.</source>
+        <translation>Automatically adjusts audio volume based on ambient noise.</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Conversation awareness</source>
+        <translation>Conversation awareness</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Lowers media volume and switches to awareness mode when you start speaking.</source>
+        <translation>Lowers media volume and switches to awareness mode when you start speaking.</translation>
+    </message>
 </context><context>
     <name>OfbQtDeviceSelectModule</name>
     <message>

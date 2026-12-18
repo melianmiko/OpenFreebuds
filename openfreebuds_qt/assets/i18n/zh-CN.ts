@@ -367,6 +367,31 @@
         <source>Due to technical restrictions, current language can't be readden from device and this field will be empty.</source>
         <translation>由于技术限制，无法从设备读取当前语言，此字段将为空。</translation>
     </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Smart audio</source>
+        <translation>智慧音频</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Adaptive volume</source>
+        <translation>自适应音量</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Automatically adjusts audio volume based on ambient noise.</source>
+        <translation>根据环境噪音自动调节音频音量。</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Conversation awareness</source>
+        <translation>对话感知</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Lowers media volume and switches to awareness mode when you start speaking.</source>
+        <translation>开始说话时自动降低媒体音量并切换至透传模式。</translation>
+    </message>
 </context><context>
     <name>OfbQtDeviceSelectModule</name>
     <message>

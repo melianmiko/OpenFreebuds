@@ -1,7 +1,7 @@
 import pytest
 
 from openfreebuds.driver.huawei.driver.debug import FbDriverHuaweiGenericFixture
-from openfreebuds.driver.huawei.handler import OfbHuaweiConfigAutoPauseHandler
+from openfreebuds.driver.huawei.handler import OfbHuaweiConfigAutoPauseHandler, OfbHuaweiFeatureSwitchHandler
 from openfreebuds.driver.huawei.package import HuaweiSppPackage
 
 
@@ -31,3 +31,29 @@ async def test_auto_pause():
     # Write
     await driver.set_property("config", "auto_pause", "true")
     assert await driver.get_property("config", "auto_pause") == "true"
+
+
+@pytest.mark.asyncio
+async def test_feature_switch():
+    read_adaptive = HuaweiSppPackage(b"\x2b\xb4", [(1, 2), (2, b"")], resp=b"\x2b\xb4").to_bytes()
+    resp_adaptive = HuaweiSppPackage(b"\x2b\xb4", [(1, 2), (2, 0)]).to_bytes()
+    read_conv = HuaweiSppPackage(b"\x2b\xb4", [(1, 27), (2, b"")], resp=b"\x2b\xb4").to_bytes()
+    resp_conv = HuaweiSppPackage(b"\x2b\xb4", [(1, 27), (2, 1)]).to_bytes()
+    write_adaptive = HuaweiSppPackage.change_rq(b"\x2b\xb4", [(1, 2), (2, 1)]).to_bytes()
+    ack = HuaweiSppPackage(b"\x2b\xb4", [(127, bytes.fromhex("000186a0"))]).to_bytes()
+
+    driver = FbDriverHuaweiGenericFixture(
+        handlers=[OfbHuaweiFeatureSwitchHandler({"adaptive_audio": 2, "conversation_awareness": 27})],
+        package_response_model={
+            read_adaptive: [resp_adaptive],
+            read_conv: [resp_conv],
+            write_adaptive: [ack],
+        },
+    )
+
+    await driver.start()
+    assert await driver.get_property("config", "adaptive_audio") == "false"
+    assert await driver.get_property("config", "conversation_awareness") == "true"
+
+    await driver.set_property("config", "adaptive_audio", "true")
+    assert await driver.get_property("config", "adaptive_audio") == "true"
