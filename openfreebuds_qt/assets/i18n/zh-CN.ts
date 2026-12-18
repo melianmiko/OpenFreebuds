@@ -70,6 +70,21 @@
         <source>Sport</source>
         <translation>运动模式</translation>
     </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="27" />
+        <source>Adaptive EQ</source>
+        <translation>自适应 EQ</translation>
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="27" />
+        <source>Tchaikovsky: Balanced</source>
+        <translation>柴可夫斯基：均衡</translation>
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="27" />
+        <source>Tchaikovsky: Concert</source>
+        <translation>柴可夫斯基：音乐厅</translation>
+    </message>
 </context><context>
     <name>OfbDeviceAncLevelTrayMenu</name>
     <message>
