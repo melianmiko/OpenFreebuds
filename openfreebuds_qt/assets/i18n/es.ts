@@ -619,6 +619,26 @@
         <source>Pinch three times</source>
         <translation>Pellizcar tres veces</translation>
     </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch once (in call)</source>
+        <translation>Pellizcar una vez (en llamada)</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch twice (in call)</source>
+        <translation>Pellizcar dos veces (en llamada)</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch and hold</source>
+        <translation>Pellizcar y mantener</translation>
+    </message>
+    <message>
+        <location filename="../../app/module/gestures.py" line="0" />
+        <source>Reject call</source>
+        <translation>Rechazar llamada</translation>
+    </message>
 </context><context>
     <name>OfbQtHotkeysModule</name>
     <message>

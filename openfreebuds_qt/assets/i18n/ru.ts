@@ -619,6 +619,23 @@
         <location filename="../../designer/module_geatures.ui" line="0" />
         <source>Pinch three times</source>
         <translation>Трёхкратное сжатие</translation>
+        <source>Pinch once (in call)</source>
+        <translation>Однократное сжатие (звонок)</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch twice (in call)</source>
+        <translation>Двукратное сжатие (звонок)</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch and hold</source>
+        <translation>Сжатие и удержание</translation>
+    </message>
+    <message>
+        <location filename="../../app/module/gestures.py" line="0" />
+        <source>Reject call</source>
+        <translation>Отклонить звонок</translation>
     </message>
 </context><context>
     <name>OfbQtHotkeysModule</name>
