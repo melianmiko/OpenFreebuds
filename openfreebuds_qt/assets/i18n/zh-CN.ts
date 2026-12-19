@@ -188,6 +188,21 @@
         <source>Exit</source>
         <translation>退出</translation>
     </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Off</source>
+        <translation>空间音频：关闭</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Fixed</source>
+        <translation>空间音频：固定</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Head tracking</source>
+        <translation>空间音频：头部追踪</translation>
+    </message>
 </context><context>
     <name>OfbQtAboutModule</name>
     <message>
@@ -282,6 +297,26 @@
         <location filename="../../app/helper/device_control_view_helper.py" line="78" />
         <source>Connecting…</source>
         <translation>正在连接...</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Default</source>
+        <translation>默认</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Theater</source>
+        <translation>剧场</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Movie theater</source>
+        <translation>电影院</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Concert hall</source>
+        <translation>音乐厅</translation>
     </message>
 </context><context>
     <name>OfbQtDeviceInfoModule</name>

@@ -169,6 +169,21 @@
         <source>Exit</source>
         <translation>Выход</translation>
     </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Off</source>
+        <translation>Пространственное аудио: Выкл</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Fixed</source>
+        <translation>Пространственное аудио: Фиксированное</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Head tracking</source>
+        <translation>Пространственное аудио: Отслеживание головы</translation>
+    </message>
 </context><context>
     <name>OfbQtAboutModule</name>
     <message>
@@ -263,6 +278,26 @@
         <location filename="../../app/helper/device_control_view_helper.py" line="78" />
         <source>Connecting…</source>
         <translation>Подключение…</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Default</source>
+        <translation>По умолчанию</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Theater</source>
+        <translation>Театр</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Movie theater</source>
+        <translation>Кинотеатр</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Concert hall</source>
+        <translation>Концертный зал</translation>
     </message>
 </context><context>
     <name>OfbQtDeviceInfoModule</name>

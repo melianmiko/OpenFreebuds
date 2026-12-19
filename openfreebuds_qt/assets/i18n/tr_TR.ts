@@ -168,6 +168,21 @@
         <source>Exit</source>
         <translation>Çıkış</translation>
     </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Off</source>
+        <translation>Uzamsal ses: Kapalı</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Fixed</source>
+        <translation>Uzamsal ses: Sabit</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Head tracking</source>
+        <translation>Uzamsal ses: Kafa takibi</translation>
+    </message>
 </context><context>
     <name>OfbQtAboutModule</name>
     <message>
@@ -262,6 +277,26 @@
         <location filename="../../app/helper/device_control_view_helper.py" line="78" />
         <source>Connecting…</source>
         <translation>Bağlanıyor…</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Default</source>
+        <translation>Varsayılan</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Theater</source>
+        <translation>Tiyatro</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Movie theater</source>
+        <translation>Sinema</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Concert hall</source>
+        <translation>Konser salonu</translation>
     </message>
 </context><context>
     <name>OfbQtDeviceInfoModule</name>
