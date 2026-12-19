@@ -7,6 +7,8 @@ DEVICE_TO_DRIVER_MAP = {
     "HONOR Earbuds 2 Lite": OfbDriverHuawei4I,
     "HONOR Earbuds S2": OfbDriverHonorEarbudsS2,
     "荣耀Earbuds S2": OfbDriverHonorEarbudsS2,
+    "HONOR Earbuds X10 Pro": OfbDriverHonorEarbudsX10Pro,
+    "荣耀Earbuds X10 Pro": OfbDriverHonorEarbudsX10Pro,
     "HUAWEI FreeBuds 3": OfbDriverHuawei3,
     "FreeBuds 3": OfbDriverHuawei3,
     "HUAWEI FreeBuds 4i": OfbDriverHuawei4I,
