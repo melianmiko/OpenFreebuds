@@ -110,7 +110,7 @@ class OfbDriverHuaweiGeneric(OfbDriverSppGeneric):
         elif pkg.command_id in self.__on_package_handlers:
             await self.__on_package_handlers[pkg.command_id].on_package(pkg)
         else:
-            log.warn(f"Got unsupported package\n{str(pkg)}")
+            log.warning(f"Got unsupported package\n{str(pkg)}")
 
     async def _loop_recv(self, reader):
         while True:

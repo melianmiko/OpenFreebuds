@@ -47,7 +47,10 @@ async def test_spatial_audio():
             read_rq: [read_resp],
             write_mode: [ack],
             write_effect: [ack],
+        },
+    )
 
+    await driver.start()
     assert await driver.get_property("sound", "spatial_audio_mode") == "fixed"
     assert await driver.get_property("sound", "spatial_audio_effect") == "theater"
 
