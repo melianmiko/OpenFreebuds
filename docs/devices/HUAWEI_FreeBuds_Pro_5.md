@@ -2,7 +2,7 @@
 
 Protocol: Huawei SPP, port 1
 
-Tested on Windows 10.
+Tested on Windows 10/11.
 
 ## Features
 
@@ -22,7 +22,7 @@ Tested on Windows 10.
   - Pinch (media, hold, & in-call): ✅
 - Dual connect: ✅
 - Adaptive audio (Adaptive volume, Conversation awareness, ANC in one ear): ✅
-- In-ear detection / auto pause: ⚠️ The earbuds detect wearing, but media is not paused on Windows. OpenFreebuds only pauses players on Linux (MPRIS).
+- In-ear detection / auto pause: ✅
 - Sound quality preference: ⚠️ Windows has no native LDAC/L2HC support (use Alternative A2DP Driver for LDAC).
 - Change voice language: ✅
 
