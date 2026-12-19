@@ -3,10 +3,7 @@ import json
 from openfreebuds.driver.huawei.driver.generic import OfbDriverHandlerHuawei
 from openfreebuds.driver.huawei.package import HuaweiSppPackage
 
-
-# Newer models (e.g. FreeBuds Pro 4) push wear state as 2B 25: param 1 and 2 are
-# per-earbud flags (1 = in ear). Treat "in ear" as both earbuds worn.
-CMD_WEAR_STATE_NOTIFY = b'+\x25'
+CMD_TWS_WEAR_STATE = b"\x2b\x25"
 
 
 class OfbHuaweiStateInEarHandler(OfbDriverHandlerHuawei):
@@ -15,15 +12,27 @@ class OfbHuaweiStateInEarHandler(OfbDriverHandlerHuawei):
     """
 
     handler_id = "tws_in_ear"
-    commands = [b'+\x03', CMD_WEAR_STATE_NOTIFY]
+    commands = [b'+\x03', b'+\x25']
+
+    def __init__(self, w_wear_state: bool = False):
+        """
+        @param w_wear_state: Device reports per-earbud wear state via 2b25 (tested on 7i)
+        """
+        self.w_wear_state = w_wear_state
+        if w_wear_state:
+            self.commands = [b'+\x03', CMD_TWS_WEAR_STATE]
 
     async def on_init(self):
         await self.driver.put_property("state", "in_ear", "false")
+        if self.w_wear_state:
+            resp = await self.driver.send_package(HuaweiSppPackage.read_rq(CMD_TWS_WEAR_STATE, [1, 2]))
+            await self.on_package(resp)
 
     async def on_package(self, package: HuaweiSppPackage):
-        if package.command_id == CMD_WEAR_STATE_NOTIFY:
-            first, second = package.find_param(1), package.find_param(2)
-            if len(first) == 1 and len(second) == 1:
+        if package.command_id == CMD_TWS_WEAR_STATE:
+            first = package.find_param(1)
+            second = package.find_param(2)
+            if len(first) == len(second) == 1:
                 await self.driver.put_property("state", "in_ear", json.dumps(first[0] == 1 and second[0] == 1))
             return
 
