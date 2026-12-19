@@ -102,6 +102,84 @@
     </widget>
    </item>
    <item>
+    <widget class="QGroupBox" name="adaptive_audio_root">
+     <property name="title">
+      <string>Smart audio</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_4">
+      <item>
+       <widget class="QCheckBox" name="adaptive_audio_toggle">
+        <property name="text">
+         <string>Adaptive volume</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="label_5">
+        <property name="text">
+         <string>Automatically adjusts audio volume based on ambient noise.</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="conversation_awareness_root">
+     <property name="title">
+      <string>Smart audio</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_5">
+      <item>
+       <widget class="QCheckBox" name="conversation_awareness_toggle">
+        <property name="text">
+         <string>Conversation awareness</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="label_6">
+        <property name="text">
+         <string>Lowers media volume and switches to awareness mode when you start speaking.</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="alone_noise_root">
+     <property name="title">
+      <string>Interaction</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_6">
+      <item>
+       <widget class="QCheckBox" name="alone_noise_toggle">
+        <property name="text">
+         <string>Noise control with one earbud</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="label_7">
+        <property name="text">
+         <string>Allow switching noise control modes when only one earbud is worn.</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
     <spacer name="verticalSpacer">
      <property name="orientation">
       <enum>Qt::Vertical</enum>
@@ -166,10 +244,31 @@
     </hint>
    </hints>
   </connection>
+  <connection>
+   <sender>adaptive_audio_toggle</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>OfbQtDeviceOtherSettingsModule</receiver>
+   <slot>on_adaptive_audio_toggle(bool)</slot>
+  </connection>
+  <connection>
+   <sender>conversation_awareness_toggle</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>OfbQtDeviceOtherSettingsModule</receiver>
+   <slot>on_conversation_awareness_toggle(bool)</slot>
+  </connection>
+  <connection>
+   <sender>alone_noise_toggle</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>OfbQtDeviceOtherSettingsModule</receiver>
+   <slot>on_alone_noise_toggle(bool)</slot>
+  </connection>
  </connections>
  <slots>
   <slot>on_auto_pause_toggle(bool)</slot>
   <slot>on_language_select(int)</slot>
   <slot>on_low_latency_toggle(bool)</slot>
+  <slot>on_adaptive_audio_toggle(bool)</slot>
+  <slot>on_conversation_awareness_toggle(bool)</slot>
+  <slot>on_alone_noise_toggle(bool)</slot>
  </slots>
 </ui>

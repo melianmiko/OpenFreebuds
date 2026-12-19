@@ -35,6 +35,11 @@ class OfbDriverHuaweiPro5(OfbDriverHuaweiGeneric):
                 ),
             }),
             OfbHuaweiConfigAutoPauseHandler(),
+            OfbHuaweiFeatureSwitchHandler({
+                "adaptive_audio": 2,
+                "alone_noise": 5,
+                "conversation_awareness": 27,
+            }),
             OfbHuaweiDualConnectHandler(),
             OfbHuaweiStateInEarHandler(),
             OfbHuaweiVoiceLanguageHandler(),

@@ -383,6 +383,41 @@
         <source>Due to technical restrictions, current language can't be readden from device and this field will be empty.</source>
         <translation>Из-за технических ограничений прочитать текущий язык устройства невозможно, и поле выше будет пустым.</translation>
     </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Smart audio</source>
+        <translation>Умный звук</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Adaptive volume</source>
+        <translation>Адаптивная громкость</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Automatically adjusts audio volume based on ambient noise.</source>
+        <translation>Автоматически регулирует громкость в зависимости от уровня внешнего шума.</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Conversation awareness</source>
+        <translation>Распознавание разговора</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Lowers media volume and switches to awareness mode when you start speaking.</source>
+        <translation>Снижает громкость медиа и включает режим прозрачности, когда вы начинаете говорить.</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Noise control with one earbud</source>
+        <translation>Шумоподавление в одном наушнике</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Allow switching noise control modes when only one earbud is worn.</source>
+        <translation>Разрешить переключение режимов шумоподавления, когда надет только один наушник.</translation>
+    </message>
 </context><context>
     <name>OfbQtDeviceSelectModule</name>
     <message>

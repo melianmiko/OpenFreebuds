@@ -383,6 +383,41 @@
         <source>Due to technical restrictions, current language can't be readden from device and this field will be empty.</source>
         <translation>Aufgrund von technischen Beschränkungen kann die aktuelle Sprache nicht vom Gerät gelesen werden und dieses Feld bleibt leer.</translation>
     </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Smart audio</source>
+        <translation>Intelligentes Audio</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Adaptive volume</source>
+        <translation>Adaptive Lautstärke</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Automatically adjusts audio volume based on ambient noise.</source>
+        <translation>Passt die Audiolautstärke automatisch an Umgebungsgeräusche an.</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Conversation awareness</source>
+        <translation>Gesprächserkennung</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Lowers media volume and switches to awareness mode when you start speaking.</source>
+        <translation>Verringert die Medienlautstärke und wechselt in den Aufmerksamkeitsmodus, wenn Sie zu sprechen beginnen.</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Noise control with one earbud</source>
+        <translation>Geräuschkontrolle mit einem Ohrhörer</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Allow switching noise control modes when only one earbud is worn.</source>
+        <translation>Umschalten der Geräuschkontrolle erlauben, wenn nur ein Ohrhörer getragen wird.</translation>
+    </message>
 </context><context>
     <name>OfbQtDeviceSelectModule</name>
     <message>
