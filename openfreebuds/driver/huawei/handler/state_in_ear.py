@@ -12,7 +12,7 @@ class OfbHuaweiStateInEarHandler(OfbDriverHandlerHuawei):
     """
 
     handler_id = "tws_in_ear"
-    commands = [b'+\x03']
+    commands = [b'+\x03', b'+\x25']
 
     def __init__(self, w_wear_state: bool = False):
         """
@@ -30,10 +30,10 @@ class OfbHuaweiStateInEarHandler(OfbDriverHandlerHuawei):
 
     async def on_package(self, package: HuaweiSppPackage):
         if package.command_id == CMD_TWS_WEAR_STATE:
-            # 1 = left, 2 = right; in ear only when both earbuds are worn
-            left, right = package.find_param(1), package.find_param(2)
-            if len(left) == 1 and len(right) == 1:
-                await self.driver.put_property("state", "in_ear", json.dumps(left[0] == 1 and right[0] == 1))
+            first = package.find_param(1)
+            second = package.find_param(2)
+            if len(first) == len(second) == 1:
+                await self.driver.put_property("state", "in_ear", json.dumps(first[0] == 1 and second[0] == 1))
             return
 
         value = package.find_param(8, 9)

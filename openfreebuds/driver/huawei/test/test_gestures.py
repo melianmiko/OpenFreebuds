@@ -3,6 +3,8 @@ import pytest
 from openfreebuds.driver.huawei.driver.debug import FbDriverHuaweiGenericFixture
 from openfreebuds.driver.huawei.handler import (OfbHuaweiActionDoubleTapHandler,
                                                 OfbHuaweiActionLongTapSplitHandler,
+                                                OfbHuaweiActionPinchExtHandler,
+                                                HuaweiPinchSpec,
                                                 OfbHuaweiActionSwipeGestureHandler)
 from openfreebuds.driver.huawei.package import HuaweiSppPackage
 
@@ -111,7 +113,7 @@ async def test_long_tap():
     await driver.start()
     assert await driver.get_property("action", "long_tap_left") == "tap_action_switch_anc"
     assert await driver.get_property("action", "long_tap_right") == "tap_action_switch_anc"
-    # assert await driver.get_property("action", "long_tap_in_call") == "tap_action_answer"
+    assert await driver.get_property("action", "long_tap_in_call") == "tap_action_answer"
     assert await driver.get_property("action", "noise_control_left") == "noise_control_off_on_aw"
     assert await driver.get_property("action", "noise_control_right") == "noise_control_off_on_aw"
 
@@ -128,3 +130,43 @@ async def test_long_tap():
     assert await driver.get_property("action", "long_tap_left") == "tap_action_off"
     assert driver.package_log[0] == ('send', set_long_tap_off)
     assert driver.package_log[1] == ('recv', resp_long_tap_off)
+
+
+@pytest.mark.asyncio
+async def test_pinch_ext():
+    read_call_once = HuaweiSppPackage(b"\x2b\x93", [(1, 0), (2, 1)], resp=b"\x2b\x93").to_bytes()
+    resp_call_once = HuaweiSppPackage(b"\x2b\x93", [(1, 0), (2, 1), (3, 0), (4, 0)]).to_bytes()
+    read_hold = HuaweiSppPackage(b"\x2b\x93", [(1, 3), (2, 0)], resp=b"\x2b\x93").to_bytes()
+    resp_hold = HuaweiSppPackage(b"\x2b\x93", [(1, 3), (2, 0), (3, 6), (4, 6)]).to_bytes()
+
+    set_call_off = HuaweiSppPackage.change_rq(b"\x2b\x92", [(1, 0), (2, 1), (3, -1), (4, -1)]).to_bytes()
+    ack = HuaweiSppPackage(b"\x2b\x92", [(127, bytes.fromhex("000186a0"))]).to_bytes()
+    set_hold_left = HuaweiSppPackage.change_rq(b"\x2b\x92", [(1, 3), (2, 0), (3, 5)]).to_bytes()
+
+    driver = FbDriverHuaweiGenericFixture(
+        handlers=[
+            OfbHuaweiActionPinchExtHandler([
+                HuaweiPinchSpec("pinch_call_once", 0, 1, {-1: "tap_action_off", 0: "tap_action_answer"}, shared=True),
+                HuaweiPinchSpec("pinch_hold", 3, 0, {
+                    -1: "tap_action_off", 5: "tap_action_assistant", 6: "tap_action_switch_anc"
+                }, w_right=True),
+            ])
+        ],
+        package_response_model={
+            read_call_once: [resp_call_once],
+            read_hold: [resp_hold],
+            set_call_off: [ack],
+            set_hold_left: [ack],
+        },
+    )
+
+    await driver.start()
+    assert await driver.get_property("action", "pinch_call_once") == "tap_action_answer"
+    assert await driver.get_property("action", "pinch_hold_left") == "tap_action_switch_anc"
+    assert await driver.get_property("action", "pinch_hold_right") == "tap_action_switch_anc"
+
+    await driver.set_property("action", "pinch_call_once", "tap_action_off")
+    assert await driver.get_property("action", "pinch_call_once") == "tap_action_off"
+
+    await driver.set_property("action", "pinch_hold_left", "tap_action_assistant")
+    assert await driver.get_property("action", "pinch_hold_left") == "tap_action_assistant"

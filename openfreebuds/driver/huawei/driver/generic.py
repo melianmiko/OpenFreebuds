@@ -8,6 +8,17 @@ from openfreebuds.utils.logger import create_logger
 log = create_logger("OfbDriverHuaweiGeneric")
 
 
+async def _read_exactly(reader, size: int) -> bytes:
+    # Both asyncio and the macOS RFCOMM reader may return a short read.
+    data = bytearray()
+    while len(data) < size:
+        chunk = await reader.read(size - len(data))
+        if not chunk:
+            raise asyncio.IncompleteReadError(bytes(data), size)
+        data.extend(chunk)
+    return bytes(data)
+
+
 class OfbHuaweiResponseReceiver(asyncio.Event):
     def __init__(self):
         super().__init__()
@@ -101,32 +112,26 @@ class OfbDriverHuaweiGeneric(OfbDriverSppGeneric):
         else:
             log.warn(f"Got unsupported package\n{str(pkg)}")
 
-    async def _loop_recv(self, reader: asyncio.StreamReader):
+    async def _loop_recv(self, reader):
         while True:
             try:
-                await self.__recv_pacakge(reader)
-            except (asyncio.CancelledError, ConnectionResetError, ConnectionAbortedError, OSError):
+                await self.__recv_package(reader)
+            except (asyncio.CancelledError, asyncio.IncompleteReadError, OSError):
                 log.debug(f"Stop recv loop due to connection failure")
                 return
             except Exception:
                 log.exception("Unknown exception in recv loop")
                 await asyncio.sleep(2)
 
-    async def __recv_pacakge(self, reader: asyncio.StreamReader):
-        try:
-            # Skip bytes until package start marker
-            if (await reader.readexactly(1))[0] != 0x5A:
-                return
-            # Frame: 5A, length (2 bytes), `length` bytes of body, CRC (2 bytes)
-            length_bytes = await reader.readexactly(2)
-            length = int.from_bytes(length_bytes, byteorder="big")
-            tail = await reader.readexactly(length + 2)
-        except asyncio.IncompleteReadError:
-            log.debug("Got empty package, seems like socked is closed")
-            raise ConnectionResetError
-
-        if length >= 4:
-            await self._handle_raw_pkg(b"\x5a" + length_bytes + tail)
+    async def __recv_package(self, reader):
+        prefix = await _read_exactly(reader, 1)
+        if prefix != b"\x5a":
+            return
+        length_bytes = await _read_exactly(reader, 2)
+        length = int.from_bytes(length_bytes, byteorder="big")
+        body_and_crc = await _read_exactly(reader, length + 2)
+        if length >= 3:  # Transport flag and two-byte command, before any TLVs.
+            await self._handle_raw_pkg(prefix + length_bytes + body_and_crc)
 
     def _add_on_package_handler(self, handler):
         for pkg_id in handler.commands:

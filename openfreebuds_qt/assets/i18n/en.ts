@@ -50,6 +50,21 @@
         <source>Hi-Fi Live</source>
         <translation type="unfinished" />
     </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="27" />
+        <source>Adaptive EQ</source>
+        <translation>Adaptive EQ</translation>
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="27" />
+        <source>Tchaikovsky: Balanced</source>
+        <translation>Tchaikovsky: Balanced</translation>
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="27" />
+        <source>Tchaikovsky: Concert</source>
+        <translation>Tchaikovsky: Concert</translation>
+    </message>
 </context><context>
     <name>OfbDeviceAncLevelTrayMenu</name>
     <message>
@@ -81,6 +96,11 @@
         <location filename="../../tray/menu_anc_level.py" line="16" />
         <source>Intensity…</source>
         <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="11" />
+        <source>Adaptive</source>
+        <translation>Adaptive</translation>
     </message>
 </context><context>
     <name>OfbDeviceDualConnectTrayMenu</name>
@@ -147,6 +167,21 @@
         <location filename="../../designer/main_window.ui" line="0" />
         <source>Exit</source>
         <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Off</source>
+        <translation>Spatial audio: Off</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Fixed</source>
+        <translation>Spatial audio: Fixed</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Head tracking</source>
+        <translation>Spatial audio: Head tracking</translation>
     </message>
 </context><context>
     <name>OfbQtAboutModule</name>
@@ -243,6 +278,26 @@
         <source>Connecting…</source>
         <translation type="unfinished" />
     </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Default</source>
+        <translation>Default</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Theater</source>
+        <translation>Theater</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Movie theater</source>
+        <translation>Movie theater</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Concert hall</source>
+        <translation>Concert hall</translation>
+    </message>
 </context><context>
     <name>OfbQtDeviceInfoModule</name>
     <message>
@@ -326,6 +381,41 @@
         <location filename="../../designer/device_other.ui" line="0" />
         <source>Due to technical restrictions, current language can't be readden from device and this field will be empty.</source>
         <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Smart audio</source>
+        <translation>Smart audio</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Adaptive volume</source>
+        <translation>Adaptive volume</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Automatically adjusts audio volume based on ambient noise.</source>
+        <translation>Automatically adjusts audio volume based on ambient noise.</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Conversation awareness</source>
+        <translation>Conversation awareness</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Lowers media volume and switches to awareness mode when you start speaking.</source>
+        <translation>Lowers media volume and switches to awareness mode when you start speaking.</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Noise control with one earbud</source>
+        <translation>Noise control with one earbud</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Allow switching noise control modes when only one earbud is worn.</source>
+        <translation>Allow switching noise control modes when only one earbud is worn.</translation>
     </message>
 </context><context>
     <name>OfbQtDeviceSelectModule</name>
@@ -603,6 +693,38 @@
         <location filename="../../designer/module_geatures.ui" line="0" />
         <source>Long-tap in call</source>
         <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch once</source>
+        <translation>Pinch once</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch twice</source>
+        <translation>Pinch twice</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch three times</source>
+        <translation>Pinch three times</translation>
+        <source>Pinch once (in call)</source>
+        <translation>Pinch once (in call)</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch twice (in call)</source>
+        <translation>Pinch twice (in call)</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch and hold</source>
+        <translation>Pinch and hold</translation>
+    </message>
+    <message>
+        <location filename="../../app/module/gestures.py" line="0" />
+        <source>Reject call</source>
+        <translation>Reject call</translation>
     </message>
 </context><context>
     <name>OfbQtHotkeysModule</name>

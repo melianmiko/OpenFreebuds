@@ -43,12 +43,27 @@
     <message>
         <location filename="../../qt_i18n.py" line="20" />
         <source>Symphony</source>
-        <translation type="unfinished">Symphony</translation>
+        <translation>Symphony</translation>
     </message>
     <message>
         <location filename="../../qt_i18n.py" line="21" />
         <source>Hi-Fi Live</source>
-        <translation type="unfinished">Hi-Fi Live</translation>
+        <translation>Hi-Fi Live</translation>
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="27" />
+        <source>Adaptive EQ</source>
+        <translation>Adaptiver EQ</translation>
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="27" />
+        <source>Tchaikovsky: Balanced</source>
+        <translation>Tschaikowski: Ausgewogen</translation>
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="27" />
+        <source>Tchaikovsky: Concert</source>
+        <translation>Tschaikowski: Konzert</translation>
     </message>
 </context><context>
     <name>OfbDeviceAncLevelTrayMenu</name>
@@ -81,6 +96,11 @@
         <location filename="../../tray/menu_anc_level.py" line="16" />
         <source>Intensity…</source>
         <translation>Intensität…</translation>
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="11" />
+        <source>Adaptive</source>
+        <translation>Adaptiv</translation>
     </message>
 </context><context>
     <name>OfbDeviceDualConnectTrayMenu</name>
@@ -148,6 +168,21 @@
         <location filename="../../designer/main_window.ui" line="0" />
         <source>Exit</source>
         <translation>Beenden</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Off</source>
+        <translation>Raumklang: Aus</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Fixed</source>
+        <translation>Raumklang: Fest</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Head tracking</source>
+        <translation>Raumklang: Head-Tracking</translation>
     </message>
 </context><context>
     <name>OfbQtAboutModule</name>
@@ -244,6 +279,26 @@
         <source>Connecting…</source>
         <translation>Verbinde…</translation>
     </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Default</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Theater</source>
+        <translation>Theater</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Movie theater</source>
+        <translation>Kino</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Concert hall</source>
+        <translation>Konzertsaal</translation>
+    </message>
 </context><context>
     <name>OfbQtDeviceInfoModule</name>
     <message>
@@ -286,7 +341,7 @@
     <message>
         <location filename="../../designer/device_other.ui" line="0" />
         <source>Interaction</source>
-        <translation type="unfinished" />
+        <translation>Interaktion</translation>
     </message>
     <message>
         <location filename="../../designer/device_other.ui" line="0" />
@@ -327,6 +382,41 @@
         <location filename="../../designer/device_other.ui" line="0" />
         <source>Due to technical restrictions, current language can't be readden from device and this field will be empty.</source>
         <translation>Aufgrund von technischen Beschränkungen kann die aktuelle Sprache nicht vom Gerät gelesen werden und dieses Feld bleibt leer.</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Smart audio</source>
+        <translation>Intelligentes Audio</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Adaptive volume</source>
+        <translation>Adaptive Lautstärke</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Automatically adjusts audio volume based on ambient noise.</source>
+        <translation>Passt die Audiolautstärke automatisch an Umgebungsgeräusche an.</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Conversation awareness</source>
+        <translation>Gesprächserkennung</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Lowers media volume and switches to awareness mode when you start speaking.</source>
+        <translation>Verringert die Medienlautstärke und wechselt in den Aufmerksamkeitsmodus, wenn Sie zu sprechen beginnen.</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Noise control with one earbud</source>
+        <translation>Geräuschkontrolle mit einem Ohrhörer</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Allow switching noise control modes when only one earbud is worn.</source>
+        <translation>Umschalten der Geräuschkontrolle erlauben, wenn nur ein Ohrhörer getragen wird.</translation>
     </message>
 </context><context>
     <name>OfbQtDeviceSelectModule</name>
@@ -487,12 +577,12 @@
     <message>
         <location filename="../../app/module/gestures.py" line="58" />
         <source>Increase volume</source>
-        <translation type="unfinished" />
+        <translation>Lautstärke erhöhen</translation>
     </message>
     <message>
         <location filename="../../app/module/gestures.py" line="59" />
         <source>Decrease volume</source>
-        <translation type="unfinished" />
+        <translation>Lautstärke verringern</translation>
     </message>
     <message>
         <location filename="../../app/module/gestures.py" line="60" />
@@ -604,6 +694,38 @@
         <location filename="../../designer/module_geatures.ui" line="0" />
         <source>Long-tap in call</source>
         <translation>Lang Klick bei Anrufen</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch once</source>
+        <translation>Einmal drücken</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch twice</source>
+        <translation>Zweimal drücken</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch three times</source>
+        <translation>Dreimal drücken</translation>
+        <source>Pinch once (in call)</source>
+        <translation>Einmal drücken (im Anruf)</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch twice (in call)</source>
+        <translation>Zweimal drücken (im Anruf)</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch and hold</source>
+        <translation>Drücken und halten</translation>
+    </message>
+    <message>
+        <location filename="../../app/module/gestures.py" line="0" />
+        <source>Reject call</source>
+        <translation>Anruf ablehnen</translation>
     </message>
 </context><context>
     <name>OfbQtHotkeysModule</name>
@@ -739,7 +861,7 @@
     <message>
         <location filename="../../app/main.py" line="86" />
         <source>Tray battery</source>
-        <translation type="unfinished" />
+        <translation>Akku im Infobereich</translation>
     </message>
     <message>
         <location filename="../../app/main.py" line="87" />
@@ -982,75 +1104,75 @@
     <message>
         <location filename="../../app/module/tray_battery.py" line="25" />
         <source>Show battery percentages in the system tray</source>
-        <translation type="unfinished" />
+        <translation>Akkustand in Prozent im Infobereich anzeigen</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="53" />
         <location filename="../../app/module/tray_battery.py" line="30" />
         <source>Left earbud</source>
-        <translation type="unfinished" />
+        <translation>Linker Ohrhörer</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="53" />
         <location filename="../../app/module/tray_battery.py" line="30" />
         <source>Right earbud</source>
-        <translation type="unfinished" />
+        <translation>Rechter Ohrhörer</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="54" />
         <location filename="../../app/module/tray_battery.py" line="31" />
         <source>Charging case</source>
-        <translation type="unfinished" />
+        <translation>Ladecase</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="33" />
         <source>Customize indicator</source>
-        <translation type="unfinished" />
+        <translation>Indikator anpassen</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="36" />
         <source>Text color</source>
-        <translation type="unfinished" />
+        <translation>Textfarbe</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="37" />
         <source>Background color</source>
-        <translation type="unfinished" />
+        <translation>Hintergrundfarbe</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="42" />
         <source>Text size (100% = largest that fits)</source>
-        <translation type="unfinished" />
+        <translation>Textgröße (100 % = maximal passend)</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="44" />
         <source>Normal</source>
-        <translation type="unfinished">Normal</translation>
+        <translation>Normal</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="45" />
         <source>Bold</source>
-        <translation type="unfinished" />
+        <translation>Fett</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="46" />
         <source>Font weight</source>
-        <translation type="unfinished" />
+        <translation>Schriftstärke</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="48" />
         <source>Transparent background</source>
-        <translation type="unfinished" />
+        <translation>Transparenter Hintergrund</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="50" />
         <source>Preview</source>
-        <translation type="unfinished" />
+        <translation>Vorschau</translation>
     </message>
     <message>
         <location filename="../../app/module/tray_battery.py" line="65" />
         <source>Changes apply immediately. Icons appear when battery levels are available. On Windows, check the hidden icons (^) menu and drag the icons onto the taskbar.</source>
-        <translation type="unfinished" />
+        <translation>Änderungen werden sofort übernommen. Symbole erscheinen, sobald Akkustände verfügbar sind. Prüfen Sie unter Windows das Menü für ausgeblendete Symbole (^) und ziehen Sie die Symbole auf die Taskleiste.</translation>
     </message>
 </context><context>
     <name>OfbQtTrayMenu</name>
@@ -1243,17 +1365,17 @@
     <message>
         <location filename="../../tray/main.py" line="133" />
         <source>Left earbud</source>
-        <translation type="unfinished" />
+        <translation>Linker Ohrhörer</translation>
     </message>
     <message>
         <location filename="../../tray/main.py" line="134" />
         <source>Right earbud</source>
-        <translation type="unfinished" />
+        <translation>Rechter Ohrhörer</translation>
     </message>
     <message>
         <location filename="../../tray/main.py" line="135" />
         <source>Charging case</source>
-        <translation type="unfinished" />
+        <translation>Ladecase</translation>
     </message>
 </context><context>
     <name>ShortcutName</name>

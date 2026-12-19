@@ -59,13 +59,17 @@ If your device isn't listed here, you could try to use it with profile for other
 - [HUAWEI FreeBuds 3](./docs/devices/HUAWEI_FreeBuds_3.md)
 - [HUAWEI FreeBuds 4i](./docs/devices/HUAWEI_FreeBuds_4i.md)
   - **HONOR Earbuds 2 / 2 SE / 2 Lite** is same
+- [HONOR Earbuds S2](./docs/devices/HONOR_Earbuds_S2.md)
+- [HONOR Earbuds X10 Pro](./docs/devices/HONOR_Earbuds_X10_Pro.md)
 - [HUAWEI FreeBuds 5i](./docs/devices/HUAWEI_FreeBuds_5i.md)
 - [HUAWEI FreeBuds 6i](./docs/devices/HUAWEI_FreeBuds_6i.md)
+- [HUAWEI FreeBuds 7](./docs/devices/HUAWEI_FreeBuds_7.md)
 - [HUAWEI FreeBuds 7i](./docs/devices/HUAWEI_FreeBuds_7i.md)
 - [HUAWEI FreeBuds Pro](./docs/devices/HUAWEI_FreeBuds_Pro.md)
 - [HUAWEI FreeBuds Pro 2](./docs/devices/HUAWEI_FreeBuds_Pro_2.md)
 - [HUAWEI FreeBuds Pro 3](./docs/devices/HUAWEI_FreeBuds_Pro_3.md)
-  - **HUAWEI FreeBuds Pro 4** is same
+- [HUAWEI FreeBuds Pro 4](./docs/devices/HUAWEI_FreeBuds_Pro_4.md)
+- [HUAWEI FreeBuds Pro 5](./docs/devices/HUAWEI_FreeBuds_Pro_5.md)
 - [HUAWEI FreeBuds SE](./docs/devices/HUAWEI_FreeBuds_SE.md)
 - [HUAWEI FreeBuds SE 2](./docs/devices/HUAWEI_FreeBuds_SE_2.md)
 - [HUAWEI FreeBuds SE 4 ANC](./docs/devices/HUAWEI_FreeBuds_SE_4.md)

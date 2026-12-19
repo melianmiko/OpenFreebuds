@@ -50,6 +50,21 @@
         <source>Hi-Fi Live</source>
         <translation>Hi-Fi Canlı</translation>
     </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="27" />
+        <source>Adaptive EQ</source>
+        <translation>Uyarlanabilir EQ</translation>
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="27" />
+        <source>Tchaikovsky: Balanced</source>
+        <translation>Çaykovski: Dengeli</translation>
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="27" />
+        <source>Tchaikovsky: Concert</source>
+        <translation>Çaykovski: Konser</translation>
+    </message>
 </context><context>
     <name>OfbDeviceAncLevelTrayMenu</name>
     <message>
@@ -81,6 +96,11 @@
         <location filename="../../tray/menu_anc_level.py" line="16" />
         <source>Intensity…</source>
         <translation>Yoğunluk…</translation>
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="11" />
+        <source>Adaptive</source>
+        <translation>Uyarlanabilir</translation>
     </message>
 </context><context>
     <name>OfbDeviceDualConnectTrayMenu</name>
@@ -147,6 +167,21 @@
         <location filename="../../designer/main_window.ui" line="0" />
         <source>Exit</source>
         <translation>Çıkış</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Off</source>
+        <translation>Uzamsal ses: Kapalı</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Fixed</source>
+        <translation>Uzamsal ses: Sabit</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Head tracking</source>
+        <translation>Uzamsal ses: Kafa takibi</translation>
     </message>
 </context><context>
     <name>OfbQtAboutModule</name>
@@ -243,6 +278,26 @@
         <source>Connecting…</source>
         <translation>Bağlanıyor…</translation>
     </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Default</source>
+        <translation>Varsayılan</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Theater</source>
+        <translation>Tiyatro</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Movie theater</source>
+        <translation>Sinema</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <source>Concert hall</source>
+        <translation>Konser salonu</translation>
+    </message>
 </context><context>
     <name>OfbQtDeviceInfoModule</name>
     <message>
@@ -285,7 +340,7 @@
     <message>
         <location filename="../../designer/device_other.ui" line="0" />
         <source>Interaction</source>
-        <translation type="unfinished" />
+        <translation>Etkileşim</translation>
     </message>
     <message>
         <location filename="../../designer/device_other.ui" line="0" />
@@ -326,6 +381,41 @@
         <location filename="../../designer/device_other.ui" line="0" />
         <source>Due to technical restrictions, current language can't be readden from device and this field will be empty.</source>
         <translation>Teknik kısıtlamalardan dolayı, mevcut değil cihazınızdan okunamadı ve bu alan boş bırakıldı.</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Smart audio</source>
+        <translation>Akıllı ses</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Adaptive volume</source>
+        <translation>Uyarlanabilir ses düzeyi</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Automatically adjusts audio volume based on ambient noise.</source>
+        <translation>Ortam gürültüsüne göre ses düzeyini otomatik olarak ayarlar.</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Conversation awareness</source>
+        <translation>Konuşma algılama</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Lowers media volume and switches to awareness mode when you start speaking.</source>
+        <translation>Konuşmaya başladığınızda medya sesini azaltır ve farkındalık moduna geçer.</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Noise control with one earbud</source>
+        <translation>Tek kulaklıkla gürültü kontrolü</translation>
+    </message>
+    <message>
+        <location filename="../../designer/device_other.ui" line="0" />
+        <source>Allow switching noise control modes when only one earbud is worn.</source>
+        <translation>Yalnızca tek kulaklık takılıyken gürültü kontrol modlarını değiştirmeye izin ver.</translation>
     </message>
 </context><context>
     <name>OfbQtDeviceSelectModule</name>
@@ -486,12 +576,12 @@
     <message>
         <location filename="../../app/module/gestures.py" line="58" />
         <source>Increase volume</source>
-        <translation type="unfinished" />
+        <translation>Sesi artır</translation>
     </message>
     <message>
         <location filename="../../app/module/gestures.py" line="59" />
         <source>Decrease volume</source>
-        <translation type="unfinished" />
+        <translation>Sesi azalt</translation>
     </message>
     <message>
         <location filename="../../app/module/gestures.py" line="60" />
@@ -603,6 +693,38 @@
         <location filename="../../designer/module_geatures.ui" line="0" />
         <source>Long-tap in call</source>
         <translation>Aramada uzun tıklama</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch once</source>
+        <translation>Bir kez sıkıştır</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch twice</source>
+        <translation>İki kez sıkıştır</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch three times</source>
+        <translation>Üç kez sıkıştır</translation>
+        <source>Pinch once (in call)</source>
+        <translation>Bir kez sıkıştır (aramada)</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch twice (in call)</source>
+        <translation>İki kez sıkıştır (aramada)</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch and hold</source>
+        <translation>Sıkıştır ve basılı tut</translation>
+    </message>
+    <message>
+        <location filename="../../app/module/gestures.py" line="0" />
+        <source>Reject call</source>
+        <translation>Aramayı reddet</translation>
     </message>
 </context><context>
     <name>OfbQtHotkeysModule</name>
