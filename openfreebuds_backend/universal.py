@@ -1,17 +1,7 @@
 import asyncio
 import socket
-import sys
-from typing import Protocol
 
-
-class SppTransport(Protocol):
-    async def open(
-        self,
-        address: str,
-        channel: int,
-        *,
-        connect_delay: float = 0,
-    ) -> tuple[asyncio.StreamReader, asyncio.StreamWriter]: ...
+from openfreebuds_backend.dummy import SppTransport
 
 
 class _BluetoothSocketTransport:
@@ -27,7 +17,4 @@ class _BluetoothSocketTransport:
 
 
 def get_default_transport() -> SppTransport:
-    if sys.platform == "darwin":
-        from openfreebuds_backend.darwin.rfcomm_transport import IOBluetoothRFCOMMTransport
-        return IOBluetoothRFCOMMTransport()
     return _BluetoothSocketTransport()

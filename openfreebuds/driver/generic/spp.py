@@ -2,9 +2,10 @@ import asyncio
 from contextlib import suppress
 
 from openfreebuds.driver.generic import OfbDriverGeneric
-from openfreebuds.driver.generic.spp_transport import get_default_transport
 from openfreebuds.exceptions import FbStartupError
 from openfreebuds.utils.logger import create_logger
+
+from openfreebuds_backend import get_default_transport
 
 log = create_logger("OfbDriverSppGeneric")
 

@@ -1,6 +1,7 @@
 import platform
 
 from openfreebuds_backend.dummy import *
+from openfreebuds_backend.universal import *
 
 if platform.system() == "Linux":
     from openfreebuds_backend.linux.bluez_io import *
@@ -14,3 +15,4 @@ elif platform.system() == "Windows":
 elif platform.system() == "Darwin":
     from openfreebuds_backend.darwin.bt_macos import *
     from openfreebuds_backend.darwin.misc_macos import *
+    from openfreebuds_backend.darwin.rfcomm_transport import *
