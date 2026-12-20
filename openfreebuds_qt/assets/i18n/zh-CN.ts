@@ -21,52 +21,52 @@
 </context><context>
     <name>EqPresetName</name>
     <message>
-        <location filename="../../qt_i18n.py" line="16" />
+        <location filename="../../qt_i18n.py" line="17" />
         <source>Default</source>
         <translation>悦彰均衡</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="17" />
+        <location filename="../../qt_i18n.py" line="18" />
         <source>Bass-boost</source>
         <translation>悦彰低音</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="18" />
+        <location filename="../../qt_i18n.py" line="19" />
         <source>Treble-boost</source>
         <translation>高音增强</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="19" />
+        <location filename="../../qt_i18n.py" line="20" />
         <source>Voices</source>
         <translation>悦彰人声</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="20" />
+        <location filename="../../qt_i18n.py" line="21" />
         <source>Symphony</source>
         <translation>悦彰古典</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="21" />
+        <location filename="../../qt_i18n.py" line="22" />
         <source>Hi-Fi Live</source>
         <translation>Hi-Fi 现场</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="22" />
+        <location filename="../../qt_i18n.py" line="23" />
         <source>Movie</source>
         <translation>电影模式</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="23" />
+        <location filename="../../qt_i18n.py" line="24" />
         <source>Podcast</source>
         <translation>播客人声</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="24" />
+        <location filename="../../qt_i18n.py" line="25" />
         <source>Game</source>
         <translation>游戏音效</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="25" />
+        <location filename="../../qt_i18n.py" line="26" />
         <source>Sport</source>
         <translation>运动模式</translation>
     </message>
@@ -76,12 +76,12 @@
         <translation>自适应 EQ</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="27" />
+        <location filename="../../qt_i18n.py" line="28" />
         <source>Tchaikovsky: Balanced</source>
         <translation>柴可夫斯基：均衡</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="27" />
+        <location filename="../../qt_i18n.py" line="29" />
         <source>Tchaikovsky: Concert</source>
         <translation>柴可夫斯基：音乐厅</translation>
     </message>
@@ -113,14 +113,14 @@
         <translation>语音增强</translation>
     </message>
     <message>
-        <location filename="../../tray/menu_anc_level.py" line="16" />
-        <source>Intensity…</source>
-        <translation>强度...</translation>
-    </message>
-    <message>
         <location filename="../../qt_i18n.py" line="11" />
         <source>Adaptive</source>
         <translation>自适应</translation>
+    </message>
+    <message>
+        <location filename="../../tray/menu_anc_level.py" line="16" />
+        <source>Intensity…</source>
+        <translation>强度...</translation>
     </message>
 </context><context>
     <name>OfbDeviceDualConnectTrayMenu</name>
@@ -170,6 +170,21 @@
     </message>
     <message>
         <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Fixed</source>
+        <translation>空间音频：固定</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Off</source>
+        <translation>空间音频：关闭</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Head tracking</source>
+        <translation>空间音频：头部追踪</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
         <source>New version available, click here to view</source>
         <translation>新版本可用，点击查看</translation>
     </message>
@@ -187,21 +202,6 @@
         <location filename="../../designer/main_window.ui" line="0" />
         <source>Exit</source>
         <translation>退出</translation>
-    </message>
-    <message>
-        <location filename="../../designer/main_window.ui" line="0" />
-        <source>Spatial audio: Off</source>
-        <translation>空间音频：关闭</translation>
-    </message>
-    <message>
-        <location filename="../../designer/main_window.ui" line="0" />
-        <source>Spatial audio: Fixed</source>
-        <translation>空间音频：固定</translation>
-    </message>
-    <message>
-        <location filename="../../designer/main_window.ui" line="0" />
-        <source>Spatial audio: Head tracking</source>
-        <translation>空间音频：头部追踪</translation>
     </message>
 </context><context>
     <name>OfbQtAboutModule</name>
@@ -294,29 +294,29 @@
 </context><context>
     <name>OfbQtDeviceControlViewHelper</name>
     <message>
-        <location filename="../../app/helper/device_control_view_helper.py" line="78" />
-        <source>Connecting…</source>
-        <translation>正在连接...</translation>
-    </message>
-    <message>
-        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <location filename="../../app/helper/device_control_view_helper.py" line="26" />
         <source>Default</source>
         <translation>默认</translation>
     </message>
     <message>
-        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <location filename="../../app/helper/device_control_view_helper.py" line="27" />
         <source>Theater</source>
         <translation>剧场</translation>
     </message>
     <message>
-        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <location filename="../../app/helper/device_control_view_helper.py" line="28" />
         <source>Movie theater</source>
         <translation>电影院</translation>
     </message>
     <message>
-        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <location filename="../../app/helper/device_control_view_helper.py" line="29" />
         <source>Concert hall</source>
         <translation>音乐厅</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="105" />
+        <source>Connecting…</source>
+        <translation>正在连接...</translation>
     </message>
 </context><context>
     <name>OfbQtDeviceInfoModule</name>
@@ -358,6 +358,7 @@
 </context><context>
     <name>OfbQtDeviceOtherSettingsModule</name>
     <message>
+        <location filename="../../designer/device_other.ui" line="0" />
         <location filename="../../designer/device_other.ui" line="0" />
         <source>Interaction</source>
         <translation>交互</translation>
@@ -403,6 +404,7 @@
         <translation>由于技术限制，无法从设备读取当前语言，此字段将为空。</translation>
     </message>
     <message>
+        <location filename="../../designer/device_other.ui" line="0" />
         <location filename="../../designer/device_other.ui" line="0" />
         <source>Smart audio</source>
         <translation>智慧音频</translation>
@@ -590,72 +592,88 @@
     </message>
     <message>
         <location filename="../../app/module/gestures.py" line="57" />
+        <source>Answer or end call</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../app/module/gestures.py" line="58" />
+        <source>Reject call</source>
+        <translation>拒接来电</translation>
+    </message>
+    <message>
+        <location filename="../../app/module/gestures.py" line="59" />
         <source>Adjust volume</source>
         <translation>调节音量</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="58" />
+        <location filename="../../app/module/gestures.py" line="60" />
         <source>Increase volume</source>
         <translation>增大音量</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="59" />
+        <location filename="../../app/module/gestures.py" line="61" />
         <source>Decrease volume</source>
         <translation>减小音量</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="60" />
+        <location filename="../../app/module/gestures.py" line="62" />
         <source>Voice assistant</source>
         <translation>语音助手</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="61" />
+        <location filename="../../app/module/gestures.py" line="63" />
         <source>Next track</source>
         <translation>下一曲</translation>
     </message>
     <message>
+        <location filename="../../app/module/gestures.py" line="74" />
         <location filename="../../app/module/gestures.py" line="70" />
-        <location filename="../../app/module/gestures.py" line="62" />
+        <location filename="../../app/module/gestures.py" line="64" />
         <source>Disabled</source>
         <translation>已禁用</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="63" />
+        <location filename="../../app/module/gestures.py" line="65" />
         <source>Play/pause</source>
         <translation>播放/暂停</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="64" />
+        <location filename="../../app/module/gestures.py" line="66" />
         <source>Prev track</source>
         <translation>上一曲</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="65" />
+        <location filename="../../app/module/gestures.py" line="67" />
         <source>Switch device</source>
         <translation>切换设备</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="66" />
+        <location filename="../../app/module/gestures.py" line="68" />
         <source>Switch noise control mode</source>
         <translation>切换降噪模式</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="71" />
+        <location filename="../../app/module/gestures.py" line="69" />
+        <source>Enabled</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../app/module/gestures.py" line="75" />
         <source>Off and cancellation</source>
         <translation>关闭和降噪</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="72" />
+        <location filename="../../app/module/gestures.py" line="76" />
         <source>Cycle all modes</source>
         <translation>循环所有模式</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="73" />
+        <location filename="../../app/module/gestures.py" line="77" />
         <source>Cancellation and awareness</source>
         <translation>降噪和感知</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="74" />
+        <location filename="../../app/module/gestures.py" line="78" />
         <source>Off and awareness</source>
         <translation>关闭和感知</translation>
     </message>
@@ -701,21 +719,6 @@
     </message>
     <message>
         <location filename="../../designer/module_geatures.ui" line="0" />
-        <source>Preferred modes</source>
-        <translation>首选模式</translation>
-    </message>
-    <message>
-        <location filename="../../designer/module_geatures.ui" line="0" />
-        <source>Double-tap in call</source>
-        <translation>通话时双击</translation>
-    </message>
-    <message>
-        <location filename="../../designer/module_geatures.ui" line="0" />
-        <source>Long-tap in call</source>
-        <translation>通话时长按</translation>
-    </message>
-    <message>
-        <location filename="../../designer/module_geatures.ui" line="0" />
         <source>Pinch once</source>
         <translation>按捏一下</translation>
     </message>
@@ -723,6 +726,11 @@
         <location filename="../../designer/module_geatures.ui" line="0" />
         <source>Pinch twice</source>
         <translation>按捏两下</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch three times</source>
+        <translation type="unfinished">按捏三下</translation>
     </message>
     <message>
         <location filename="../../designer/module_geatures.ui" line="0" />
@@ -742,9 +750,19 @@
         <translation>长按捏</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="0" />
-        <source>Reject call</source>
-        <translation>拒接来电</translation>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Preferred modes</source>
+        <translation>首选模式</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Double-tap in call</source>
+        <translation>通话时双击</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Long-tap in call</source>
+        <translation>通话时长按</translation>
     </message>
 </context><context>
     <name>OfbQtHotkeysModule</name>
@@ -1397,47 +1415,47 @@
 </context><context>
     <name>ShortcutName</name>
     <message>
-        <location filename="../../qt_i18n.py" line="27" />
+        <location filename="../../qt_i18n.py" line="35" />
         <source>Show OpenFreebuds window</source>
         <translation>显示OpenFreebuds窗口</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="28" />
+        <location filename="../../qt_i18n.py" line="36" />
         <source>Connect device</source>
         <translation>连接设备</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="29" />
+        <location filename="../../qt_i18n.py" line="37" />
         <source>Disconnect device</source>
         <translation>断开设备连接</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="30" />
+        <location filename="../../qt_i18n.py" line="38" />
         <source>Connect/disconnect device</source>
         <translation>连接/断开设备连接</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="31" />
+        <location filename="../../qt_i18n.py" line="39" />
         <source>Next noise control mode</source>
         <translation>下一个降噪模式</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="32" />
+        <location filename="../../qt_i18n.py" line="40" />
         <source>Disable noise control</source>
         <translation>关闭降噪</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="33" />
+        <location filename="../../qt_i18n.py" line="41" />
         <source>Enable noise cancellation</source>
         <translation>启用降噪</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="34" />
+        <location filename="../../qt_i18n.py" line="42" />
         <source>Enable awareness mode</source>
         <translation>启用感知模式</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="35" />
+        <location filename="../../qt_i18n.py" line="43" />
         <source>Enable low-latency mode</source>
         <translation>启用低延迟模式</translation>
     </message>

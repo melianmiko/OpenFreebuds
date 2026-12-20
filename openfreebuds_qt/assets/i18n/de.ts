@@ -21,34 +21,54 @@
 </context><context>
     <name>EqPresetName</name>
     <message>
-        <location filename="../../qt_i18n.py" line="16" />
+        <location filename="../../qt_i18n.py" line="17" />
         <source>Default</source>
         <translation>Voreinstellung</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="17" />
+        <location filename="../../qt_i18n.py" line="18" />
         <source>Bass-boost</source>
         <translation>Bassverstärkung</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="18" />
+        <location filename="../../qt_i18n.py" line="19" />
         <source>Treble-boost</source>
         <translation>Höhenverstärkung</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="19" />
+        <location filename="../../qt_i18n.py" line="20" />
         <source>Voices</source>
         <translation>Stimmen</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="20" />
+        <location filename="../../qt_i18n.py" line="21" />
         <source>Symphony</source>
         <translation>Symphony</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="21" />
+        <location filename="../../qt_i18n.py" line="22" />
         <source>Hi-Fi Live</source>
         <translation>Hi-Fi Live</translation>
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="23" />
+        <source>Movie</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="24" />
+        <source>Podcast</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="25" />
+        <source>Game</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="26" />
+        <source>Sport</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../../qt_i18n.py" line="27" />
@@ -56,12 +76,12 @@
         <translation>Adaptiver EQ</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="27" />
+        <location filename="../../qt_i18n.py" line="28" />
         <source>Tchaikovsky: Balanced</source>
         <translation>Tschaikowski: Ausgewogen</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="27" />
+        <location filename="../../qt_i18n.py" line="29" />
         <source>Tchaikovsky: Concert</source>
         <translation>Tschaikowski: Konzert</translation>
     </message>
@@ -93,14 +113,14 @@
         <translation>Stimmverstärkung</translation>
     </message>
     <message>
-        <location filename="../../tray/menu_anc_level.py" line="16" />
-        <source>Intensity…</source>
-        <translation>Intensität…</translation>
-    </message>
-    <message>
         <location filename="../../qt_i18n.py" line="11" />
         <source>Adaptive</source>
         <translation>Adaptiv</translation>
+    </message>
+    <message>
+        <location filename="../../tray/menu_anc_level.py" line="16" />
+        <source>Intensity…</source>
+        <translation>Intensität…</translation>
     </message>
 </context><context>
     <name>OfbDeviceDualConnectTrayMenu</name>
@@ -150,6 +170,21 @@
     </message>
     <message>
         <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Fixed</source>
+        <translation>Raumklang: Fest</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Off</source>
+        <translation>Raumklang: Aus</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Head tracking</source>
+        <translation>Raumklang: Head-Tracking</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
         <source>New version available, click here to view</source>
         <translation>Neue Version verfügbar, hier klicken zum Ansehen</translation>
     </message>
@@ -168,21 +203,6 @@
         <location filename="../../designer/main_window.ui" line="0" />
         <source>Exit</source>
         <translation>Beenden</translation>
-    </message>
-    <message>
-        <location filename="../../designer/main_window.ui" line="0" />
-        <source>Spatial audio: Off</source>
-        <translation>Raumklang: Aus</translation>
-    </message>
-    <message>
-        <location filename="../../designer/main_window.ui" line="0" />
-        <source>Spatial audio: Fixed</source>
-        <translation>Raumklang: Fest</translation>
-    </message>
-    <message>
-        <location filename="../../designer/main_window.ui" line="0" />
-        <source>Spatial audio: Head tracking</source>
-        <translation>Raumklang: Head-Tracking</translation>
     </message>
 </context><context>
     <name>OfbQtAboutModule</name>
@@ -275,29 +295,29 @@
 </context><context>
     <name>OfbQtDeviceControlViewHelper</name>
     <message>
-        <location filename="../../app/helper/device_control_view_helper.py" line="78" />
-        <source>Connecting…</source>
-        <translation>Verbinde…</translation>
-    </message>
-    <message>
-        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <location filename="../../app/helper/device_control_view_helper.py" line="26" />
         <source>Default</source>
         <translation>Standard</translation>
     </message>
     <message>
-        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <location filename="../../app/helper/device_control_view_helper.py" line="27" />
         <source>Theater</source>
         <translation>Theater</translation>
     </message>
     <message>
-        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <location filename="../../app/helper/device_control_view_helper.py" line="28" />
         <source>Movie theater</source>
         <translation>Kino</translation>
     </message>
     <message>
-        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <location filename="../../app/helper/device_control_view_helper.py" line="29" />
         <source>Concert hall</source>
         <translation>Konzertsaal</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="105" />
+        <source>Connecting…</source>
+        <translation>Verbinde…</translation>
     </message>
 </context><context>
     <name>OfbQtDeviceInfoModule</name>
@@ -339,6 +359,7 @@
 </context><context>
     <name>OfbQtDeviceOtherSettingsModule</name>
     <message>
+        <location filename="../../designer/device_other.ui" line="0" />
         <location filename="../../designer/device_other.ui" line="0" />
         <source>Interaction</source>
         <translation>Interaktion</translation>
@@ -384,6 +405,7 @@
         <translation>Aufgrund von technischen Beschränkungen kann die aktuelle Sprache nicht vom Gerät gelesen werden und dieses Feld bleibt leer.</translation>
     </message>
     <message>
+        <location filename="../../designer/device_other.ui" line="0" />
         <location filename="../../designer/device_other.ui" line="0" />
         <source>Smart audio</source>
         <translation>Intelligentes Audio</translation>
@@ -571,72 +593,88 @@
     </message>
     <message>
         <location filename="../../app/module/gestures.py" line="57" />
+        <source>Answer or end call</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../app/module/gestures.py" line="58" />
+        <source>Reject call</source>
+        <translation>Anruf ablehnen</translation>
+    </message>
+    <message>
+        <location filename="../../app/module/gestures.py" line="59" />
         <source>Adjust volume</source>
         <translation>Lautstärke anpassen</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="58" />
+        <location filename="../../app/module/gestures.py" line="60" />
         <source>Increase volume</source>
         <translation>Lautstärke erhöhen</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="59" />
+        <location filename="../../app/module/gestures.py" line="61" />
         <source>Decrease volume</source>
         <translation>Lautstärke verringern</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="60" />
+        <location filename="../../app/module/gestures.py" line="62" />
         <source>Voice assistant</source>
         <translation>Sprachassistent</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="61" />
+        <location filename="../../app/module/gestures.py" line="63" />
         <source>Next track</source>
         <translation>Nächster Titel</translation>
     </message>
     <message>
+        <location filename="../../app/module/gestures.py" line="74" />
         <location filename="../../app/module/gestures.py" line="70" />
-        <location filename="../../app/module/gestures.py" line="62" />
+        <location filename="../../app/module/gestures.py" line="64" />
         <source>Disabled</source>
         <translation>Ausgeschaltet</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="63" />
+        <location filename="../../app/module/gestures.py" line="65" />
         <source>Play/pause</source>
         <translation>Spielen/pausieren</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="64" />
+        <location filename="../../app/module/gestures.py" line="66" />
         <source>Prev track</source>
         <translation>Vorheriger Titel</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="65" />
+        <location filename="../../app/module/gestures.py" line="67" />
         <source>Switch device</source>
         <translation>Gerät wechseln</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="66" />
+        <location filename="../../app/module/gestures.py" line="68" />
         <source>Switch noise control mode</source>
         <translation>Geräuschunterdrückungsmodus wechseln</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="71" />
+        <location filename="../../app/module/gestures.py" line="69" />
+        <source>Enabled</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../app/module/gestures.py" line="75" />
         <source>Off and cancellation</source>
         <translation>Aus und Unterdrückung</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="72" />
+        <location filename="../../app/module/gestures.py" line="76" />
         <source>Cycle all modes</source>
         <translation>Alle Modi durchschalten</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="73" />
+        <location filename="../../app/module/gestures.py" line="77" />
         <source>Cancellation and awareness</source>
         <translation>Unterdrückung und transparent</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="74" />
+        <location filename="../../app/module/gestures.py" line="78" />
         <source>Off and awareness</source>
         <translation>Aus und transparent</translation>
     </message>
@@ -682,21 +720,6 @@
     </message>
     <message>
         <location filename="../../designer/module_geatures.ui" line="0" />
-        <source>Preferred modes</source>
-        <translation>Bevorzugte Modi</translation>
-    </message>
-    <message>
-        <location filename="../../designer/module_geatures.ui" line="0" />
-        <source>Double-tap in call</source>
-        <translation>Doppelklick bei Anrufen</translation>
-    </message>
-    <message>
-        <location filename="../../designer/module_geatures.ui" line="0" />
-        <source>Long-tap in call</source>
-        <translation>Lang Klick bei Anrufen</translation>
-    </message>
-    <message>
-        <location filename="../../designer/module_geatures.ui" line="0" />
         <source>Pinch once</source>
         <translation>Einmal drücken</translation>
     </message>
@@ -704,6 +727,11 @@
         <location filename="../../designer/module_geatures.ui" line="0" />
         <source>Pinch twice</source>
         <translation>Zweimal drücken</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch three times</source>
+        <translation type="unfinished">Dreimal drücken</translation>
     </message>
     <message>
         <location filename="../../designer/module_geatures.ui" line="0" />
@@ -723,9 +751,19 @@
         <translation>Drücken und halten</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="0" />
-        <source>Reject call</source>
-        <translation>Anruf ablehnen</translation>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Preferred modes</source>
+        <translation>Bevorzugte Modi</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Double-tap in call</source>
+        <translation>Doppelklick bei Anrufen</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Long-tap in call</source>
+        <translation>Lang Klick bei Anrufen</translation>
     </message>
 </context><context>
     <name>OfbQtHotkeysModule</name>
@@ -1380,47 +1418,47 @@
 </context><context>
     <name>ShortcutName</name>
     <message>
-        <location filename="../../qt_i18n.py" line="27" />
+        <location filename="../../qt_i18n.py" line="35" />
         <source>Show OpenFreebuds window</source>
         <translation>Zeige OpenFreebuds Fenster</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="28" />
+        <location filename="../../qt_i18n.py" line="36" />
         <source>Connect device</source>
         <translation>Verbinde Gerät</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="29" />
+        <location filename="../../qt_i18n.py" line="37" />
         <source>Disconnect device</source>
         <translation>Trenne Gerät</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="30" />
+        <location filename="../../qt_i18n.py" line="38" />
         <source>Connect/disconnect device</source>
         <translation>Verbinde/trenne Gerät</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="31" />
+        <location filename="../../qt_i18n.py" line="39" />
         <source>Next noise control mode</source>
         <translation>Nächster Geräuschunterdrückungsmodus</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="32" />
+        <location filename="../../qt_i18n.py" line="40" />
         <source>Disable noise control</source>
         <translation>Schalte Geräuschunterdrückung aus</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="33" />
+        <location filename="../../qt_i18n.py" line="41" />
         <source>Enable noise cancellation</source>
         <translation>Schalte Geräuschunterdrückung ein</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="34" />
+        <location filename="../../qt_i18n.py" line="42" />
         <source>Enable awareness mode</source>
         <translation>Schalte Transparenzmodus ein</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="35" />
+        <location filename="../../qt_i18n.py" line="43" />
         <source>Enable low-latency mode</source>
         <translation>Schalte Niedriglatenzmodus ein</translation>
     </message>

@@ -1,3 +1,17 @@
+# 0.19.0
+- feat(NewDevice): HUAWEI FreeBuds 7 (@Apkeniqo, #153)
+- feat(NewDevice): HUAWEI FreeBuds 7i (@vicrodh, #135)
+- feat(NewDevice): HUAWEI FreeBuds Pro 5 (@yardeff)
+- feat(NewDevice): HONOR Earbuds S2 support (@JinBeiCN, #149)
+- feat(NewDevice): HONOR Earbuds X10 Pro (@QinCai-rui, #167)
+- feat(Driver): Add Windows auto-pause (SMTC) (@HalitCan17, #138)
+- feat: Fix Apple Silicon packaging, login startup and FreeClip 2 wear detection (@YanamiLab, #144)
+- feat(OfbDriverHuaweiSe4): added equalizer support for FreeBuds SE 4 (@MumetNgoding, #136)
+- fix(OfbDriverHuaweiSe4): Remove in-ear and auto-pause handlers from FreeBuds SE 4 (@ayenz, #172)
+- fix(Driver): read complete Huawei SPP frames (@QinCai-rui, #167)
+- fix(OfbTrayIcon): Ignore case and zero values in low battery overlay check (@yardeff, #155)
+- test(OfbDriverHuaweiSe4): Add FreeBuds SE 4 tests from real device frames (@ayenz, #174)
+
 # 0.18.1
 - [Device compatibility] Initial Freebuds 3 support (thx @qiushixiang)
 - [Feature] Configurable per-earbud and case battery tray indicators (thx @sinanakyazici)

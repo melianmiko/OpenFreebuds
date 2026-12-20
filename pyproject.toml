@@ -1,6 +1,6 @@
 [project]
 name = "OpenFreebuds"
-version = "0.18.1"
+version = "0.19.0"
 description = "FOSS Windows/Linux client for HUAWEI FreeBuds headset series"
 authors = [
     {name = "MelianMiko", email = "support@mmk.pw"},

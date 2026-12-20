@@ -22,34 +22,54 @@
 </context><context>
     <name>EqPresetName</name>
     <message>
-        <location filename="../../qt_i18n.py" line="16" />
+        <location filename="../../qt_i18n.py" line="17" />
         <source>Default</source>
         <translation>По умолчанию</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="17" />
+        <location filename="../../qt_i18n.py" line="18" />
         <source>Bass-boost</source>
         <translation>Больше баса</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="18" />
+        <location filename="../../qt_i18n.py" line="19" />
         <source>Treble-boost</source>
         <translation>Больше высоких</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="19" />
+        <location filename="../../qt_i18n.py" line="20" />
         <source>Voices</source>
         <translation>Вокал</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="20" />
+        <location filename="../../qt_i18n.py" line="21" />
         <source>Symphony</source>
         <translation>Симфония</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="21" />
+        <location filename="../../qt_i18n.py" line="22" />
         <source>Hi-Fi Live</source>
         <translation>Живая музыка</translation>
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="23" />
+        <source>Movie</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="24" />
+        <source>Podcast</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="25" />
+        <source>Game</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../qt_i18n.py" line="26" />
+        <source>Sport</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../../qt_i18n.py" line="27" />
@@ -57,12 +77,12 @@
         <translation>Адаптивный эквалайзер</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="27" />
+        <location filename="../../qt_i18n.py" line="28" />
         <source>Tchaikovsky: Balanced</source>
         <translation>Чайковский: Баланс</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="27" />
+        <location filename="../../qt_i18n.py" line="29" />
         <source>Tchaikovsky: Concert</source>
         <translation>Чайковский: Концерт</translation>
     </message>
@@ -94,14 +114,14 @@
         <translation>Усиление голоса</translation>
     </message>
     <message>
-        <location filename="../../tray/menu_anc_level.py" line="16" />
-        <source>Intensity…</source>
-        <translation>Интенсивность…</translation>
-    </message>
-    <message>
         <location filename="../../qt_i18n.py" line="11" />
         <source>Adaptive</source>
         <translation>Адаптивный</translation>
+    </message>
+    <message>
+        <location filename="../../tray/menu_anc_level.py" line="16" />
+        <source>Intensity…</source>
+        <translation>Интенсивность…</translation>
     </message>
 </context><context>
     <name>OfbDeviceDualConnectTrayMenu</name>
@@ -151,6 +171,21 @@
     </message>
     <message>
         <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Fixed</source>
+        <translation>Пространственное аудио: Фиксированное</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Off</source>
+        <translation>Пространственное аудио: Выкл</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
+        <source>Spatial audio: Head tracking</source>
+        <translation>Пространственное аудио: Отслеживание головы</translation>
+    </message>
+    <message>
+        <location filename="../../designer/main_window.ui" line="0" />
         <source>New version available, click here to view</source>
         <translation>Доступна новая версия, нажмите здесь для просмотра</translation>
     </message>
@@ -168,21 +203,6 @@
         <location filename="../../designer/main_window.ui" line="0" />
         <source>Exit</source>
         <translation>Выход</translation>
-    </message>
-    <message>
-        <location filename="../../designer/main_window.ui" line="0" />
-        <source>Spatial audio: Off</source>
-        <translation>Пространственное аудио: Выкл</translation>
-    </message>
-    <message>
-        <location filename="../../designer/main_window.ui" line="0" />
-        <source>Spatial audio: Fixed</source>
-        <translation>Пространственное аудио: Фиксированное</translation>
-    </message>
-    <message>
-        <location filename="../../designer/main_window.ui" line="0" />
-        <source>Spatial audio: Head tracking</source>
-        <translation>Пространственное аудио: Отслеживание головы</translation>
     </message>
 </context><context>
     <name>OfbQtAboutModule</name>
@@ -275,29 +295,29 @@
 </context><context>
     <name>OfbQtDeviceControlViewHelper</name>
     <message>
-        <location filename="../../app/helper/device_control_view_helper.py" line="78" />
-        <source>Connecting…</source>
-        <translation>Подключение…</translation>
-    </message>
-    <message>
-        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <location filename="../../app/helper/device_control_view_helper.py" line="26" />
         <source>Default</source>
         <translation>По умолчанию</translation>
     </message>
     <message>
-        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <location filename="../../app/helper/device_control_view_helper.py" line="27" />
         <source>Theater</source>
         <translation>Театр</translation>
     </message>
     <message>
-        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <location filename="../../app/helper/device_control_view_helper.py" line="28" />
         <source>Movie theater</source>
         <translation>Кинотеатр</translation>
     </message>
     <message>
-        <location filename="../../app/helper/device_control_view_helper.py" line="0" />
+        <location filename="../../app/helper/device_control_view_helper.py" line="29" />
         <source>Concert hall</source>
         <translation>Концертный зал</translation>
+    </message>
+    <message>
+        <location filename="../../app/helper/device_control_view_helper.py" line="105" />
+        <source>Connecting…</source>
+        <translation>Подключение…</translation>
     </message>
 </context><context>
     <name>OfbQtDeviceInfoModule</name>
@@ -339,6 +359,7 @@
 </context><context>
     <name>OfbQtDeviceOtherSettingsModule</name>
     <message>
+        <location filename="../../designer/device_other.ui" line="0" />
         <location filename="../../designer/device_other.ui" line="0" />
         <source>Interaction</source>
         <translation>Взаимодействие</translation>
@@ -384,6 +405,7 @@
         <translation>Из-за технических ограничений прочитать текущий язык устройства невозможно, и поле выше будет пустым.</translation>
     </message>
     <message>
+        <location filename="../../designer/device_other.ui" line="0" />
         <location filename="../../designer/device_other.ui" line="0" />
         <source>Smart audio</source>
         <translation>Умный звук</translation>
@@ -571,72 +593,88 @@
     </message>
     <message>
         <location filename="../../app/module/gestures.py" line="57" />
+        <source>Answer or end call</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../app/module/gestures.py" line="58" />
+        <source>Reject call</source>
+        <translation>Отклонить звонок</translation>
+    </message>
+    <message>
+        <location filename="../../app/module/gestures.py" line="59" />
         <source>Adjust volume</source>
         <translation>Изменить громкость</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="58" />
+        <location filename="../../app/module/gestures.py" line="60" />
         <source>Increase volume</source>
         <translation>Увеличить громкость</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="59" />
+        <location filename="../../app/module/gestures.py" line="61" />
         <source>Decrease volume</source>
         <translation>Уменьшить громкость</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="60" />
+        <location filename="../../app/module/gestures.py" line="62" />
         <source>Voice assistant</source>
         <translation>Голосовой помощник</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="61" />
+        <location filename="../../app/module/gestures.py" line="63" />
         <source>Next track</source>
         <translation>Следующий трек</translation>
     </message>
     <message>
+        <location filename="../../app/module/gestures.py" line="74" />
         <location filename="../../app/module/gestures.py" line="70" />
-        <location filename="../../app/module/gestures.py" line="62" />
+        <location filename="../../app/module/gestures.py" line="64" />
         <source>Disabled</source>
         <translation>Отключено</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="63" />
+        <location filename="../../app/module/gestures.py" line="65" />
         <source>Play/pause</source>
         <translation>Воспроизвести/Пауза</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="64" />
+        <location filename="../../app/module/gestures.py" line="66" />
         <source>Prev track</source>
         <translation>Предыдущий трек</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="65" />
+        <location filename="../../app/module/gestures.py" line="67" />
         <source>Switch device</source>
         <translation>Сменить устройство</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="66" />
+        <location filename="../../app/module/gestures.py" line="68" />
         <source>Switch noise control mode</source>
         <translation>Сменить режим шумоподавления</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="71" />
+        <location filename="../../app/module/gestures.py" line="69" />
+        <source>Enabled</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../app/module/gestures.py" line="75" />
         <source>Off and cancellation</source>
         <translation>Отключен и шумоподавление</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="72" />
+        <location filename="../../app/module/gestures.py" line="76" />
         <source>Cycle all modes</source>
         <translation>Все режимы</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="73" />
+        <location filename="../../app/module/gestures.py" line="77" />
         <source>Cancellation and awareness</source>
         <translation>Прозрачность и шумоподавление</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="74" />
+        <location filename="../../app/module/gestures.py" line="78" />
         <source>Off and awareness</source>
         <translation>Отключен и прозрачность</translation>
     </message>
@@ -682,21 +720,6 @@
     </message>
     <message>
         <location filename="../../designer/module_geatures.ui" line="0" />
-        <source>Preferred modes</source>
-        <translation>Предпочитаемые режимы</translation>
-    </message>
-    <message>
-        <location filename="../../designer/module_geatures.ui" line="0" />
-        <source>Double-tap in call</source>
-        <translation>…во время звонка</translation>
-    </message>
-    <message>
-        <location filename="../../designer/module_geatures.ui" line="0" />
-        <source>Long-tap in call</source>
-        <translation>Долгое касание во время звонка</translation>
-    </message>
-    <message>
-        <location filename="../../designer/module_geatures.ui" line="0" />
         <source>Pinch once</source>
         <translation>Однократное сжатие</translation>
     </message>
@@ -704,6 +727,11 @@
         <location filename="../../designer/module_geatures.ui" line="0" />
         <source>Pinch twice</source>
         <translation>Двукратное сжатие</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Pinch three times</source>
+        <translation type="unfinished">Трёхкратное сжатие</translation>
     </message>
     <message>
         <location filename="../../designer/module_geatures.ui" line="0" />
@@ -723,9 +751,19 @@
         <translation>Сжатие и удержание</translation>
     </message>
     <message>
-        <location filename="../../app/module/gestures.py" line="0" />
-        <source>Reject call</source>
-        <translation>Отклонить звонок</translation>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Preferred modes</source>
+        <translation>Предпочитаемые режимы</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Double-tap in call</source>
+        <translation>…во время звонка</translation>
+    </message>
+    <message>
+        <location filename="../../designer/module_geatures.ui" line="0" />
+        <source>Long-tap in call</source>
+        <translation>Долгое касание во время звонка</translation>
     </message>
 </context><context>
     <name>OfbQtHotkeysModule</name>
@@ -1378,47 +1416,47 @@
 </context><context>
     <name>ShortcutName</name>
     <message>
-        <location filename="../../qt_i18n.py" line="27" />
+        <location filename="../../qt_i18n.py" line="35" />
         <source>Show OpenFreebuds window</source>
         <translation>Показать окно OpenFreebuds</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="28" />
+        <location filename="../../qt_i18n.py" line="36" />
         <source>Connect device</source>
         <translation>Подключить устройство</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="29" />
+        <location filename="../../qt_i18n.py" line="37" />
         <source>Disconnect device</source>
         <translation>Отсоединить устройство</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="30" />
+        <location filename="../../qt_i18n.py" line="38" />
         <source>Connect/disconnect device</source>
         <translation>Подключить/отключить устройство</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="31" />
+        <location filename="../../qt_i18n.py" line="39" />
         <source>Next noise control mode</source>
         <translation>Следующий режим шумоподавления</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="32" />
+        <location filename="../../qt_i18n.py" line="40" />
         <source>Disable noise control</source>
         <translation>Отключить шумоподавление</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="33" />
+        <location filename="../../qt_i18n.py" line="41" />
         <source>Enable noise cancellation</source>
         <translation>Включить шумоподавление</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="34" />
+        <location filename="../../qt_i18n.py" line="42" />
         <source>Enable awareness mode</source>
         <translation>Включить режим прозрачности</translation>
     </message>
     <message>
-        <location filename="../../qt_i18n.py" line="35" />
+        <location filename="../../qt_i18n.py" line="43" />
         <source>Enable low-latency mode</source>
         <translation>Включить режим низкой задержки</translation>
     </message>
