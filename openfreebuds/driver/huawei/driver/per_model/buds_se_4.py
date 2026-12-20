@@ -10,12 +10,10 @@ class OfbDriverHuaweiSe4(OfbDriverHuaweiGeneric):
             OfbHuaweiLogsHandler(),
             OfbHuaweiInfoHandler(),
             OfbHuaweiBatteryHandler(),
-            OfbHuaweiStateInEarHandler(),
             OfbHuaweiAncHandler(w_cancel_lvl=True, w_cancel_dynamic=True, w_voice_boost=True),
             OfbHuaweiActionDoubleTapHandler(w_in_call=True),
             OfbHuaweiActionTripleTapHandler(),
             OfbHuaweiActionLongTapSplitHandler(w_right=True, w_extra_options=True),
-            OfbHuaweiConfigAutoPauseHandler(),
             OfbHuaweiVoiceLanguageHandler(),
             OfbHuaweiEqualizerPresetHandler(
                 w_presets={
