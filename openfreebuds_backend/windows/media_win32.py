@@ -1,18 +1,18 @@
-"""Windows media sessions (SMTC) proxy, same interface as the Linux MPRIS proxy."""
 from winsdk.windows.media.control import (
     GlobalSystemMediaTransportControlsSessionManager as SessionManager,
     GlobalSystemMediaTransportControlsSessionPlaybackStatus as PlaybackStatus,
 )
 
 
-class MPRISPProxy:
+"""Windows media sessions (SMTC) proxy."""
+class MediaControlProvider:
     def __init__(self, session):
         self.session = session
 
     @staticmethod
     async def get_all():
         manager = await SessionManager.request_async()
-        return [MPRISPProxy(s) for s in manager.get_sessions()]
+        return [MediaControlProvider(s) for s in manager.get_sessions()]
 
     async def pause(self):
         return await self.session.try_pause_async()

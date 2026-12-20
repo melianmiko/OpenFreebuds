@@ -4,7 +4,7 @@ from dbus_next import BusType
 from dbus_next.aio import MessageBus, ProxyObject
 
 
-class MPRISPProxy:
+class MediaControlProvider:
     def __init__(self, dbus_object: ProxyObject):
         super().__init__()
         self.dbus_interface_base = dbus_object.get_interface("org.mpris.MediaPlayer2")
@@ -12,7 +12,7 @@ class MPRISPProxy:
 
     @staticmethod
     async def get_all():
-        items: list[MPRISPProxy] = []
+        items: list[MediaControlProvider] = []
         bus = await MessageBus(bus_type=BusType.SESSION).connect()
 
         dbus_introspect = await bus.introspect("org.freedesktop.DBus", "/org/freedesktop/DBus")
@@ -25,7 +25,7 @@ class MPRISPProxy:
             if name.startswith("org.mpris.MediaPlayer2"):
                 introspect = await bus.introspect(name, "/org/mpris/MediaPlayer2")
                 obj = bus.get_proxy_object(name, "/org/mpris/MediaPlayer2", introspect)
-                items.append(MPRISPProxy(obj))
+                items.append(MediaControlProvider(obj))
         return items
 
     async def pause(self):
@@ -47,7 +47,7 @@ class MPRISPProxy:
 
 if __name__ == "__main__":
     async def main():
-        for obj in await MPRISPProxy.get_all():
+        for obj in await MediaControlProvider.get_all():
             print(await obj.playback_status())
 
     asyncio.run(main())
