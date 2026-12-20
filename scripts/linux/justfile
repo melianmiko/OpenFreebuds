@@ -26,6 +26,25 @@ prepare_dummysign:
     gpg --homedir "{{ gpg_temp_home }}" --armor --export-secret-keys testsign@localhost > "{{ signkey }}"
     -rm -rf "{{ gpg_temp_home }}"
 
+# Export key from GPG for signature
+[linux,script("/bin/bash")]
+export_signkey keyid="D525028956BC261D64F499E7166D4D2932AEEC30":
+    IFS= read -rsp "Enter key password: " password
+    printf '%s' "$password" | gpg --batch --yes --pinentry-mode loopback \
+        --passphrase-fd 0 \
+        --armor --export-secret-keys {{ keyid }} > ~/.gnupg/sign.key
+    echo "[==] Importing to temporary keychain..."
+    export GNUPGHOME=$(mktemp -d)
+    gpg --batch --import ~/.gnupg/sign.key
+    echo "[==] Removing password..."
+    printf "passwd\n$password\n\n\nsave\n" | \
+        gpg --batch --yes --pinentry-mode loopback --command-fd 0 --status-fd 1 \
+        --edit-key {{keyid}}
+    echo "[==] Exporting..."
+    gpg --batch --export-secret-keys --armor {{keyid}} > ~/.gnupg/sign.key
+    echo "[==] Cleanup..."
+    rm -rf "$GNUPGHOME"
+
 # Create build rootfs
 [private,linux]
 prepare_nfpm: build

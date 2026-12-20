@@ -28,6 +28,9 @@ services:
       dockerfile: ./Dockerfile.wine_arm64
     environment:
       PATH: "/usr/bin:/usr/sbin:/root/.local/bin"
+    # Should fix segfaults on Fedora Silverblue
+    security_opt: 
+      - seccomp=unconfined
 
   controller:
     container_name: cicd_controller
