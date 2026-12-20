@@ -32,6 +32,7 @@ from Foundation import (
 import IOBluetooth
 
 from openfreebuds_backend.darwin._sdp import find_spp_channel
+from openfreebuds_backend.dummy import SppTransport
 
 log = logging.getLogger("OfbDarwinRFCOMM")
 
@@ -320,3 +321,7 @@ def _get_device(address: str):
     addr = address.replace("-", ":").upper()
     return IOBluetooth.IOBluetoothDevice.deviceWithAddressString_(addr) or \
         IOBluetooth.IOBluetoothDevice.deviceWithAddressString_(addr.replace(":", "-").lower())
+
+
+def get_default_transport() -> SppTransport:
+    return IOBluetoothRFCOMMTransport()

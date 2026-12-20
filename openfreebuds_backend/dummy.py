@@ -1,5 +1,7 @@
+import asyncio
 import logging
 import os
+from typing import Protocol
 
 log = logging.getLogger("OfbDummyBackend")
 
@@ -8,7 +10,22 @@ AUTOUPDATE_AVAILABLE = False
 GLOBAL_HOTKEYS_AVAILABLE = False
 
 
+class SppTransport(Protocol):
+    async def open(
+        self,
+        address: str,
+        channel: int,
+        *,
+        connect_delay: float = 0,
+    ) -> tuple[asyncio.StreamReader, asyncio.StreamWriter]: ...
+
+
 MediaControlProvider = None
+
+
+def get_default_transport() -> SppTransport:
+    return None
+
 
 def get_app_storage_path():
     return os.getcwd() + "/data"
