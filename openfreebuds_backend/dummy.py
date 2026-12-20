@@ -8,6 +8,8 @@ AUTOUPDATE_AVAILABLE = False
 GLOBAL_HOTKEYS_AVAILABLE = False
 
 
+MediaControlProvider = None
+
 def get_app_storage_path():
     return os.getcwd() + "/data"
 

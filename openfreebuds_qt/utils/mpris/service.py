@@ -7,14 +7,7 @@ from openfreebuds import IOpenFreebuds, OfbEventKind
 from openfreebuds.utils.logger import create_logger
 from openfreebuds_qt.config import OfbQtConfigParser
 from openfreebuds_qt.utils import OfbCoreEvent
-
-try:
-    if sys.platform == "win32":
-        from openfreebuds_backend.windows.media_win32 import MPRISPProxy
-    else:
-        from openfreebuds_backend.linux.dbus.mpris import MPRISPProxy
-except ImportError:
-    MPRISPProxy = None
+from openfreebuds_backend import MediaControlProvider
 
 # Linux: opt-in (Settings). Windows: on by default, follows the device auto_pause setting.
 DEFAULT_ENABLED = sys.platform == "win32"
@@ -30,7 +23,7 @@ class OfbQtMPRISHelperService:
         self.config = OfbQtConfigParser.get_instance()
 
         self._task: Optional[asyncio.Task] = None
-        self.paused_players: list[MPRISPProxy] = []
+        self.paused_players: list[MediaControlProvider] = []
         self.last_in_ear: bool = True
 
     async def _trigger(self):
@@ -42,7 +35,7 @@ class OfbQtMPRISHelperService:
             if self.last_in_ear is True and in_ear is False:
                 # Pause all
                 self.paused_players = []
-                for service in await MPRISPProxy.get_all():
+                for service in await MediaControlProvider.get_all():
                     if await service.playback_status() == "Playing":
                         log.info(f"Pause {await service.identity()}")
                         await service.pause()
@@ -69,7 +62,7 @@ class OfbQtMPRISHelperService:
 
     async def start(self):
         await self.stop()
-        if MPRISPProxy is None or not self.config.get("mpris", "enabled", DEFAULT_ENABLED):
+        if MediaControlProvider is None or not self.config.get("mpris", "enabled", DEFAULT_ENABLED):
             return
 
         self._task = asyncio.create_task(self._main())
