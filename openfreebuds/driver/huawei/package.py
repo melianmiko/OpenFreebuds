@@ -2,6 +2,26 @@ from openfreebuds.driver.huawei.utils import crc16_xmodem, build_table_row
 from openfreebuds.exceptions import OfbPackageChecksumError
 
 
+def read_variable_tlvs(data: bytes):
+    """HONOR encodes lengths in big-endian groups of seven bits."""
+    pos = 0
+    while pos < len(data):
+        tag = data[pos]
+        pos += 1
+        length = 0
+        for part in data[pos:pos + 3]:  # At most three groups for a 16-bit frame.
+            pos += 1
+            length = (length << 7) | (part & 0x7f)
+            if part < 0x80:
+                break
+        else:
+            raise ValueError("Invalid TLV length")
+        if pos + length > len(data):
+            raise ValueError("Truncated TLV value")
+        yield tag, data[pos:pos + length]
+        pos += length
+
+
 class HuaweiSppPackage:
     @staticmethod
     def change_rq(cmd: bytes, parameters: list[tuple[int, bytes | int]]):
@@ -99,7 +119,7 @@ class HuaweiSppPackage:
         return HuaweiSppPackage.from_bytes(data, validate_checksum=False).to_bytes()
 
     @staticmethod
-    def from_bytes(data: bytes, validate_checksum=False):
+    def from_bytes(data: bytes, validate_checksum=False, variable_tlv_commands=()):
         """
         Create Package from bytes.
         Used to parse incoming data.
@@ -117,6 +137,9 @@ class HuaweiSppPackage:
 
         command_id = data[4:6]
         package = HuaweiSppPackage(command_id)
+        if command_id in variable_tlv_commands:
+            package.parameters = dict(read_variable_tlvs(data[6:length + 3]))
+            return package
 
         position = 6
         while position < length + 3:
