@@ -92,7 +92,7 @@ class OfbQtDeviceOtherSettingsModule(Ui_OfbQtDeviceOtherSettingsModule, OfbQtCom
     @asyncSlot(bool)
     async def on_auto_pause_toggle(self, value: bool):
         async with qt_error_handler("OfbQtDeviceOtherSettingsModule_SetAutoPause", self.ctx):
-            await self.ofb.set_property("config", "auto_pause", json.dumps(value))
+            await self.set_device_property("config", "auto_pause", json.dumps(value))
 
     @asyncSlot(bool)
     async def on_adaptive_audio_toggle(self, value: bool):

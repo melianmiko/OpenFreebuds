@@ -145,6 +145,8 @@ class OfbQtDeviceControlViewHelper:
 
     def _update_spatial(self, sound: dict):
         mode = sound.get("spatial_audio_mode")
+        options = sound.get("spatial_audio_mode_options", "off,fixed,head_tracking").split(",")
+        self.ui.spatial_head.setVisible("head_tracking" in options)
         self.ui.spatial_off.setChecked(mode == "off")
         self.ui.spatial_fixed.setChecked(mode == "fixed")
         self.ui.spatial_head.setChecked(mode == "head_tracking")

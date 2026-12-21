@@ -30,6 +30,9 @@ _LONG_TAP_IN_CALL = {0: "tap_action_reject", 1: "tap_action_off"}
 # The X10 Pro UI profile hides the phone's AI Recording action (triple tap value 4).
 _SETTINGS = {
     ("sound", "equalizer_preset"): (3, 5, _EQ),
+    ("sound", "awareness_mode"): (3, 6, {0: "normal", 1: "voice_boost"}),
+    ("sound", "spatial_audio_mode"): (6, 0, {0: "off", 1: "fixed"}),
+    ("config", "auto_pause"): (6, 1, {0: "false", 1: "true"}),
     ("action", "double_tap_in_call"): (4, 0, _DOUBLE_TAP_IN_CALL),
     ("action", "double_tap_left"): (4, 2, _DOUBLE_TAP),
     ("action", "double_tap_right"): (4, 3, _DOUBLE_TAP),
@@ -40,6 +43,15 @@ _SETTINGS = {
     ("action", "long_tap_right"): (5, 2, _LONG_TAP),
 }
 _KEY_BY_INDEX = {(service, index): key for key, (service, index, _) in _SETTINGS.items()}
+
+
+async def publish_awareness_level(driver):
+    # HONOR reports this setting separately from the ANC mode and cancellation strength.
+    sound = await driver.get_property("sound", None) or {}
+    if "awareness_mode" in sound and await driver.get_property("anc", "mode") == "awareness":
+        await driver.put_property("anc", None, {
+            "level": sound["awareness_mode"], "level_options": sound["awareness_mode_options"],
+        }, extend_group=True)
 
 
 class OfbHonorPropertiesHandler(OfbDriverHandlerHuawei):
@@ -126,3 +138,5 @@ class OfbHonorPropertiesHandler(OfbDriverHandlerHuawei):
         prefix = prop.removesuffix("_left").removesuffix("_right")
         props[f"{prefix}_options"] = ",".join(options.values())
         await self.driver.put_property(group, None, props, extend_group=True)
+        if prop == "awareness_mode":
+            await publish_awareness_level(self.driver)
