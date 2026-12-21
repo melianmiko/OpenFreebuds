@@ -11,6 +11,7 @@ Device model: `SCT-T10C`
 - Noise control: Off, cancellation (Normal, Comfort, Ultra, Dynamic), and awareness (Normal, Voice boost)
 - Spatial audio: Off or Fixed
 - Dual-connect: toggle multipoint, list paired devices, disconnect or unpair other devices
+- Find earbuds: ring or stop either connected earbud under **Other settings**. Remove the earbud first. The ring is loud.
 - EQ presets: Default, Bass-boost, Voices, and Treble-boost
 - Double-tap, triple-tap, and long-press assignments. **Preferred modes** sets the long-press cycle for both earbuds.
 
