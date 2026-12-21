@@ -9,6 +9,7 @@ Device model: `SCT-T10C`
 - Device information and separate battery levels for the left earbud, right earbud, and case
 - In-ear status
 - Noise control: Off, cancellation (Normal, Comfort, Ultra, Dynamic), and awareness
+- Dual-connect: toggle multipoint, list paired devices, disconnect or unpair other devices
 - EQ presets: Default, Bass-boost, Voices, and Treble-boost
 - Double-tap, triple-tap, and long-press assignments
 
@@ -16,4 +17,5 @@ Device model: `SCT-T10C`
 
 - Tested on Fedora with firmware `V20.0.0.144`. The Bluetooth name was `荣耀Earbuds X10 Pro`. OpenFreebuds also recognizes `HONOR Earbuds X10 Pro`.
 - The earbuds can reject ANC changes unless both are worn.
+- Use Bluetooth settings to reconnect a device. OpenFreebuds only shows Disconnect and Unpair when the earbuds identify the computer running the app.
 - EQ and gestures use HONOR's [T19C property indices](https://contentplatform-drcn.hihonorcdn.com/HCEPBusiness/T19C/en/service_text.json) with commands `01 3A` (read) and `01 39` (write).
