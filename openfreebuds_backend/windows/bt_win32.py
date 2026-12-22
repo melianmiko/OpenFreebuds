@@ -19,13 +19,62 @@ log = logging.getLogger("OfbWindowsBackend")
 no_console = subprocess.STARTUPINFO()
 no_console.dwFlags |= subprocess.STARTF_USESHOWWINDOW
 
+_device_cache = {}
+_status_cache = {}
+
+
+def _drop_cached_device(key):
+    entry = _device_cache.pop(key, None)
+    _status_cache.pop(key, None)
+    if entry is None:
+        return
+    bt_device, token = entry
+    try:
+        if token is not None:
+            bt_device.remove_connection_status_changed(token)
+    except Exception:
+        pass
+    try:
+        bt_device.close()
+    except Exception:
+        pass
+
+
+def _make_status_callback(key):
+    def _on_status_changed(sender, _args):
+        try:
+            _status_cache[key] = sender.connection_status
+        except Exception:
+            pass
+    return _on_status_changed
+
 
 async def bt_is_connected(address):
+    key = address.lower()
+    cached = _device_cache.get(key)
+    if cached is not None:
+        bt_device, _ = cached
+        try:
+            if not bt_device.device_information.pairing.is_paired:
+                _drop_cached_device(key)
+                return False
+            return _status_cache.get(key, bt_device.connection_status)
+        except OSError:
+            _drop_cached_device(key)
+            return False
+
     try:
         host_name = HostName(address)
         bt_device = await BluetoothDevice.from_host_name_async(host_name)
-        return bt_device.connection_status
+        if bt_device is None:
+            return False
+        token = bt_device.add_connection_status_changed(_make_status_callback(key))
+        status = bt_device.connection_status
+        _device_cache[key] = (bt_device, token)
+        _status_cache[key] = status
+        return status
     except OSError:
+        _drop_cached_device(key)
         log.info("Got OSError, looks like Bluetooth isn't available")
         return False
 
