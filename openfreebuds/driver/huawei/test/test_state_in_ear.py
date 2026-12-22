@@ -36,6 +36,31 @@ async def test_per_ear_notifications():
 
 
 @pytest.mark.asyncio
+async def test_single_earbud_with_in_case_state():
+    request = HuaweiSppPackage.read_rq(b'\x2b\x25', [1, 2, 3, 4])
+    response = HuaweiSppPackage(b'\x2b\x25', [(1, 1), (2, 0), (3, 0), (4, 1)])
+    handler = OfbHuaweiStateInEarHandler(w_read=True, w_in_case=True)
+    driver = FbDriverHuaweiGenericFixture([handler], {request.to_bytes(): [response.to_bytes()]})
+    await driver.start()
+
+    assert await driver.get_property("state", "in_ear") == "true"
+
+    cases = [
+        (0, 0, 0, 1, "false"),  # left taken out, right in case
+        (0, 1, 1, 0, "true"),   # right worn, left in case
+        (0, 0, 1, 0, "false"),  # right taken out, left in case
+        (1, 1, 0, 0, "true"),   # both worn
+        (0, 1, 0, 0, "false"),  # both used, left taken out
+        (1, 0, 0, 0, "false"),  # both used, right taken out
+        (0, 0, 1, 1, "false"),  # both in case
+    ]
+    for p1, p2, p3, p4, expected in cases:
+        package = HuaweiSppPackage(b'\x2b\x25', [(1, p1), (2, p2), (3, p3), (4, p4)])
+        await driver._handle_raw_pkg(package.to_bytes())
+        assert await driver.get_property("state", "in_ear") == expected
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("param", [8, 9])
 async def test_legacy_notifications(param):
     driver = FbDriverHuaweiGenericFixture([OfbHuaweiStateInEarHandler()], {})
