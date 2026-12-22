@@ -41,7 +41,7 @@ class OfbDriverHuaweiPro5(OfbDriverHuaweiGeneric):
                 "conversation_awareness": 27,
             }),
             OfbHuaweiDualConnectHandler(),
-            OfbHuaweiStateInEarHandler(),
+            OfbHuaweiStateInEarHandler(w_read=True, w_in_case=True),
             OfbHuaweiVoiceLanguageHandler(),
             OfbHuaweiActionDoubleTapHandler(
                 w_in_call=True,
