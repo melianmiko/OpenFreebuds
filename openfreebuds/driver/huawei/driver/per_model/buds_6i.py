@@ -13,7 +13,7 @@ class OfbDriverHuawei6I(OfbDriverHuaweiGeneric):
             OfbHuaweiInfoHandler(),
             OfbHuaweiStateInEarHandler(),
             OfbHuaweiBatteryHandler(),
-            OfbHuaweiAncHandler(w_cancel_lvl=True, w_cancel_dynamic=True),
+            OfbHuaweiAncHandler(w_cancel_lvl=True, w_cancel_dynamic=True, w_voice_boost=True),
             OfbHuaweiActionDoubleTapHandler(w_in_call=True),
             OfbHuaweiActionTripleTapHandler(),
             OfbHuaweiActionLongTapSplitHandler(w_right=True),
