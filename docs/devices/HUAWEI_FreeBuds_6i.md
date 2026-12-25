@@ -11,6 +11,7 @@ Protocol: Huawei SPP, port 1
 - Control noise cancellation: ✅
   - With cancellation level
   - With dynamic cancellation
+  - With voice boost in awareness mode
 - Set double-tap action: ✅
 - Set triple-tap action: ✅
 - Set swipe action: ✅
