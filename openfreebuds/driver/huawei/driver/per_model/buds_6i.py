@@ -29,4 +29,5 @@ class OfbDriverHuawei6I(OfbDriverHuaweiGeneric):
             }, w_fake_built_in=True, w_custom=True),
             OfbHuaweiVoiceLanguageHandler(),
             OfbHuaweiDualConnectHandler(w_auto_connect=False),
+            OfbHuaweiFindEarbudsHandler(),
         ]

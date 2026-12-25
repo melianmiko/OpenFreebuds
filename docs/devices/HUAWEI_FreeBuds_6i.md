@@ -20,6 +20,8 @@ Protocol: Huawei SPP, port 1
 - Change voice language: ✅
   - English, Chinese
 - Dual connect: ✅
+- Find earbuds: ✅
+  - Ring or stop either earbud
 - Equalizer: ✅
   - 4 built-in presets
   - 2 fake built-in presets (stored in application)
