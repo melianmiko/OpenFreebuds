@@ -133,6 +133,45 @@ async def test_long_tap():
 
 
 @pytest.mark.asyncio
+async def test_long_tap_reject_call():
+    # Real device dumps (FreeBuds 6i)
+    get_long_tap_base = bytes.fromhex("5a0007002b170100020030a7")
+    resp_long_tap_base = bytes.fromhex(
+        "5a0024002b1701010a02010a030f000102030405060708090a0e0f11ff040100050100060200ffb3d9"
+    )
+    set_long_tap_reject = bytes.fromhex("5a0006002b16040100751e")
+    set_long_tap_off = bytes.fromhex("5a0006002b160401ff6bee")
+    ack = bytes.fromhex("5a0006002b160601001b7e")
+
+    driver = FbDriverHuaweiGenericFixture(
+        handlers=[
+            OfbHuaweiActionLongTapSplitHandler(w_in_call=True, w_reject_call=True, w_anc=False)
+        ],
+        package_response_model={
+            get_long_tap_base: [resp_long_tap_base],
+            set_long_tap_reject: [ack],
+            set_long_tap_off: [ack],
+        }
+    )
+
+    await driver.start()
+    assert await driver.get_property("action", "long_tap_in_call") == "tap_action_reject"
+    assert await driver.get_property(
+        "action", "long_tap_in_call_options"
+    ) == "tap_action_off,tap_action_reject"
+
+    driver.package_log = []
+    await driver.set_property("action", "long_tap_in_call", "tap_action_off")
+    assert await driver.get_property("action", "long_tap_in_call") == "tap_action_off"
+    assert driver.package_log[0] == ('send', set_long_tap_off)
+
+    driver.package_log = []
+    await driver.set_property("action", "long_tap_in_call", "tap_action_reject")
+    assert await driver.get_property("action", "long_tap_in_call") == "tap_action_reject"
+    assert driver.package_log[0] == ('send', set_long_tap_reject)
+
+
+@pytest.mark.asyncio
 async def test_pinch_ext():
     read_call_once = HuaweiSppPackage(b"\x2b\x93", [(1, 0), (2, 1)], resp=b"\x2b\x93").to_bytes()
     resp_call_once = HuaweiSppPackage(b"\x2b\x93", [(1, 0), (2, 1), (3, 0), (4, 0)]).to_bytes()
