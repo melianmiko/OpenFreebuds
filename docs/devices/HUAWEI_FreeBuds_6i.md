@@ -17,6 +17,7 @@ Protocol: Huawei SPP, port 1
 - Wear detection (aka auto-pause) configuration: ✅
 - Set long-tap action: ✅
   - Split configuration store
+  - In-call action (reject call / disabled)
 - Change voice language: ✅
   - English, Chinese
 - Dual connect: ✅
