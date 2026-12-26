@@ -3,6 +3,20 @@ import asyncio
 from dbus_next import BusType
 from dbus_next.aio import MessageBus, ProxyObject
 
+# Not read from the player: Chrome implements these interfaces, but returns an empty introspection
+MPRIS_INTROSPECTION = """
+<node>
+  <interface name="org.mpris.MediaPlayer2">
+    <property name="Identity" type="s" access="read"/>
+  </interface>
+  <interface name="org.mpris.MediaPlayer2.Player">
+    <method name="Play"/>
+    <method name="Pause"/>
+    <property name="PlaybackStatus" type="s" access="read"/>
+  </interface>
+</node>
+"""
+
 
 class MediaControlProvider:
     def __init__(self, dbus_object: ProxyObject):
@@ -23,8 +37,7 @@ class MediaControlProvider:
         # noinspection PyUnresolvedReferences
         for name in await dbus.call_list_names():
             if name.startswith("org.mpris.MediaPlayer2"):
-                introspect = await bus.introspect(name, "/org/mpris/MediaPlayer2")
-                obj = bus.get_proxy_object(name, "/org/mpris/MediaPlayer2", introspect)
+                obj = bus.get_proxy_object(name, "/org/mpris/MediaPlayer2", MPRIS_INTROSPECTION)
                 items.append(MediaControlProvider(obj))
         return items
 
