@@ -36,14 +36,20 @@ class OfbQtMPRISHelperService:
                 # Pause all
                 self.paused_players = []
                 for service in await MediaControlProvider.get_all():
-                    if await service.playback_status() == "Playing":
-                        log.info(f"Pause {await service.identity()}")
-                        await service.pause()
-                        self.paused_players.append(service)
+                    try:
+                        if await service.playback_status() == "Playing":
+                            log.info(f"Pause {await service.identity()}")
+                            await service.pause()
+                            self.paused_players.append(service)
+                    except Exception:
+                        log.exception("Can't pause player, skip")
             elif self.last_in_ear is False and in_ear is True:
                 for service in self.paused_players:
-                    log.info(f"Resume {await service.identity()}")
-                    await service.play()
+                    try:
+                        log.info(f"Resume {await service.identity()}")
+                        await service.play()
+                    except Exception:
+                        log.exception("Can't resume player, skip")
                 self.paused_players = []
             self.last_in_ear = in_ear
 
