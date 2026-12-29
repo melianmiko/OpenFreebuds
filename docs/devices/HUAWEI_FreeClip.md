@@ -2,7 +2,7 @@
 
 Protocol: Huawei SPP, port 1
 
-Uses the same driver as [HUAWEI FreeBuds Pro 3](./HUAWEI_FreeBuds_Pro_3.md).
+Open-ear design without noise control.
 
 ## Features
 
