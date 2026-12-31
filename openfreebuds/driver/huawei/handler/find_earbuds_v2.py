@@ -1,5 +1,4 @@
 import asyncio
-from contextlib import suppress
 
 from openfreebuds.driver.huawei.driver.generic import OfbDriverHandlerHuawei
 from openfreebuds.driver.huawei.package import HuaweiSppPackage
@@ -21,26 +20,21 @@ class OfbHuaweiFindEarbudsHandler(OfbDriverHandlerHuawei):
 
     def __init__(self):
         self._locks = {side: asyncio.Lock() for side in _SIDE_INDEX}
-        self._read_lock = asyncio.Lock()
+        self._reported = {side: asyncio.Event() for side in _SIDE_INDEX}
 
     async def on_init(self):
         await self.driver.put_property(
             "find_earbuds", None, {side: "false" for side in _SIDE_INDEX}
         )
         for side in _SIDE_INDEX:
-            await self._refresh(side)
+            self._reported[side].clear()
+            await self._request_state(side)
+        async with asyncio.timeout(1):
+            for event in self._reported.values():
+                await event.wait()
 
-    async def _refresh(self, side: str):
-        async with self._read_lock:
-            response = await self.driver.send_package(
-                HuaweiSppPackage(
-                    _RING_READ,
-                    [(1, _SIDE_INDEX[side])],
-                    resp=_RING_READ,
-                ),
-                timeout=1,
-            )
-            await self.on_package(response)
+    async def _request_state(self, side: str):
+        await self.driver.send_package(HuaweiSppPackage(_RING_READ, [(1, _SIDE_INDEX[side])]))
 
     async def on_package(self, package):
         if package.command_id != _RING_READ:
@@ -50,9 +44,16 @@ class OfbHuaweiFindEarbudsHandler(OfbDriverHandlerHuawei):
         if len(data) != 2 or data[0] not in _INDEX_SIDE or data[1] not in (0, 1):
             return
 
-        await self.driver.put_property(
-            "find_earbuds", _INDEX_SIDE[data[0]], "true" if data[1] == 0 else "false"
-        )
+        side = _INDEX_SIDE[data[0]]
+        await self.driver.put_property("find_earbuds", side, "true" if data[1] == 0 else "false")
+        self._reported[side].set()
+
+    async def _wait_for_state(self, side: str, value: str):
+        event = self._reported[side]
+        async with asyncio.timeout(1):
+            while await self.driver.get_property("find_earbuds", side) != value:
+                event.clear()
+                await event.wait()
 
     async def set_property(self, group: str, prop: str, value: str):
         if value not in ("true", "false"):
@@ -69,7 +70,8 @@ class OfbHuaweiFindEarbudsHandler(OfbDriverHandlerHuawei):
             )
             await self.driver.send_package(request)
 
-            with suppress(TimeoutError):
-                await self._refresh(prop)
-            if await self.driver.get_property(group, prop) != value:
+            await self._request_state(prop)
+            try:
+                await self._wait_for_state(prop, value)
+            except TimeoutError:
                 raise OfbDriverError("The earbuds did not confirm the ring state")

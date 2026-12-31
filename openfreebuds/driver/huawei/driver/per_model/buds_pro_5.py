@@ -69,4 +69,5 @@ class OfbDriverHuaweiPro5(OfbDriverHuaweiGeneric):
                 }, w_right=True),
             ]),
             OfbHuaweiLowLatencyPreferenceHandler(),
+            OfbHuaweiFindEarbudsHandler(),
         ]
