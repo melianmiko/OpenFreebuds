@@ -24,6 +24,8 @@ Tested on Windows 10/11.
 - Adaptive audio (Adaptive volume, Conversation awareness, ANC in one ear): ✅
 - In-ear detection / auto pause: ✅
 - Sound quality preference: ⚠️ Windows has no native LDAC/L2HC support (use Alternative A2DP Driver for LDAC).
+- Find earbuds: ✅
+  - Ring or stop either earbud
 - Change voice language: ✅
 
 ## Not planned features
