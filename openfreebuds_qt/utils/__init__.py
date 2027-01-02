@@ -4,7 +4,7 @@ from .data_format import format_mac_address
 from .device_auto_select import OfbQtDeviceAutoSelect
 from .draw import image_combine_mask, image_spawn_bg_mask
 from .hotkeys.service import OfbQtHotkeyService
-from .i18n import list_available_locales
+from .i18n import list_available_locales, match_locale
 from .icon import *
 from .qt_utils import qt_error_handler, blocked_signals, exec_msg_box_async, fill_combo_box, widget_with_layout
 from .report_tool import OfbQtReportTool
