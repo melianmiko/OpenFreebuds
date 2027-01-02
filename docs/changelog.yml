@@ -13,6 +13,25 @@
     - note: "feat(driver): add Find Earbuds for HONOR Earbuds X10 Pro"
     - note: "feat(driver): add X10 Pro audio controls and wear detection"
     - note: "feat(driver): support multipoint on HONOR Earbuds X10 Pro"
+  date: 2027-01-02T10:58:01+00:00
+  packager: MelianMiko <support@mmk.pw>
+  semver: 0.20.0
+
+- changes:
+    - note: "feat(NewDevice): HUAWEI FreeBuds SE 5 MAX"
+    - note: "feat(OfbDriverHuaweiPro5): add find earbuds"
+    - note: "fix(OfbDriverHuaweiFreeClip): don't show ANC controls on HUAWEI FreeClip"
+    - note: "fix(qt): match zh_CN and pt_BR system locales to the zh-CN and pt-BR translations"
+    - note: "feat(NewDevice): HONOR Earbuds 3 Pro"
+    - note: "feat(OfbDriverHuawei6I): add reject-call long-tap action"
+    - note: "feat(OfbDriverHuawei6I): enable voice boost in awareness mode"
+    - note: "feat(OfbDriverHuawei6I): add find earbuds support"
+    - note: "fix(MediaControlProvider): don't let one player break auto-pause"
+    - note: "fix(OfbDriverHuaweiPro5): support single-earbud wear state from 2b25"
+    - note: "fix(OfbWindowsBackend): cache BluetoothDevice in bt_is_connected (#104)"
+    - note: "feat(driver): add Find Earbuds for HONOR Earbuds X10 Pro"
+    - note: "feat(driver): add X10 Pro audio controls and wear detection"
+    - note: "feat(driver): support multipoint on HONOR Earbuds X10 Pro"
   date: 2027-01-02T17:53:17+07:00
   packager: MelianMiko <support@mmk.pw>
   semver: 0.20.0
