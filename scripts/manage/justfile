@@ -1,6 +1,6 @@
 import "../build.just"
 
-[private,script]
+[private,script(".venv/bin/python")]
 sync_changelogs:
     import yaml
     with open('docs/changelog.yml', 'r') as f:
