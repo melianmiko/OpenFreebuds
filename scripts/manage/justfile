@@ -52,10 +52,12 @@ autochangelog version:
     cmd = ["git", "log", "--no-merges", "--pretty=format:%s", "-n 60"]
     result = subprocess.run(cmd, capture_output=True, text=True, check=True)
     changes = ""
+    preview = ""
     for l in result.stdout.splitlines():
         if l.startswith("bump:"):
             break
         if l.startswith("fix") or l.startswith("feat"):
+            preview += f"- {l}\n"
             changes += f"    - note: \"{l}\"\n"
     author = "MelianMiko <support@mmk.pw>"
     date = subprocess.run(['date', '-Is'], capture_output=True, text=True, check=True).stdout.splitlines()[0]
@@ -64,3 +66,4 @@ autochangelog version:
         prev = f.read()
     with open("docs/changelog.yml", "w") as f:
         f.write(f"{yaml_payload}{prev}")
+    print(preview)
