@@ -1,3 +1,19 @@
+# 0.20.0
+- feat(NewDevice): HUAWEI FreeBuds SE 5 MAX
+- feat(OfbDriverHuaweiPro5): add find earbuds
+- fix(OfbDriverHuaweiFreeClip): don't show ANC controls on HUAWEI FreeClip
+- fix(qt): match zh_CN and pt_BR system locales to the zh-CN and pt-BR translations
+- feat(NewDevice): HONOR Earbuds 3 Pro
+- feat(OfbDriverHuawei6I): add reject-call long-tap action
+- feat(OfbDriverHuawei6I): enable voice boost in awareness mode
+- feat(OfbDriverHuawei6I): add find earbuds support
+- fix(MediaControlProvider): don't let one player break auto-pause
+- fix(OfbDriverHuaweiPro5): support single-earbud wear state from 2b25
+- fix(OfbWindowsBackend): cache BluetoothDevice in bt_is_connected (#104)
+- feat(driver): add Find Earbuds for HONOR Earbuds X10 Pro
+- feat(driver): add X10 Pro audio controls and wear detection
+- feat(driver): support multipoint on HONOR Earbuds X10 Pro
+
 # 0.19.0
 - feat(NewDevice): HUAWEI FreeBuds 7 (@Apkeniqo, #153)
 - feat(NewDevice): HUAWEI FreeBuds 7i (@vicrodh, #135)
