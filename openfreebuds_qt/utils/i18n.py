@@ -13,3 +13,11 @@ def list_available_locales():
         if file.name.endswith(".qm"):
             locales.append(file.name.split(".")[0])
     return locales
+
+
+def match_locale(locale, available_locales):
+    # Qt names locales "zh_CN", while some translation files use "zh-CN"
+    for candidate in (locale, locale.replace("_", "-"), locale.split("_")[0]):
+        if candidate in available_locales:
+            return candidate
+    return "en"
